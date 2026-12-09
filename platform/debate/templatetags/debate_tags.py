@@ -41,6 +41,7 @@ def debate_section(context, amendment):
                 revisions.append(
                     {
                         "obj": revision,
+                        "can_reformulate": writer and services.can_reformulate(user, revision),
                         "reformulations": _reformulation_rows(
                             revision.reformulations.select_related("contester"), user
                         ),
@@ -58,6 +59,7 @@ def debate_section(context, amendment):
             rationale_rows.append(
                 {
                     "obj": revision,
+                    "can_reformulate": writer and services.can_reformulate(user, revision),
                     "reformulations": _reformulation_rows(
                         revision.reformulations.select_related("contester"), user
                     ),

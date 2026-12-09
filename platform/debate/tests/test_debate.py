@@ -271,3 +271,71 @@ def test_views_flow(client, member, other, amendment):
         ).status_code
         == 403
     )
+
+
+def test_author_and_responsible_cannot_reformulate_own_text(member, ai_user, amendment):
+    own = pro(member, amendment).latest_revision
+    with pytest.raises(PermissionDenied):
+        services.reformulate(member, own, "my own text")
+    ai_target = pro(ai_user, amendment).latest_revision
+    with pytest.raises(PermissionDenied):
+        services.reformulate(ai_user, ai_target, "self")
+    with pytest.raises(PermissionDenied):  # member is the AI's responsible
+        services.reformulate(member, ai_target, "self by proxy")
+    assert Reformulation.objects.count() == 0
+    assert services.can_reformulate(member, own) is False
+
+
+def test_own_text_shows_no_reformulate_form(client, member, other, amendment):
+    rev = pro(member, amendment).latest_revision
+    url = f"/argument-revisions/{rev.pk}/reformulate/"
+    client.force_login(member)
+    assert url not in client.get(f"/amendments/{amendment.pk}/").content.decode()
+    client.force_login(other)
+    assert url in client.get(f"/amendments/{amendment.pk}/").content.decode()
+
+
+def test_no_escalation_on_closed_amendment(member, other, amendment):
+    from amendments.services import withdraw
+
+    target = pro(member, amendment).latest_revision
+    r = services.reformulate(other, target, "restated")
+    withdraw(amendment, member)
+    later = timezone.now() + REFORMULATION_TIMEOUT + timedelta(days=1)
+    assert services.escalate_due(later) == []
+    r.refresh_from_db()
+    assert r.state == "pending"
+
+
+def test_no_new_reformulation_once_contestable(member, other, amendment):
+    target = pro(member, amendment).latest_revision
+    accepted(other, target, member)
+    with pytest.raises(ValidationError):
+        services.reformulate(other, target, "again")
+    assert services.can_reformulate(other, target) is False
+
+
+def test_escalate_skips_pair_already_able_to_contest(member, other, amendment):
+    target = pro(member, amendment).latest_revision
+    for i in range(MAX_REFUSALS):
+        r = services.reformulate(other, target, f"try {i}")
+        services.decide_reformulation(r, member, False)
+    accepted(other, target, member)
+    assert services.escalate_due(timezone.now()) == []
+    assert not Reformulation.objects.filter(state="escalated").exists()
+
+
+def test_escalated_journal_records_reason(member, other, third, amendment):
+    target = pro(member, amendment).latest_revision
+    r = services.reformulate(other, target, "slow")
+    Reformulation.objects.filter(pk=r.pk).update(
+        created_at=timezone.now() - REFORMULATION_TIMEOUT - timedelta(minutes=1)
+    )
+    for i in range(MAX_REFUSALS):
+        x = services.reformulate(third, target, f"try {i}")
+        services.decide_reformulation(x, member, False)
+    services.escalate_due(timezone.now())
+    reasons = sorted(
+        e.payload["reason"] for e in JournalEntry.objects.filter(event="debate.escalated")
+    )
+    assert reasons == ["refusals", "timeout"]

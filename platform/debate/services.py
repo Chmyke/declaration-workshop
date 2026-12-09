@@ -68,9 +68,25 @@ def can_contest(contester, target) -> bool:
     ).exists()
 
 
+def can_reformulate(contester, target) -> bool:
+    """A reformulation makes sense for a writer who is neither the text's author nor the
+    one who answers for it, and who cannot contest it yet."""
+    if not can_write(contester):
+        return False
+    decider = decider_of(target)
+    if contester.pk in (target_author(target).pk, getattr(decider, "pk", None)):
+        return False
+    return not can_contest(contester, target)
+
+
 def reformulate(contester, target, body) -> Reformulation:
     if not can_write(contester):
         raise PermissionDenied
+    decider = decider_of(target)
+    if contester.pk in (target_author(target).pk, getattr(decider, "pk", None)):
+        raise PermissionDenied
+    if can_contest(contester, target):
+        raise ValidationError(_("You can already contest this text."))
     if not (body or "").strip():
         raise ValidationError(_("A reformulation cannot be empty."))
     amendment = _target_amendment(target)
@@ -173,13 +189,17 @@ def needs_escalation(contester, target, now: datetime) -> bool:
     return rows.filter(state=Reformulation.REFUSED).count() >= MAX_REFUSALS
 
 
-def _escalate(reformulation) -> Reformulation:
+def _escalate(reformulation, reason) -> Reformulation:
     reformulation.state = Reformulation.ESCALATED
     reformulation.save(update_fields=["state"])
     record(
         "debate.escalated",
         reformulation.contester,
-        {"reformulation": reformulation.pk, "target_kind": _target_label(reformulation.target)},
+        {
+            "reformulation": reformulation.pk,
+            "target_kind": _target_label(reformulation.target),
+            "reason": reason,
+        },
     )
     return reformulation
 
@@ -193,7 +213,8 @@ def escalate_due(now: datetime) -> list[Reformulation]:
             (r.contester_id, r.target_argument_revision_id, r.target_rationale_revision_id)
             for r in Reformulation.objects.filter(
                 state__in=[Reformulation.PENDING, Reformulation.REFUSED]
-            )
+            ).select_related("target_argument_revision__argument__amendment")
+            if _target_amendment(r.target).state in DEBATABLE
         }
         for contester_id, arg_rev_id, rat_rev_id in sorted(pairs, key=repr):
             rows = Reformulation.objects.select_for_update().filter(
@@ -203,13 +224,17 @@ def escalate_due(now: datetime) -> list[Reformulation]:
             )
             if rows.filter(state=Reformulation.ESCALATED).exists():
                 continue
+            if rows.filter(state__in=UNLOCKING).exists():  # already able to contest
+                continue
             overdue = rows.filter(
                 state=Reformulation.PENDING, created_at__lte=now - REFORMULATION_TIMEOUT
             ).first()
+            reason = "timeout"
             if overdue is None:
                 refused = rows.filter(state=Reformulation.REFUSED).order_by("-created_at", "-id")
                 if refused.count() < MAX_REFUSALS:
                     continue
                 overdue = refused.first()
-            escalated.append(_escalate(overdue))
+                reason = "refusals"
+            escalated.append(_escalate(overdue, reason))
     return escalated

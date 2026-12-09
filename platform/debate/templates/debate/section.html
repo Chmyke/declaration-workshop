@@ -7,7 +7,7 @@
     <div>
       <p>{% blocktrans with n=row.obj.number %}Rationale, revision {{ n }}{% endblocktrans %}: {{ row.obj.rationale }}</p>
       {% include "debate/reformulations.html" with reformulations=row.reformulations %}
-      {% if writer and debatable %}
+      {% if row.can_reformulate and debatable %}
         <form method="post" action="{% url 'reformulate_rationale' row.obj.pk %}">{% csrf_token %}
           <textarea name="body" required></textarea>
           <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
@@ -26,7 +26,7 @@
         <div>
           <p>{% blocktrans with n=revision.obj.number %}Revision {{ n }}{% endblocktrans %}: {{ revision.obj.body }}</p>
           {% include "debate/reformulations.html" with reformulations=revision.reformulations %}
-          {% if writer and debatable %}
+          {% if revision.can_reformulate and debatable %}
             <form method="post" action="{% url 'reformulate_argument' revision.obj.pk %}">{% csrf_token %}
               <textarea name="body" required></textarea>
               <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
