@@ -18,5 +18,5 @@ class Rating:
     value: float
 
     def __post_init__(self) -> None:
-        if self.value not in _ALLOWED_VALUES:
+        if isinstance(self.value, bool) or self.value not in _ALLOWED_VALUES:
             raise ValueError(f"rating value must be one of {_ALLOWED_VALUES}, got {self.value!r}")

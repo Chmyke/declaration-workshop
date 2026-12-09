@@ -2,8 +2,18 @@
 
 prediction(u, n) = mu + i_u + i_n + f_u * f_n
 
-The loss is the mean squared error plus L2 penalties on the intercepts and on
-the factors, minimized by full-batch gradient descent.
+The loss follows the published Community Notes formulation, each parameter
+being penalized once per rating it appears in:
+
+    L = (1/N) * sum over ratings of
+        [(r - pred)^2 + reg_intercept * (mu^2 + i_u^2 + i_n^2)
+                      + reg_factor * (f_u^2 + f_n^2)]
+
+so the penalty gradient of a parameter is 2 * reg * param * count / N. This is
+scale-free in N: a plain sum of penalties against a mean squared error made the
+regularization dominate on large datasets and collapsed every factor to ~0.
+Minimized by full-batch gradient descent, with each parameter's step divided
+by its share of the ratings so that convergence speed does not depend on N.
 """
 
 from collections.abc import Iterable
@@ -61,22 +71,36 @@ def fit(
     i_u = np.zeros(n_raters)
     i_n = np.zeros(n_items)
     mu = float(y.mean())
+    rater_count = np.bincount(u, minlength=n_raters) / count
+    item_count = np.bincount(n, minlength=n_items) / count
 
     for _ in range(epochs):
         error = mu + i_u[u] + i_n[n] + f_u[u] * f_n[n] - y
         scaled = 2.0 * error / count
-        grad_mu = scaled.sum()
-        grad_i_u = np.bincount(u, weights=scaled, minlength=n_raters) + 2 * reg_intercept * i_u
-        grad_i_n = np.bincount(n, weights=scaled, minlength=n_items) + 2 * reg_intercept * i_n
-        grad_f_u = (
-            np.bincount(u, weights=scaled * f_n[n], minlength=n_raters) + 2 * reg_factor * f_u
+        grad_mu = scaled.sum() + 2 * reg_intercept * mu
+        grad_i_u = (
+            np.bincount(u, weights=scaled, minlength=n_raters)
+            + 2 * reg_intercept * i_u * rater_count
         )
-        grad_f_n = np.bincount(n, weights=scaled * f_u[u], minlength=n_items) + 2 * reg_factor * f_n
+        grad_i_n = (
+            np.bincount(n, weights=scaled, minlength=n_items) + 2 * reg_intercept * i_n * item_count
+        )
+        grad_f_u = (
+            np.bincount(u, weights=scaled * f_n[n], minlength=n_raters)
+            + 2 * reg_factor * f_u * rater_count
+        )
+        grad_f_n = (
+            np.bincount(n, weights=scaled * f_u[u], minlength=n_items)
+            + 2 * reg_factor * f_n * item_count
+        )
+        # Each step is divided by the parameter's share of the ratings
+        # (diagonal preconditioning): the minimum is unchanged, but the step
+        # size no longer shrinks as the dataset grows.
         mu -= lr * grad_mu
-        i_u -= lr * grad_i_u
-        i_n -= lr * grad_i_n
-        f_u -= lr * grad_f_u
-        f_n -= lr * grad_f_n
+        i_u -= lr * grad_i_u / rater_count
+        i_n -= lr * grad_i_n / item_count
+        f_u -= lr * grad_f_u / rater_count
+        f_n -= lr * grad_f_n / item_count
 
     return FitResult(
         global_intercept=mu,
