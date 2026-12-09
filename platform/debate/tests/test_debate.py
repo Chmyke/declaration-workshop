@@ -339,3 +339,42 @@ def test_escalated_journal_records_reason(member, other, third, amendment):
         e.payload["reason"] for e in JournalEntry.objects.filter(event="debate.escalated")
     )
     assert reasons == ["refusals", "timeout"]
+
+
+def make_ai(chair, responsible, handle):
+    from accounts.services import add_transcript, create_ai_account
+
+    ai = create_ai_account(chair, "Claude", "5", responsible, handle)
+    return ai, add_transcript(responsible, ai, "log")
+
+
+def test_party_cannot_reformulate_its_own_side(chair, member, other, ai_user, amendment):
+    """R's AI cannot restate R's text, nor can two AIs of one responsible restate each other."""
+    from accounts.services import add_transcript
+
+    own = pro(member, amendment).latest_revision
+    transcript = add_transcript(member, ai_user, "log")
+    assert not services.can_reformulate(ai_user, own)
+    with pytest.raises(PermissionDenied):
+        services.reformulate(ai_user, own, "restated", transcript=transcript)
+
+    ai_text = make_argument(ai_user, amendment, "pro", "AI text").latest_revision
+    sibling, sibling_transcript = make_ai(chair, member, "claude-6")
+    assert not services.can_reformulate(sibling, ai_text)
+    with pytest.raises(PermissionDenied):
+        services.reformulate(sibling, ai_text, "restated", transcript=sibling_transcript)
+    # The human behind both is on the same side too.
+    assert not services.can_reformulate(member, ai_text)
+
+
+def test_other_humans_ai_can_reformulate_and_contest(chair, member, other, amendment):
+    target = pro(member, amendment).latest_revision
+    their_ai, transcript = make_ai(chair, other, "other-ai")
+    assert services.can_reformulate(their_ai, target)
+    r = services.reformulate(their_ai, target, "You say...", transcript=transcript)
+    services.decide_reformulation(r, member, True)
+    assert services.can_contest(their_ai, target)
+    con = services.post_argument(
+        their_ai, amendment, "con", "no", contests=target, transcript=transcript
+    )
+    assert con.contests == target

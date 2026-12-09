@@ -60,21 +60,38 @@ def _check_debatable(amendment):
         raise ValidationError(_("This amendment is not open to debate."))
 
 
+def party_pk(user) -> int:
+    """The human who answers for `user`: the user themselves, or the responsible human of an
+    AI account. Two accounts of one party are one voice in a debate."""
+    return user.responsible_id if user.kind == "ai" else user.pk
+
+
+def _is_counterparty(contester, target) -> bool:
+    """True iff `contester` is not on the side of whoever wrote or answers for `target`."""
+    decider = decider_of(target)
+    parties = {party_pk(target_author(target))}
+    if decider is not None:
+        parties.add(party_pk(decider))
+    return party_pk(contester) not in parties
+
+
 def can_contest(contester, target) -> bool:
     """True iff `contester` has an accepted (or committee-upheld) reformulation of this very
-    revision. A new revision of the argument starts over."""
-    return Reformulation.objects.filter(
-        contester=contester, state__in=UNLOCKING, **_target_filter(target)
-    ).exists()
+    revision, made from the other side of the debate. A new revision of the argument starts
+    over."""
+    return (
+        _is_counterparty(contester, target)
+        and Reformulation.objects.filter(
+            contester=contester, state__in=UNLOCKING, **_target_filter(target)
+        ).exists()
+    )
 
 
 def can_reformulate(contester, target) -> bool:
-    """A reformulation makes sense for a writer who is neither the text's author nor the
-    one who answers for it, and who cannot contest it yet."""
-    if not can_write(contester):
-        return False
-    decider = decider_of(target)
-    if contester.pk in (target_author(target).pk, getattr(decider, "pk", None)):
+    """A reformulation makes sense for a writer on the other side of the debate (never the
+    text's author, whoever answers for it, or an account of the same human), who cannot
+    contest it yet."""
+    if not can_write(contester) or not _is_counterparty(contester, target):
         return False
     return not can_contest(contester, target)
 
@@ -82,8 +99,7 @@ def can_reformulate(contester, target) -> bool:
 def reformulate(contester, target, body, transcript=None) -> Reformulation:
     if not can_write(contester):
         raise PermissionDenied
-    decider = decider_of(target)
-    if contester.pk in (target_author(target).pk, getattr(decider, "pk", None)):
+    if not _is_counterparty(contester, target):
         raise PermissionDenied
     check_transcript(contester, transcript)
     if can_contest(contester, target):

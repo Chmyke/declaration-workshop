@@ -145,13 +145,15 @@ def revise(request, pk):
     return render(request, "amendments/revise.html", {"form": form, "amendment": amendment})
 
 
-def _post_action(request, pk, action, on_behalf=False):
+def _post_action(request, pk, action, acting_as=False):
     amendment = get_object_or_404(Amendment.objects.select_related("author"), pk=pk)
     try:
-        # The responsible human withdraws an AI-authored amendment on its behalf.
-        actor = request.user
-        if on_behalf and amendment.author.responsible_id == request.user.pk:
-            actor = amendment.author
+        # With `acting_as`, the responsible human may act as one of their AI accounts.
+        actor = (
+            resolve_actor(request.user, request.POST.get("acting_as"))
+            if acting_as
+            else request.user
+        )
         action(amendment, actor)
     except ValidationError as exc:
         request.session["amendment_errors"] = _error_messages(exc)
@@ -162,7 +164,7 @@ def _post_action(request, pk, action, on_behalf=False):
 @require_POST
 @writer_required
 def withdraw(request, pk):
-    return _post_action(request, pk, services.withdraw, on_behalf=True)
+    return _post_action(request, pk, services.withdraw, acting_as=True)
 
 
 @require_module("amendments")
