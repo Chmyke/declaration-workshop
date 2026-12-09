@@ -36,8 +36,10 @@ def score(
     minus the cutoff the negative side. It holds when each side has at least
     `min_helpful_per_side` raters and the smaller side is at least
     `min_side_share` of the two sides combined. Raters near zero belong to
-    neither side. A brigade can therefore only slow an idea down, never
-    promote one: support from a single side is never enough.
+    neither side. The design intent is that a brigade can only slow an idea
+    down, not promote one, since support from a single side is not enough.
+    This is verified on the simulated scenarios, not guaranteed: adaptive or
+    mixed-factor brigades are not excluded.
     """
     unique = dedupe_last(ratings)
     if not unique:

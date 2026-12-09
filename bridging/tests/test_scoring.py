@@ -1,6 +1,7 @@
 import numpy as np
+from bridging.model import fit
 from bridging.scoring import score
-from bridging.types import HELPFUL, NOT_HELPFUL, Rating
+from bridging.types import HELPFUL, NOT_HELPFUL, SOMEWHAT, Rating
 
 PER_CAMP = 50
 
@@ -128,3 +129,28 @@ def test_side_factor_cutoff_excludes_near_zero_raters():
     result = score(ratings, **RELAXED, side_factor_cutoff=10.0)["x"]
     assert result.helpful_by_side == (0, 0)
     assert result.status == "not_bridging"
+
+
+def test_only_the_last_rating_decides_who_is_helpful():
+    ratings = _bridge()
+    assert sum(score(ratings)["x"].helpful_by_side) == 50
+    ratings += rated_by(["a0"], "x", NOT_HELPFUL)
+    assert sum(score(ratings)["x"].helpful_by_side) == 49
+
+
+def test_somewhat_raters_are_on_no_side():
+    ratings = background() + rated_by(camp("a", 25) + camp("b", 25), "x", SOMEWHAT)
+    result = score(ratings, **RELAXED)["x"]
+    assert result.helpful_by_side == (0, 0)
+    assert result.status == "not_bridging"
+
+
+def test_rater_exactly_at_the_cutoff_counts_on_its_side():
+    ratings = _bridge()
+    factors = fit(ratings, seed=0).rater_factors
+    helpful = camp("a", 25) + camp("b", 25)
+    for sign, index in ((1, 1), (-1, 0)):
+        edge = min(f for f in (sign * factors[r] for r in helpful) if f > 0.01)
+        at_cutoff = score(ratings, side_factor_cutoff=edge)["x"].helpful_by_side[index]
+        above = score(ratings, side_factor_cutoff=edge + 1e-9)["x"].helpful_by_side[index]
+        assert at_cutoff == above + 1

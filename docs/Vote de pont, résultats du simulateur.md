@@ -25,12 +25,12 @@ Attaques simulées : brigade de 20 % d'un camp (cible right-1 ou left-1), bots c
 ## La décision (A1)
 
 Les premières mesures montraient que l'algorithme du plan échouait ses objectifs de robustesse :
-seuil d'ordonnée à 0,40 trop proche des idées transversales honnêtes (0,41 en moyenne, minimum 0,36),
+seuil d'ordonnée à 0,40 trop proche des idées transversales honnêtes (0,41 en moyenne, de 0,36 à 0,47),
 et rien ne l'empêchait de déclarer « bridging » une idée soutenue d'un seul côté (cas d'un seul camp).
 
 Décision du fondateur :
 
-1. **Seuil d'ordonnée abaissé à 0,30.** Les idées transversales honnêtes passent (0,36 à 0,45), les
+1. **Seuil d'ordonnée abaissé à 0,30.** Les idées transversales honnêtes passent (0,36 à 0,47), les
    partisanes (0,19, maximum 0,23) et les faibles (-0,07) restent dehors.
 2. **Garde de diversité des évaluateurs.** Parmi les évaluateurs qui jugent l'idée « utile », on compte
    ceux dont le facteur est au moins +0,1 (côté positif) et au plus -0,1 (côté négatif). L'idée n'est
@@ -38,8 +38,12 @@ Décision du fondateur :
    au moins 20 % des deux côtés réunis. L'idée expose ce décompte (`helpful_by_side`) pour expliquer son
    statut.
 
-Effet voulu : un groupe, même nombreux, ne peut que ralentir une idée, jamais en promouvoir une, car
-un soutien venant d'un seul côté ne suffit pas.
+Effet voulu : un groupe, même nombreux, ne peut que ralentir une idée, pas en promouvoir une, car
+un soutien venant d'un seul côté ne suffit pas. C'est l'intention de conception, vérifiée sur les
+scénarios simulés, pas une garantie : des attaques adaptatives ne sont pas exclues.
+
+L'orientation (négatif, positif) de `helpful_by_side` est arbitraire d'un ajustement à l'autre : elle
+n'a aucun sens gauche ou droite.
 
 ## Mesures avant et après
 
@@ -56,7 +60,7 @@ un soutien venant d'un seul côté ne suffit pas.
 | Bots de bruit 10 % | 0/20 | 0/20 | 16/20 | 0/20 |
 
 Classification honnête (les trois idées transversales, et seulement elles, sont « bridging ») :
-13 graines sur 20 en échec avant, 0 sur 20 après (sans plus aucun xfail dans le test de population).
+15 graines sur 20 en échec avant, 0 sur 20 après (sans plus aucun xfail dans le test de population ; mesure avec le tirage du test de population, alors que le tableau ci-dessus utilise le tirage des scénarios d'attaque).
 
 Population d'un seul camp : avant, right-1, right-2 et right-3 sortaient « bridging » ; après,
 aucune idée ne l'est (la garde refuse, un côté est vide).
@@ -67,7 +71,7 @@ La brigade de 20 % rétrograde encore au moins une idée transversale sur 17 gra
 fait paraître clivantes. Les bots coordonnés à 20 % font de même (15 à 17 graines). Ce n'est pas une
 promotion, donc pas une prise de contrôle, mais un groupe organisé peut retarder le passage d'une
 bonne idée. Ce taux est suivi dans les tests (xfail strict : si l'algorithme s'améliore, les tests
-signalent qu'il faut les réviser) et doit être surveillé en production.
+signalent qu'il faut les réviser : brigades de 20 % et bots coordonnés à 20 %, cibles weak-1 et left-1) et doit être surveillé en production.
 
 ## Ce que prouve un `tools/check.py` vert
 

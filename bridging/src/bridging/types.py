@@ -35,5 +35,7 @@ class ItemScore:
     factor: float
     n_ratings: int
     status: Status
-    # Helpful raters on each side of the fitted axis: (negative, positive).
+    # Helpful raters on each side of the fitted axis: (negative, positive). The
+    # orientation of the axis is arbitrary and can flip between fits: the sides
+    # carry no left/right meaning.
     helpful_by_side: tuple[int, int] = (0, 0)
