@@ -56,7 +56,7 @@ bridging/
 
 ---
 
-### Tâche 1 : types et ajustement du modèle
+### Task 1: types et ajustement du modèle
 
 **Interfaces :**
 - Produit : `Rating(rater_id: str, item_id: str, value: float)` (dataclass figée ; `value` dans `{0.0, 0.5, 1.0}`, sinon `ValueError`).
@@ -68,7 +68,7 @@ bridging/
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(bridging): matrix factorization model`.
 
-### Tâche 2 : statuts des idées
+### Task 2: statuts des idées
 
 **Interfaces :**
 - Consomme : `fit`, `FitResult`.
@@ -80,7 +80,7 @@ bridging/
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(bridging): item status scoring`.
 
-### Tâche 3 : population simulée
+### Task 3: population simulée
 
 **Interfaces :**
 - Produit : `Participant(id: str, opinion: float)` (`opinion` dans [-1, 1]) ; `Idea(id: str, polarity: float, quality: float)` (`polarity` dans [-1, 1], `quality` dans [0, 1]).
@@ -92,7 +92,7 @@ bridging/
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès (si l'algorithme échoue ici, le signaler au lieu d'ajuster les paramètres de la population).
 - [ ] **Étape 5 :** commit `feat(bridging): synthetic population`.
 
-### Tâche 4 : attaques et scénarios
+### Task 4: attaques et scénarios
 
 **Interfaces :**
 - Consomme : tâches 1 à 3.

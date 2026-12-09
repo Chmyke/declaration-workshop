@@ -71,7 +71,7 @@ Chaque application contient `models.py`, `services.py`, `views.py`, `urls.py`, `
 
 ---
 
-### Tâche 1 : socle du dépôt
+### Task 1: socle du dépôt
 
 **Fichiers :** tout ce qui est au premier niveau ci-dessus, `platform/manage.py`, `platform/workshop/*`, `platform/templates/base.html`, `platform/tests/test_smoke.py`.
 
@@ -96,7 +96,7 @@ def test_languages():
 - [ ] **Étape 4 :** `uv run python tools/check.py` passe.
 - [ ] **Étape 5 :** commit `chore: bootstrap workshop repository`.
 
-### Tâche 2 : comptes, invitations, comptes IA
+### Task 2: comptes, invitations, comptes IA
 
 **Fichiers :** `platform/accounts/{models,services,views,urls,admin}.py`, templates, `platform/accounts/tests/test_accounts.py`.
 
@@ -127,7 +127,7 @@ def test_public_handle_is_unique(member): ...
 - [ ] **Étape 4 :** les tests passent ; `tools/check.py` passe.
 - [ ] **Étape 5 :** commit `feat(accounts): invitations, roles and AI accounts`.
 
-### Tâche 3 : interrupteurs de modules
+### Task 3: interrupteurs de modules
 
 **Fichiers :** `platform/features/{models,services,templatetags/features.py,admin}.py`, `platform/features/tests/test_features.py`.
 
@@ -139,7 +139,7 @@ def test_public_handle_is_unique(member): ...
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(features): module switches`.
 
-### Tâche 4 : journal chaîné par empreintes
+### Task 4: journal chaîné par empreintes
 
 **Fichiers :** `platform/journal/{models,services}.py`, `platform/core/immutable.py`, `platform/journal/tests/test_journal.py`.
 
@@ -167,7 +167,7 @@ def test_tampering_detected():
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(journal): hash-chained append-only journal`.
 
-### Tâche 5 : texte de la déclaration et lecture publique
+### Task 5: texte de la déclaration et lecture publique
 
 **Fichiers :** `platform/declaration/{models,services,views,urls,rendering}.py`, templates, `platform/declaration/tests/`.
 
@@ -181,7 +181,7 @@ def test_tampering_detected():
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(declaration): versioned articles and public reading`.
 
-### Tâche 6 : amendements et soutiens
+### Task 6: amendements et soutiens
 
 **Fichiers :** `platform/amendments/{models,services,views,urls}.py`, templates, `platform/amendments/tests/`.
 
@@ -197,7 +197,7 @@ def test_tampering_detected():
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter services, formulaires et vues htmx. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(amendments): proposals, revisions and support`.
 
-### Tâche 7 : arguments et reformulation obligatoire
+### Task 7: arguments et reformulation obligatoire
 
 **Fichiers :** `platform/debate/{models,services,views,urls}.py`, templates, `platform/debate/tests/`.
 
@@ -226,7 +226,7 @@ def test_acceptance_is_bound_to_revision(...): # nouvelle révision de l'argumen
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter (horloge passée en paramètre, aucune lecture directe de `now()` dans les règles). **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(debate): arguments with mandatory reformulation`.
 
-### Tâche 8 : comité, décisions motivées, adoption
+### Task 8: comité, décisions motivées, adoption
 
 **Fichiers :** `platform/committee/{models,services,views,urls}.py`, templates, `platform/committee/tests/`.
 
@@ -240,7 +240,7 @@ def test_acceptance_is_bound_to_revision(...): # nouvelle révision de l'argumen
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(committee): reviews, quorum votes and adoption`.
 
-### Tâche 9 : archive Git publique et contrôle de concordance
+### Task 9: archive Git publique et contrôle de concordance
 
 **Fichiers :** `platform/archive/{services,management/commands/export_archive.py,management/commands/check_archive.py}`, `platform/archive/tests/`.
 
@@ -254,7 +254,7 @@ def test_acceptance_is_bound_to_revision(...): # nouvelle révision de l'argumen
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** succès.
 - [ ] **Étape 5 :** commit `feat(archive): public git export and consistency check`.
 
-### Tâche 10 : comptes IA, transcriptions et parcours complet
+### Task 10: comptes IA, transcriptions et parcours complet
 
 **Fichiers :** `platform/accounts/models.py` (modèle `Transcript`), `platform/debate/services.py` et `platform/amendments/services.py` (contrôle), templates, `platform/tests/test_end_to_end.py`.
 
@@ -266,7 +266,7 @@ def test_acceptance_is_bound_to_revision(...): # nouvelle révision de l'argumen
 - [ ] **Étape 2 :** échec. **Étape 3 :** implémenter. **Étape 4 :** `uv run python tools/check.py` passe.
 - [ ] **Étape 5 :** commit `feat: AI transcripts and end-to-end workflow`.
 
-### Tâche 11 : masquage motivé et anonymisation
+### Task 11: masquage motivé et anonymisation
 
 **Fichiers :** `platform/moderation/{models,services,views}.py`, templates, `platform/moderation/tests/`.
 
