@@ -8,6 +8,7 @@ urlpatterns = [
     path("", include("amendments.urls")),
     path("", include("debate.urls")),
     path("", include("committee.urls")),
+    path("", include("accounts.transcript_urls")),
     path("i18n/", include("django.conf.urls.i18n")),
     path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),

@@ -1,6 +1,7 @@
-from accounts.services import can_write
+from accounts.services import can_write, resolve_actor, resolve_transcript
 from amendments.models import Amendment, AmendmentRevision
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 from features.services import require_module
@@ -42,18 +43,24 @@ def _resolve_contest(value):
 def post_argument(request, pk):
     _require_writer(request)
     amendment = get_object_or_404(Amendment, pk=pk)
-    form = ArgumentForm(request.POST)
+    form = ArgumentForm(request.POST, user=request.user)
     if not form.is_valid():
         return _back(request, amendment, [m for errs in form.errors.values() for m in errs])
     data = form.cleaned_data
     try:
-        services.post_argument(
-            request.user,
-            amendment,
-            data["side"],
-            data["body"],
-            _resolve_contest(data["contests"]),
-        )
+        with transaction.atomic():
+            actor = resolve_actor(request.user, data["acting_as"])
+            transcript = resolve_transcript(
+                request.user, actor, data["transcript"], data["transcript_content"]
+            )
+            services.post_argument(
+                actor,
+                amendment,
+                data["side"],
+                data["body"],
+                _resolve_contest(data["contests"]),
+                transcript=transcript,
+            )
     except ValidationError as exc:
         return _back(request, amendment, exc.messages)
     return _back(request, amendment)
@@ -64,11 +71,17 @@ def _reformulate(request, target):
     amendment = (
         target.argument.amendment if isinstance(target, ArgumentRevision) else target.amendment
     )
-    form = ReformulationForm(request.POST)
+    form = ReformulationForm(request.POST, user=request.user)
     if not form.is_valid():
         return _back(request, amendment, [m for errs in form.errors.values() for m in errs])
+    data = form.cleaned_data
     try:
-        services.reformulate(request.user, target, form.cleaned_data["body"])
+        with transaction.atomic():
+            actor = resolve_actor(request.user, data["acting_as"])
+            transcript = resolve_transcript(
+                request.user, actor, data["transcript"], data["transcript_content"]
+            )
+            services.reformulate(actor, target, data["body"], transcript=transcript)
     except ValidationError as exc:
         return _back(request, amendment, exc.messages)
     return _back(request, amendment)

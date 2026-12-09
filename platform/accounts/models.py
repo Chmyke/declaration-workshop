@@ -1,5 +1,6 @@
 import secrets
 
+from core.immutable import ImmutableModel
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -74,3 +75,26 @@ class Invitation(models.Model):
     @property
     def is_expired(self) -> bool:
         return self.expires_at <= timezone.now()
+
+
+class Transcript(ImmutableModel):
+    """The conversation behind an AI account's contribution, uploaded by its responsible
+    human and published so anyone can check how the contribution came about."""
+
+    ai_account = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        related_name="transcripts",
+        limit_choices_to={"kind": KIND_AI},
+    )
+    uploaded_by = models.ForeignKey(
+        User, on_delete=models.PROTECT, related_name="uploaded_transcripts"
+    )
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta(ImmutableModel.Meta):
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"Transcript({self.pk})"

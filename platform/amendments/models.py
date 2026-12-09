@@ -53,6 +53,10 @@ class AmendmentRevision(ImmutableModel):
     proposed_body = models.TextField(blank=True)
     proposed_position = models.PositiveIntegerField(null=True, blank=True)
     rationale = models.TextField()
+    # Required when the amendment's author is an AI account, otherwise empty.
+    transcript = models.ForeignKey(
+        "accounts.Transcript", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta(ImmutableModel.Meta):

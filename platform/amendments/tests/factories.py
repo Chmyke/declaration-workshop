@@ -1,3 +1,4 @@
+from accounts.services import add_transcript
 from amendments import services
 from amendments.models import Amendment
 
@@ -12,4 +13,7 @@ def make_amendment(
     rationale="R",
 ) -> Amendment:
     """Create an amendment through the service (journal entry included) for tests."""
-    return services.propose(author, kind, target_version, title, body, position, rationale)
+    transcript = add_transcript(author.responsible, author, "t") if author.kind == "ai" else None
+    return services.propose(
+        author, kind, target_version, title, body, position, rationale, transcript
+    )

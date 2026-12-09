@@ -1,0 +1,1 @@
+{% load i18n %}{% if account.kind == "ai" %}<span class="ai-badge"><strong>{% trans "AI" %}</strong> {{ account.ai_system }} {{ account.ai_version }}, {{ date|date:"Y-m-d" }}{% if transcript %}, <a href="{% url 'transcript_detail' transcript.pk %}">{% trans "transcript" %}</a>{% endif %}</span>{% endif %}

@@ -1,9 +1,10 @@
 from functools import wraps
 
-from accounts.services import can_write
+from accounts.services import can_write, resolve_actor, resolve_transcript
 from declaration.models import Article
 from declaration.services import current_version
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from features.services import require_module
@@ -51,10 +52,12 @@ def detail(request, pk):
         "amendments/detail.html",
         {
             "amendment": amendment,
-            "revisions": amendment.revisions.order_by("number"),
+            "revisions": amendment.revisions.select_related("transcript").order_by("number"),
             "founding_items": amendment.founding_items.all(),
             "support_count": amendment.supports.count(),
-            "is_author": user.is_authenticated and user.pk == amendment.author_id,
+            "is_author": user.is_authenticated
+            and user.pk in (amendment.author_id, amendment.author.responsible_id),
+            "author_is_ai": amendment.author.kind == "ai",
             "errors": request.session.pop("amendment_errors", []),
         },
     )
@@ -64,20 +67,30 @@ def detail(request, pk):
 @writer_required
 def propose(request, key=None):
     article = get_object_or_404(Article, key=key) if key else None
-    form = ProposalForm(request.POST or None, initial={"kind": "modify" if article else "create"})
+    form = ProposalForm(
+        request.POST or None,
+        user=request.user,
+        initial={"kind": "modify" if article else "create"},
+    )
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         target = current_version(article) if article else None
         try:
-            amendment = services.propose(
-                request.user,
-                data["kind"],
-                target,
-                data["title"],
-                data["body"],
-                data["position"],
-                data["rationale"],
-            )
+            with transaction.atomic():
+                actor = resolve_actor(request.user, data["acting_as"])
+                transcript = resolve_transcript(
+                    request.user, actor, data["transcript"], data["transcript_content"]
+                )
+                amendment = services.propose(
+                    actor,
+                    data["kind"],
+                    target,
+                    data["title"],
+                    data["body"],
+                    data["position"],
+                    data["rationale"],
+                    transcript=transcript,
+                )
         except ValidationError as exc:
             for message in _error_messages(exc):
                 form.add_error(None, message)
@@ -93,7 +106,9 @@ def revise(request, pk):
     last = amendment.latest_revision
     form = RevisionForm(
         request.POST or None,
+        user=request.user,
         initial={
+            "acting_as": amendment.author_id if amendment.author.kind == "ai" else "",
             "title": last.proposed_title,
             "body": last.proposed_body,
             "position": last.proposed_position,
@@ -103,19 +118,20 @@ def revise(request, pk):
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         try:
-            if amendment.state == Amendment.NEEDS_UPDATE:
-                services.update_to_current(
-                    amendment,
-                    request.user,
-                    title=data["title"],
-                    body=data["body"],
-                    position=data["position"],
-                    rationale=data["rationale"],
+            with transaction.atomic():
+                actor = resolve_actor(request.user, data["acting_as"])
+                transcript = resolve_transcript(
+                    request.user, actor, data["transcript"], data["transcript_content"]
                 )
-            else:
-                services.revise(
+                action = (
+                    services.update_to_current
+                    if amendment.state == Amendment.NEEDS_UPDATE
+                    else services.revise
+                )
+                action(
                     amendment,
-                    request.user,
+                    actor,
+                    transcript=transcript,
                     title=data["title"],
                     body=data["body"],
                     position=data["position"],
@@ -129,10 +145,14 @@ def revise(request, pk):
     return render(request, "amendments/revise.html", {"form": form, "amendment": amendment})
 
 
-def _post_action(request, pk, action):
-    amendment = get_object_or_404(Amendment, pk=pk)
+def _post_action(request, pk, action, on_behalf=False):
+    amendment = get_object_or_404(Amendment.objects.select_related("author"), pk=pk)
     try:
-        action(amendment, request.user)
+        # The responsible human withdraws an AI-authored amendment on its behalf.
+        actor = request.user
+        if on_behalf and amendment.author.responsible_id == request.user.pk:
+            actor = amendment.author
+        action(amendment, actor)
     except ValidationError as exc:
         request.session["amendment_errors"] = _error_messages(exc)
     return redirect("amendment_detail", pk=amendment.pk)
@@ -142,7 +162,7 @@ def _post_action(request, pk, action):
 @require_POST
 @writer_required
 def withdraw(request, pk):
-    return _post_action(request, pk, services.withdraw)
+    return _post_action(request, pk, services.withdraw, on_behalf=True)
 
 
 @require_module("amendments")

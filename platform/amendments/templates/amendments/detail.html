@@ -20,6 +20,7 @@
         {% if revision.proposed_position is not None %}({% trans "position" %} {{ revision.proposed_position }}){% endif %}
         <pre>{{ revision.proposed_body }}</pre>
         <p>{{ revision.rationale }}</p>
+        {% include "accounts/ai_badge.html" with account=amendment.author transcript=revision.transcript date=revision.created_at %}
       </li>
     {% endfor %}
   </ol>
@@ -30,6 +31,7 @@
     {% if is_author %}
       <a href="{% url 'amendment_revise' amendment.pk %}">{% trans "Revise" %}</a>
       <form method="post" action="{% url 'amendment_withdraw' amendment.pk %}">{% csrf_token %}
+        {% if author_is_ai %}<input type="hidden" name="acting_as" value="{{ amendment.author_id }}">{% endif %}
         <button type="submit">{% trans "Withdraw" %}</button></form>
     {% endif %}
   {% endif %}

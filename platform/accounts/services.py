@@ -5,8 +5,9 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from journal.services import record
 
-from .models import Invitation, User
+from .models import Invitation, Transcript, User
 from .rules import KIND_AI, KIND_HUMAN, can_vote_or_support, can_write  # noqa: F401
 
 
@@ -89,3 +90,58 @@ def create_ai_account(
     user.full_clean(exclude=["username"])
     user.save()
     return user
+
+
+@transaction.atomic
+def add_transcript(uploader: User, ai_account: User, content: str) -> Transcript:
+    """Publish the transcript behind an AI account's contribution; only its responsible
+    human may upload it."""
+    if ai_account.kind != KIND_AI or uploader.pk != ai_account.responsible_id:
+        raise PermissionDenied
+    if not (content or "").strip():
+        raise ValidationError(_("A transcript cannot be empty."))
+    transcript = Transcript.objects.create(
+        ai_account=ai_account, uploaded_by=uploader, content=content
+    )
+    record(
+        "accounts.transcript_added",
+        uploader,
+        {"transcript": transcript.pk, "ai_account": ai_account.pk},
+    )
+    return transcript
+
+
+def check_transcript(author: User, transcript: Transcript | None) -> None:
+    """An AI account's contribution needs one of its own transcripts; a human's has none."""
+    if author.kind == KIND_AI:
+        if transcript is None or transcript.ai_account_id != author.pk:
+            raise ValidationError(_("A contribution by an AI account needs its own transcript."))
+    elif transcript is not None:
+        raise ValidationError(_("Only an AI account's contribution carries a transcript."))
+
+
+def resolve_actor(user: User, actor_id) -> User:
+    """The account `user` writes as: themselves, or an AI account they are responsible for."""
+    if actor_id in (None, "") or str(actor_id) == str(user.pk):
+        return user
+    ai = User.objects.filter(pk=actor_id, kind=KIND_AI).first() if str(actor_id).isdigit() else None
+    if ai is None or ai.responsible_id != user.pk:
+        raise PermissionDenied
+    return ai
+
+
+def resolve_transcript(user: User, actor: User, transcript_id, content: str) -> Transcript | None:
+    """The transcript to attach for `actor`: freshly uploaded `content`, or one already
+    published for that AI account. None for a human actor (the service then checks)."""
+    if actor.kind != KIND_AI:
+        return None
+    if (content or "").strip():
+        return add_transcript(user, actor, content)
+    if transcript_id:
+        found = None
+        if str(transcript_id).isdigit():
+            found = Transcript.objects.filter(pk=transcript_id, ai_account=actor).first()
+        if found is None:
+            raise ValidationError(_("Unknown transcript."))
+        return found
+    return None

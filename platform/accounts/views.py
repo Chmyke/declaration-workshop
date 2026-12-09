@@ -1,10 +1,10 @@
 from django.contrib.auth import login
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import AcceptInvitationForm
-from .models import Invitation
-from .services import accept_invitation
+from .forms import AcceptInvitationForm, TranscriptForm
+from .models import Invitation, Transcript
+from .services import accept_invitation, add_transcript, can_write, resolve_actor
 
 
 def _add_errors(form, error: ValidationError) -> None:
@@ -28,3 +28,27 @@ def accept(request, token):
             login(request, user)
             return redirect("home")
     return render(request, "accounts/accept.html", {"form": form, "usable": usable})
+
+
+def transcript_detail(request, pk):
+    transcript = get_object_or_404(
+        Transcript.objects.select_related("ai_account", "uploaded_by"), pk=pk
+    )
+    return render(request, "accounts/transcript_detail.html", {"transcript": transcript})
+
+
+def transcript_new(request):
+    """The responsible human publishes a transcript for one of their AI accounts."""
+    if not can_write(request.user):
+        raise PermissionDenied
+    form = TranscriptForm(request.POST or None, user=request.user)
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        try:
+            ai_account = resolve_actor(request.user, data["ai_account"])
+            transcript = add_transcript(request.user, ai_account, data["content"])
+        except ValidationError as error:
+            _add_errors(form, error)
+        else:
+            return redirect("transcript_detail", pk=transcript.pk)
+    return render(request, "accounts/transcript_new.html", {"form": form})

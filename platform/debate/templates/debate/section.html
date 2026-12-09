@@ -6,10 +6,12 @@
   {% for row in rationales %}
     <div>
       <p>{% blocktrans with n=row.obj.number %}Rationale, revision {{ n }}{% endblocktrans %}: {{ row.obj.rationale }}</p>
+      {% include "accounts/ai_badge.html" with account=amendment.author transcript=row.obj.transcript date=row.obj.created_at %}
       {% include "debate/reformulations.html" with reformulations=row.reformulations %}
       {% if row.can_reformulate and debatable %}
         <form method="post" action="{% url 'reformulate_rationale' row.obj.pk %}">{% csrf_token %}
           <textarea name="body" required></textarea>
+          {% include "accounts/acting_as_fields.html" %}
           <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
       {% endif %}
     </div>
@@ -25,10 +27,12 @@
       {% for revision in argument.revisions %}
         <div>
           <p>{% blocktrans with n=revision.obj.number %}Revision {{ n }}{% endblocktrans %}: {{ revision.obj.body }}</p>
+          {% include "accounts/ai_badge.html" with account=argument.obj.author transcript=revision.obj.transcript date=revision.obj.created_at %}
           {% include "debate/reformulations.html" with reformulations=revision.reformulations %}
           {% if revision.can_reformulate and debatable %}
             <form method="post" action="{% url 'reformulate_argument' revision.obj.pk %}">{% csrf_token %}
               <textarea name="body" required></textarea>
+              {% include "accounts/acting_as_fields.html" %}
               <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
           {% endif %}
         </div>
@@ -47,6 +51,7 @@
         <option value="">{% trans "Contests nothing" %}</option>
         {% for value, label in contestable %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
       </select>
+      {% include "accounts/acting_as_fields.html" %}
       <button type="submit">{% trans "Post" %}</button></form>
   {% endif %}
 </section>

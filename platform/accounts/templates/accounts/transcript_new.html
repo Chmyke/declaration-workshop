@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Upload a transcript" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Upload a transcript" %}</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% trans "Upload" %}</button></form>
+{% endblock %}

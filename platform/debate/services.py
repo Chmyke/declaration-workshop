@@ -3,7 +3,7 @@ first restates it in words its author accepts. The clock is always a parameter."
 
 from datetime import datetime
 
-from accounts.services import can_write
+from accounts.services import can_write, check_transcript
 from amendments.models import Amendment, AmendmentRevision
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
@@ -79,12 +79,13 @@ def can_reformulate(contester, target) -> bool:
     return not can_contest(contester, target)
 
 
-def reformulate(contester, target, body) -> Reformulation:
+def reformulate(contester, target, body, transcript=None) -> Reformulation:
     if not can_write(contester):
         raise PermissionDenied
     decider = decider_of(target)
     if contester.pk in (target_author(target).pk, getattr(decider, "pk", None)):
         raise PermissionDenied
+    check_transcript(contester, transcript)
     if can_contest(contester, target):
         raise ValidationError(_("You can already contest this text."))
     if not (body or "").strip():
@@ -99,7 +100,9 @@ def reformulate(contester, target, body) -> Reformulation:
             contester=contester, state=Reformulation.PENDING, **filters
         ).exists():
             raise ValidationError(_("You already have a pending reformulation of this text."))
-        reformulation = Reformulation.objects.create(contester=contester, body=body, **filters)
+        reformulation = Reformulation.objects.create(
+            contester=contester, body=body, transcript=transcript, **filters
+        )
         record(
             "debate.reformulated",
             contester,
@@ -132,9 +135,10 @@ def decide_reformulation(reformulation, decider, accept: bool) -> Reformulation:
     return reformulation
 
 
-def post_argument(author, amendment, side, body, contests=None) -> Argument:
+def post_argument(author, amendment, side, body, contests=None, transcript=None) -> Argument:
     if not can_write(author):
         raise PermissionDenied
+    check_transcript(author, transcript)
     if side not in Argument.SIDES:
         raise ValidationError(_("Unknown side."))
     if not (body or "").strip():
@@ -151,7 +155,9 @@ def post_argument(author, amendment, side, body, contests=None) -> Argument:
         amendment = Amendment.objects.select_for_update().get(pk=amendment.pk)
         _check_debatable(amendment)
         argument = Argument.objects.create(amendment=amendment, side=side, author=author, **fields)
-        ArgumentRevision.objects.create(argument=argument, number=1, body=body)
+        ArgumentRevision.objects.create(
+            argument=argument, number=1, body=body, transcript=transcript
+        )
         payload = {"argument": argument.pk, "amendment": amendment.pk, "side": side}
         if contests is not None:
             payload["contests_kind"] = _target_label(contests)
@@ -160,17 +166,21 @@ def post_argument(author, amendment, side, body, contests=None) -> Argument:
     return argument
 
 
-def revise_argument(argument, author, body) -> ArgumentRevision:
+def revise_argument(argument, author, body, transcript=None) -> ArgumentRevision:
     """Author only: add a new revision. Earlier acceptances stay bound to earlier revisions."""
     if author.pk != argument.author_id:
         raise PermissionDenied
+    check_transcript(author, transcript)
     if not (body or "").strip():
         raise ValidationError(_("An argument cannot be empty."))
     with transaction.atomic():
         amendment = Amendment.objects.select_for_update().get(pk=argument.amendment_id)
         _check_debatable(amendment)
         revision = ArgumentRevision.objects.create(
-            argument=argument, number=argument.latest_revision.number + 1, body=body
+            argument=argument,
+            number=argument.latest_revision.number + 1,
+            body=body,
+            transcript=transcript,
         )
         record(
             "debate.argument_revised",

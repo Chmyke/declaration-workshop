@@ -61,6 +61,9 @@ class ArgumentRevision(ImmutableModel):
     argument = models.ForeignKey(Argument, on_delete=models.PROTECT, related_name="revisions")
     number = models.PositiveIntegerField()
     body = models.TextField()
+    transcript = models.ForeignKey(
+        "accounts.Transcript", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta(ImmutableModel.Meta):
@@ -102,6 +105,9 @@ class Reformulation(models.Model):
         related_name="reformulations",
     )
     body = models.TextField()
+    transcript = models.ForeignKey(
+        "accounts.Transcript", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
     state = models.CharField(max_length=10, choices=[(s, s) for s in STATES], default=PENDING)
     created_at = models.DateTimeField(default=timezone.now)
     decided_at = models.DateTimeField(null=True, blank=True)

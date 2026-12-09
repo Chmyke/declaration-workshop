@@ -1,6 +1,6 @@
 """Proposing, revising, withdrawing and supporting amendments."""
 
-from accounts.services import can_vote_or_support, can_write
+from accounts.services import can_vote_or_support, can_write, check_transcript
 from declaration.services import current_version
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.validators import validate_slug
@@ -48,9 +48,12 @@ def _clean_revision_fields(kind, title, body, position):
     return title, body, position
 
 
-def propose(author, kind, target_version, title, body, position, rationale) -> Amendment:
+def propose(
+    author, kind, target_version, title, body, position, rationale, transcript=None
+) -> Amendment:
     if not can_write(author):
         raise PermissionDenied
+    check_transcript(author, transcript)
     if kind == Amendment.FOUNDING:
         raise ValidationError(_("Use propose_founding for a founding amendment."))
     if kind not in Amendment.KINDS:
@@ -69,6 +72,7 @@ def propose(author, kind, target_version, title, body, position, rationale) -> A
             proposed_body=body,
             proposed_position=position,
             rationale=rationale,
+            transcript=transcript,
         )
         record("amendment.proposed", author, {"amendment": amendment.pk, "kind": kind})
     return amendment
@@ -114,11 +118,12 @@ def _require_author(amendment, author):
         raise PermissionDenied
 
 
-def _new_revision(amendment, **fields) -> AmendmentRevision:
+def _new_revision(amendment, transcript=None, **fields) -> AmendmentRevision:
     """Copy the latest revision, apply `fields`, validate for the amendment's kind."""
     allowed = {"title", "body", "position", "rationale"}
     if set(fields) - allowed:
         raise ValidationError(_("Unknown field."))
+    check_transcript(amendment.author, transcript)
     last = amendment.latest_revision
     title = fields.get("title", last.proposed_title)
     body = fields.get("body", last.proposed_body)
@@ -138,16 +143,17 @@ def _new_revision(amendment, **fields) -> AmendmentRevision:
         proposed_body=body,
         proposed_position=position,
         rationale=rationale,
+        transcript=transcript,
     )
 
 
-def revise(amendment, author, **fields) -> AmendmentRevision:
+def revise(amendment, author, transcript=None, **fields) -> AmendmentRevision:
     _require_author(amendment, author)
     with transaction.atomic():
         amendment = Amendment.objects.select_for_update().get(pk=amendment.pk)
         if amendment.state not in REVISABLE:
             raise ValidationError(_("This amendment can no longer be revised."))
-        revision = _new_revision(amendment, **fields)
+        revision = _new_revision(amendment, transcript, **fields)
         record(
             "amendment.revised",
             author,
@@ -170,7 +176,7 @@ def withdraw(amendment, author) -> Amendment:
     return amendment
 
 
-def update_to_current(amendment, author, **fields) -> AmendmentRevision:
+def update_to_current(amendment, author, transcript=None, **fields) -> AmendmentRevision:
     """Re-aim a `needs_update` amendment at the article's current version."""
     _require_author(amendment, author)
     with transaction.atomic():
@@ -180,7 +186,7 @@ def update_to_current(amendment, author, **fields) -> AmendmentRevision:
         if amendment.target_version is None:
             raise ValidationError(_("This amendment has no target version."))
         amendment.target_version = current_version(amendment.target_version.article)
-        revision = _new_revision(amendment, **fields)
+        revision = _new_revision(amendment, transcript, **fields)
         amendment.state = Amendment.OPEN
         amendment.save(update_fields=["state", "target_version"])
         record(
