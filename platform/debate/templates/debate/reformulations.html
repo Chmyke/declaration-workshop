@@ -1,6 +1,6 @@
-{% load i18n %}{% if reformulations %}<ul>
+{% load i18n moderation_tags %}{% if reformulations %}<ul>
   {% for row in reformulations %}
-    <li>{{ row.obj.contester.public_handle }}: {{ row.obj.body }} [{{ row.obj.state }}]
+    <li>{% masked_notice row.obj as masked %}{{ row.obj.contester.public_handle }}: {% if masked %}{{ masked }}{% else %}{{ row.obj.body }}{% endif %} [{{ row.obj.state }}]
       {% include "accounts/ai_badge.html" with account=row.obj.contester transcript=row.obj.transcript date=row.obj.created_at %}
       {% if row.can_decide %}
         <form method="post" action="{% url 'reformulation_decide' row.obj.pk %}">{% csrf_token %}

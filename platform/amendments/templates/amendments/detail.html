@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% load i18n debate_tags %}
+{% load i18n debate_tags moderation_tags %}
 {% block title %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endblock %}
 {% block content %}
   <h1>{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}</h1>
+  {% masked_notice amendment as masked %}
   <p>{{ amendment.kind }}, {{ amendment.state }}, {{ amendment.author.public_handle }}</p>
   {% if amendment.target_version %}
     <p><a href="{% url 'article' amendment.target_version.article.key %}">{{ amendment.target_version }}</a></p>
@@ -10,16 +11,20 @@
   {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
   {% if founding_items %}
     <h2>{% trans "Articles" %}</h2>
-    <ul>{% for item in founding_items %}<li>{{ item.position }}. {{ item.title }} ({{ item.key }})</li>{% endfor %}</ul>
+    <ul>{% for item in founding_items %}<li>{{ item.position }}. {% if masked %}{{ masked }}{% else %}{{ item.title }}{% endif %} ({{ item.key }})</li>{% endfor %}</ul>
   {% endif %}
   <h2>{% trans "Revisions" %}</h2>
   <ol>
     {% for revision in revisions %}
       <li>
-        {% if revision.proposed_title %}<strong>{{ revision.proposed_title }}</strong>{% endif %}
-        {% if revision.proposed_position is not None %}({% trans "position" %} {{ revision.proposed_position }}){% endif %}
-        <pre>{{ revision.proposed_body }}</pre>
-        <p>{{ revision.rationale }}</p>
+        {% if masked %}
+          <p>{{ masked }}</p>
+        {% else %}
+          {% if revision.proposed_title %}<strong>{{ revision.proposed_title }}</strong>{% endif %}
+          {% if revision.proposed_position is not None %}({% trans "position" %} {{ revision.proposed_position }}){% endif %}
+          <pre>{{ revision.proposed_body }}</pre>
+          <p>{{ revision.rationale }}</p>
+        {% endif %}
         {% include "accounts/ai_badge.html" with account=amendment.author transcript=revision.transcript date=revision.created_at %}
       </li>
     {% endfor %}

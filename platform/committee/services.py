@@ -38,7 +38,7 @@ TARGETED_KINDS = (Amendment.MODIFY, Amendment.DELETE, Amendment.MOVE)
 KEY_MAX_LENGTH = 40
 
 
-def _require_committee(user) -> None:
+def require_committee(user) -> None:
     """Committee decisions are human: an AI account flagged committee is refused."""
     if not (user.is_authenticated and user.is_committee and can_vote_or_support(user)):
         raise PermissionDenied
@@ -67,7 +67,7 @@ def adoption_for(version: ArticleVersion) -> Adoption | None:
 
 
 def open_review(amendment: Amendment, member) -> Review:
-    _require_committee(member)
+    require_committee(member)
     with transaction.atomic():
         amendment = Amendment.objects.select_for_update().get(pk=amendment.pk)
         if amendment.state != Amendment.OPEN:
@@ -84,7 +84,7 @@ def open_review(amendment: Amendment, member) -> Review:
 
 
 def cast_vote(review: Review, member, approve: bool) -> CommitteeVote:
-    _require_committee(member)
+    require_committee(member)
     try:
         with transaction.atomic():
             amendment_id = Review.objects.values_list("amendment_id", flat=True).get(pk=review.pk)
@@ -231,7 +231,7 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
     Raises QuorumNotReached below 3 votes (nothing changes) and StaleAmendment when the
     amendment targets a version that is no longer current (it becomes `needs_update`, its
     review is cancelled, and that outcome is committed before the exception is raised)."""
-    _require_committee(member)
+    require_committee(member)
     _require_motivation(motivation)
     outcome = None  # "stale" or "withdrawn": committed, then reported by an exception
     response = None
@@ -330,7 +330,7 @@ def recused_pks(reformulation: Reformulation) -> set[int]:
 
 
 def _require_arbiter(reformulation: Reformulation, member) -> None:
-    _require_committee(member)
+    require_committee(member)
     if member.pk in recused_pks(reformulation):
         raise PermissionDenied
 

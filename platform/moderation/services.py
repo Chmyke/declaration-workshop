@@ -1,0 +1,191 @@
+"""Reasoned masking of contributions and anonymization of accounts.
+
+Masking hides a contribution from public pages; the row is kept (the journal and the
+archive hash chain must stay verifiable). The committee decides with the same quorum and
+majority rule as every other decision, and the contribution's author does not vote."""
+
+import secrets
+import string
+from collections.abc import Mapping
+from typing import NamedTuple
+
+from accounts.models import Anonymization, Transcript, User
+from accounts.services import handle_hash
+from amendments.models import Amendment
+from committee.models import allow_signatories
+from committee.rules import tally
+from committee.services import require_committee
+from debate.models import Argument, Reformulation
+from debate.services import party_pk
+from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
+from django.utils.translation import gettext as _
+from journal.models import JournalEntry
+from journal.services import record
+
+from .models import Masking
+
+# Contributions only: an adopted article version is the declaration itself.
+MASKABLE = (Amendment, Argument, Reformulation, Transcript)
+ANONYMOUS_NAME = "Anonymous contributor"
+HANDLE_PREFIX = "anon-"
+HANDLE_SUFFIX_LENGTH = 8
+_HANDLE_ALPHABET = string.ascii_lowercase + string.digits
+
+
+def _content_type(obj) -> ContentType:
+    return ContentType.objects.get_for_model(type(obj))
+
+
+def _require_maskable(obj) -> None:
+    if not isinstance(obj, MASKABLE):
+        raise ValidationError(_("This content cannot be masked."))
+
+
+def _author_parties(obj) -> set[int]:
+    """The humans answering for the contribution: they are recused from masking it."""
+    if isinstance(obj, Transcript):
+        accounts = [obj.uploaded_by, obj.ai_account]
+    elif isinstance(obj, Reformulation):
+        accounts = [obj.contester]
+    else:
+        accounts = [obj.author]
+    return {party_pk(account) for account in accounts}
+
+
+def is_masked(obj) -> bool:
+    return (
+        isinstance(obj, MASKABLE)
+        and Masking.objects.filter(content_type=_content_type(obj), object_id=obj.pk).exists()
+    )
+
+
+def masked_notice(obj) -> str:
+    """The public replacement text of a masked contribution, or "" when it is not masked."""
+    if not isinstance(obj, MASKABLE):
+        return ""
+    reason = (
+        Masking.objects.filter(content_type=_content_type(obj), object_id=obj.pk)
+        .values_list("reason", flat=True)
+        .first()
+    )
+    return "" if reason is None else _("Masked content: %(reason)s") % {"reason": reason}
+
+
+def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
+    """Mask `obj` if the committee `votes` (member -> in favour) approve.
+
+    Raises QuorumNotReached below 3 votes, ValidationError when the vote fails, the reason
+    is empty, the object cannot be masked or is already masked, and PermissionDenied when a
+    voter is not a human committee member or is on the author's side."""
+    _require_maskable(obj)
+    if not (reason or "").strip():
+        raise ValidationError(_("A reason is required."))
+    parties = _author_parties(obj)
+    for member in votes:
+        require_committee(member)
+        if party_pk(member) in parties:
+            raise PermissionDenied
+    if not tally(list(votes.values())):
+        raise ValidationError(_("The committee did not approve the masking."))
+    content_type = _content_type(obj)
+    try:
+        with transaction.atomic():
+            if Masking.objects.filter(content_type=content_type, object_id=obj.pk).exists():
+                raise ValidationError(_("This content is already masked."))
+            masking = Masking.objects.create(
+                content_type=content_type, object_id=obj.pk, reason=reason
+            )
+            with allow_signatories():
+                masking.decided_by.set([member for member, approve in votes.items() if approve])
+            record(
+                "moderation.masked",
+                None,
+                {
+                    "content_type": f"{content_type.app_label}.{content_type.model}",
+                    "id": obj.pk,
+                    "reason": reason,
+                    "approvals": sum(1 for approve in votes.values() if approve),
+                    "votes": len(votes),
+                },
+            )
+    except IntegrityError:
+        raise ValidationError(_("This content is already masked.")) from None
+    return masking
+
+
+class MaskedNotice(NamedTuple):
+    kind: str
+    object_id: int
+    reason: str
+    date: str
+
+
+def masked_notices() -> list[MaskedNotice]:
+    """Every masking, oldest first: what the public archive records in place of the content."""
+    return [
+        MaskedNotice(
+            masking.content_type.model,
+            masking.object_id,
+            masking.reason,
+            f"{masking.created_at:%Y-%m-%d}",
+        )
+        for masking in Masking.objects.select_related("content_type")
+    ]
+
+
+# Anonymization
+
+
+def _new_anonymous_handle() -> str:
+    while True:
+        suffix = "".join(secrets.choice(_HANDLE_ALPHABET) for _i in range(HANDLE_SUFFIX_LENGTH))
+        handle = HANDLE_PREFIX + suffix
+        if not User.objects.filter(public_handle=handle).exists():
+            return handle
+
+
+def anonymize(user: User, requested_by: User) -> User:
+    """Replace the identity of `user`; their contributions stay, under the new handle.
+
+    Allowed for the user themselves or a human committee member. The journal never records
+    the old handle or name: only a hash is kept (`Anonymization`) so earlier entries, which
+    cannot be rewritten, are displayed under the current handle."""
+    if requested_by.pk != user.pk:
+        require_committee(requested_by)
+    elif not requested_by.is_authenticated:
+        raise PermissionDenied
+    with transaction.atomic():
+        user = User.objects.select_for_update().get(pk=user.pk)
+        if Anonymization.objects.filter(user=user).exists():
+            raise ValidationError(_("This account is already anonymous."))
+        Anonymization.objects.create(user=user, old_handle_hash=handle_hash(user.public_handle))
+        handle = _new_anonymous_handle()
+        user.public_handle = handle
+        user.username = handle
+        user.display_name = ANONYMOUS_NAME
+        user.email = ""
+        user.set_unusable_password()
+        user.save()
+        actor = user if requested_by.pk == user.pk else requested_by
+        record("account.anonymized", actor, {"user": user.pk, "handle": handle})
+    return user
+
+
+def handle_map() -> dict[str, str]:
+    """Hash of an old handle -> the account's current handle, for stored handles."""
+    return {
+        row.old_handle_hash: row.user.public_handle
+        for row in Anonymization.objects.select_related("user")
+    }
+
+
+def displayed_handle(stored: str, mapping: dict[str, str]) -> str:
+    """The handle to show for a handle stored in a journal entry."""
+    return mapping.get(handle_hash(stored), stored) if stored else stored
+
+
+def journal_rows(entries) -> list[tuple[JournalEntry, str]]:
+    mapping = handle_map()
+    return [(entry, displayed_handle(entry.actor_handle, mapping)) for entry in entries]

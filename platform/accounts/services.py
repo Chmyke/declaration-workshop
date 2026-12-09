@@ -1,5 +1,7 @@
 """Business logic for invitations and accounts."""
 
+import hashlib
+
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
@@ -7,7 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from journal.services import record
 
-from .models import Invitation, Transcript, User
+from .models import Anonymization, Invitation, Transcript, User
 from .rules import KIND_AI, KIND_HUMAN, can_vote_or_support, can_write  # noqa: F401
 
 
@@ -21,8 +23,18 @@ def create_invitation(inviter: User, email: str) -> Invitation:
     return Invitation.objects.create(email=email, invited_by=inviter)
 
 
+def handle_hash(public_handle: str) -> str:
+    """SHA-256 hex digest identifying a handle without publishing it."""
+    return hashlib.sha256(public_handle.encode("utf-8")).hexdigest()
+
+
 def _check_handle_free(public_handle: str) -> None:
-    if User.objects.filter(public_handle=public_handle).exists():
+    # A handle of an anonymized account stays reserved: journal entries written under it
+    # are mapped to that account by hash, so a newcomer must not inherit them.
+    if (
+        User.objects.filter(public_handle=public_handle).exists()
+        or Anonymization.objects.filter(old_handle_hash=handle_hash(public_handle)).exists()
+    ):
         raise ValidationError({"public_handle": _("This handle is already taken.")})
 
 

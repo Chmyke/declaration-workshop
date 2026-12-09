@@ -2,6 +2,7 @@ from accounts.models import Transcript
 from accounts.services import can_write
 from django import template
 from features.services import is_enabled
+from moderation.services import masked_notice
 
 from .. import services
 from ..models import Reformulation
@@ -62,7 +63,8 @@ def debate_section(context, amendment):
                     contestable.append(
                         (
                             f"arg:{revision.pk}",
-                            f"{argument.author.public_handle}: {revision.body[:60]}",
+                            f"{argument.author.public_handle}: "
+                            f"{masked_notice(argument) or revision.body[:60]}",
                         )
                     )
             arguments.append({"obj": argument, "revisions": revisions})
@@ -78,7 +80,11 @@ def debate_section(context, amendment):
             )
             if any(services.can_contest(a, revision) for a in actors):
                 contestable.append(
-                    (f"rat:{revision.pk}", f"#{revision.number}: {revision.rationale[:60]}")
+                    (
+                        f"rat:{revision.pk}",
+                        f"#{revision.number}: "
+                        f"{masked_notice(amendment) or revision.rationale[:60]}",
+                    )
                 )
     return {
         "enabled": enabled,

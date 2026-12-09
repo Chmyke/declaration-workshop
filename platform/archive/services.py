@@ -17,6 +17,7 @@ from declaration.services import current_text
 from django.conf import settings
 from journal.models import JournalEntry
 from journal.services import verify_chain
+from moderation.services import masked_notices
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +31,7 @@ LICENSE_TEXT = (
     "Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode\n"
 )
 HASHES_PATH = "journal/hashes.txt"
+MASKED_PATH = "moderation/masked.md"
 
 
 GIT_TIMEOUT = 60  # seconds, for every git call including push
@@ -100,6 +102,19 @@ def _hashes_file() -> bytes:
     return "".join(lines).encode()
 
 
+def _masked_file() -> bytes | None:
+    """The record of masked contributions, or None when nothing is masked. Contributions are
+    never exported, so this file only states that a masking happened, and why."""
+    notices = masked_notices()
+    if not notices:
+        return None
+    lines = ["# Masked contributions\n", "\n"]
+    lines += [
+        f"- {n.kind} {n.object_id}, {n.date}: {' '.join(n.reason.split())}\n" for n in notices
+    ]
+    return "".join(lines).encode()
+
+
 def _journal_rows() -> list[tuple[int, str]]:
     return list(JournalEntry.objects.order_by("seq").values_list("seq", "hash"))
 
@@ -153,6 +168,9 @@ def export(repo_path: Path, amendment_id: int | None = None) -> str | None:
             raise ValueError(f"Refusing to write outside the articles directory: {relative}")
         _write(target, content)
     _write(repo_path / HASHES_PATH, _hashes_file())
+    masked = _masked_file()
+    if masked is not None:
+        _write(repo_path / MASKED_PATH, masked)
     _write(repo_path / "LICENSE", LICENSE_TEXT.encode())
 
     _git(repo_path, "add", "-A")
@@ -239,6 +257,16 @@ def verify_archive(repo_path: Path) -> list[str]:
                     problems.append(f"Journal hash differs for entry {seq}")
             for seq in sorted(set(archived) - {str(s) for s in rows}):
                 problems.append(f"Unexpected journal hash for entry {seq}")
+
+    if committed is not None:
+        expected_masked = _masked_file()
+        archived_masked = committed.get(MASKED_PATH)
+        if expected_masked is not None and archived_masked is None:
+            problems.append(f"Masked contributions file missing: {MASKED_PATH}")
+        elif expected_masked is not None and archived_masked != expected_masked:
+            problems.append(f"Masked contributions file differs from the database: {MASKED_PATH}")
+        elif expected_masked is None and archived_masked is not None:
+            problems.append(f"Unexpected masked contributions file: {MASKED_PATH}")
 
     for seq in verify_chain():
         problems.append(f"Journal chain invalid at entry {seq}")

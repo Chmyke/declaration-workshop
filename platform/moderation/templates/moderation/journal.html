@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Journal" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Journal" %}</h1>
+  <table>
+    <tbody>
+      {% for entry, handle in rows %}
+        <tr>
+          <td>{{ entry.seq }}</td>
+          <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ entry.event }}</td>
+          <td>{{ handle }}</td>
+          <td>{{ entry.payload }}</td>
+          <td><code>{{ entry.hash }}</code></td>
+        </tr>
+      {% empty %}
+        <tr><td>{% trans "The journal is empty." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+{% endblock %}

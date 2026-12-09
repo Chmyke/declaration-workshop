@@ -98,3 +98,19 @@ class Transcript(ImmutableModel):
 
     def __str__(self):
         return f"Transcript({self.pk})"
+
+
+class Anonymization(ImmutableModel):
+    """Proof that an account was anonymized. Only a hash of the old handle is kept, so the
+    hash-chained journal (which stores handles as written) can still be mapped to the
+    account's current handle without ever publishing the old one."""
+
+    user = models.OneToOneField(User, on_delete=models.PROTECT, related_name="anonymization")
+    old_handle_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta(ImmutableModel.Meta):
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"Anonymization({self.user_id})"

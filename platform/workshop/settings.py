@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "debate",
     "committee",
     "archive",
+    "moderation",
 ]
 
 MIDDLEWARE = [
