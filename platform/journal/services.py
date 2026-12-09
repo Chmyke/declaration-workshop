@@ -28,8 +28,25 @@ def compute_hash(entry: JournalEntry) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _refuse_floats(value) -> None:
+    if isinstance(value, float):
+        raise ValueError("Journal payloads cannot contain floats.")
+    if isinstance(value, dict):
+        for item in value.values():
+            _refuse_floats(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            _refuse_floats(item)
+
+
 def record(event: str, actor, payload: dict) -> JournalEntry:
-    """Append an entry. The payload must never contain an email address."""
+    """Append an entry. The payload must never contain an email address.
+
+    The payload is normalized through JSON before hashing so the hash covers exactly what is
+    stored; floats are refused because databases may not round-trip them identically.
+    """
+    _refuse_floats(payload)
+    payload = json.loads(json.dumps(payload, allow_nan=False, sort_keys=True))
     with transaction.atomic():
         last = JournalEntry.objects.select_for_update().order_by("-seq").first()
         entry = JournalEntry(

@@ -1,5 +1,8 @@
 import pytest
 from core.immutable import ImmutableError
+from django.contrib.auth import get_user_model
+from django.db import IntegrityError, transaction
+from django.db.models.signals import pre_delete
 from journal.models import JournalEntry
 from journal.services import record, verify_chain
 from journal.tests.helpers import raw_update_payload
@@ -58,3 +61,68 @@ def test_tampering_detected():
     record("b", None, {"n": 2})
     raw_update_payload(1, {"n": 9})
     assert verify_chain() == [1, 2]
+
+
+def test_new_instance_with_existing_pk_cannot_overwrite():
+    e = record("x", None, {})
+    forged = JournalEntry(pk=e.pk, seq=e.seq, created_at=e.created_at, event="forged", hash="h")
+    with pytest.raises(IntegrityError):
+        with transaction.atomic():
+            forged.save()
+    forged = JournalEntry(pk=e.pk, seq=e.seq, created_at=e.created_at, event="forged", hash="h")
+    with pytest.raises(ImmutableError):
+        forged.save(force_update=True)
+    with pytest.raises(ImmutableError):
+        e.save(update_fields=["event"])
+    assert JournalEntry.objects.get(pk=e.pk).event == "x"
+
+
+def test_base_manager_is_guarded():
+    record("x", None, {})
+    with pytest.raises(ImmutableError):
+        JournalEntry._base_manager.all().update(event="z")
+    with pytest.raises(ImmutableError):
+        JournalEntry._base_manager.all().delete()
+
+
+def test_bulk_create_conflict_handling_refused():
+    e = record("x", None, {})
+    dup = JournalEntry(seq=e.seq, created_at=e.created_at, event="forged", hash="h")
+    with pytest.raises(ImmutableError):
+        JournalEntry.objects.bulk_create(
+            [dup], update_conflicts=True, unique_fields=["seq"], update_fields=["event"]
+        )
+    with pytest.raises(ImmutableError):
+        JournalEntry.objects.bulk_create([dup], ignore_conflicts=True)
+    assert JournalEntry.objects.get(pk=e.pk).event == "x"
+
+
+def test_cascade_delete_receiver_refuses_immutable_rows():
+    e = record("x", None, {})
+    with pytest.raises(ImmutableError):
+        pre_delete.send(sender=JournalEntry, instance=e, using="default", origin=e)
+    # Other models are unaffected.
+    pre_delete.send(sender=get_user_model(), instance=None, using="default", origin=None)
+
+
+def test_collector_refuses_immutable_rows():
+    from django.db.models.deletion import Collector
+
+    e = record("x", None, {})
+    collector = Collector(using="default")
+    collector.collect([e])
+    with pytest.raises(ImmutableError):
+        collector.delete()
+
+
+def test_float_payload_refused():
+    with pytest.raises(ValueError):
+        record("x", None, {"a": [1, {"b": 1.5}]})
+    assert JournalEntry.objects.count() == 0
+
+
+def test_payload_is_normalized_before_hashing():
+    e = record("x", None, {2: (1, 2)})
+    stored = JournalEntry.objects.get(pk=e.pk)
+    assert stored.payload == {"2": [1, 2]}
+    assert verify_chain() == []
