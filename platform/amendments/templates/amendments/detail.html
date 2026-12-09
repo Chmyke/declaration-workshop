@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endblock %}
+{% block content %}
+  <h1>{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}</h1>
+  <p>{{ amendment.kind }}, {{ amendment.state }}, {{ amendment.author.public_handle }}</p>
+  {% if amendment.target_version %}
+    <p><a href="{% url 'article' amendment.target_version.article.key %}">{{ amendment.target_version }}</a></p>
+  {% endif %}
+  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
+  {% if founding_items %}
+    <h2>{% trans "Articles" %}</h2>
+    <ul>{% for item in founding_items %}<li>{{ item.position }}. {{ item.title }} ({{ item.key }})</li>{% endfor %}</ul>
+  {% endif %}
+  <h2>{% trans "Revisions" %}</h2>
+  <ol>
+    {% for revision in revisions %}
+      <li>
+        {% if revision.proposed_title %}<strong>{{ revision.proposed_title }}</strong>{% endif %}
+        {% if revision.proposed_position is not None %}({% trans "position" %} {{ revision.proposed_position }}){% endif %}
+        <pre>{{ revision.proposed_body }}</pre>
+        <p>{{ revision.rationale }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+  <p>{% blocktrans count counter=support_count %}{{ counter }} supporter{% plural %}{{ counter }} supporters{% endblocktrans %}</p>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'amendment_support' amendment.pk %}">{% csrf_token %}
+      <button type="submit">{% trans "Support" %}</button></form>
+    {% if is_author %}
+      <a href="{% url 'amendment_revise' amendment.pk %}">{% trans "Revise" %}</a>
+      <form method="post" action="{% url 'amendment_withdraw' amendment.pk %}">{% csrf_token %}
+        <button type="submit">{% trans "Withdraw" %}</button></form>
+    {% endif %}
+  {% endif %}
+{% endblock %}

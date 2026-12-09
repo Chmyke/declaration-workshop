@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Amendments" %}{% endblock %}
+{% block content %}
+  <h1>{% blocktrans with title=article.key %}Amendments to {{ title }}{% endblocktrans %}</h1>
+  <p><a href="{% url 'article' article.key %}">{% trans "back to the article" %}</a>
+    | <a href="{% url 'amendment_propose' article.key %}">{% trans "Propose an amendment" %}</a></p>
+  <ul>
+    {% for amendment in amendments %}
+      <li><a href="{% url 'amendment_detail' amendment.pk %}">#{{ amendment.pk }}</a>
+        {{ amendment.kind }}, {{ amendment.state }}, {{ amendment.author.public_handle }}</li>
+    {% empty %}
+      <li>{% trans "No amendments yet." %}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

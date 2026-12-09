@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "features",
     "declaration",
     "journal",
+    "amendments",
 ]
 
 MIDDLEWARE = [

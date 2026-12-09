@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Revise the amendment" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Revise the amendment" %}</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% trans "Save a new revision" %}</button></form>
+{% endblock %}
