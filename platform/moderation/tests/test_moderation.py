@@ -397,3 +397,34 @@ def test_unexpected_integrity_error_is_not_masked(amendment, yes, monkeypatch):
     monkeypatch.setattr(Masking.objects, "create", boom)
     with pytest.raises(IntegrityError):
         mask(amendment, yes, REASON)
+
+
+def test_masking_open_amendment_rejects_it_and_leaves_dashboard(client, amendment, board, yes):
+    client.force_login(board[3])
+    assert f"/amendments/{amendment.pk}/" in get_page(client, "/committee/")
+    mask(amendment, yes, REASON)
+    amendment.refresh_from_db()
+    assert amendment.state == "rejected"
+    assert f"/amendments/{amendment.pk}/" not in get_page(client, "/committee/")
+    entry = JournalEntry.objects.get(event="moderation.masked")
+    assert entry.payload["amendment_state"] == "rejected"
+    assert verify_chain() == []
+
+
+def test_masking_under_review_amendment_rejects_it(client, amendment, board, yes):
+    committee.open_review(amendment, board[3])
+    client.force_login(board[3])
+    assert f"/amendments/{amendment.pk}/" in get_page(client, "/committee/reviews/1/")
+    mask(amendment, yes, REASON)
+    amendment.refresh_from_db()
+    assert amendment.state == "rejected"
+    assert f"/amendments/{amendment.pk}/" not in get_page(client, "/committee/")
+
+
+def test_masking_withdrawn_amendment_keeps_its_state(amendment, yes):
+    from amendments import services as amendment_services
+
+    amendment_services.withdraw(amendment, amendment.author)
+    mask(amendment, yes, REASON)
+    amendment.refresh_from_db()
+    assert amendment.state == "withdrawn"

@@ -25,9 +25,12 @@ from django.utils.translation import gettext as _
 from journal.models import JournalEntry
 from journal.services import record
 
+from . import models
 from .models import Masking
 
 # Contributions only: an adopted article version is the declaration itself.
+# A masked amendment in one of these states is closed as rejected.
+NON_TERMINAL = (Amendment.OPEN, Amendment.UNDER_REVIEW, Amendment.NEEDS_UPDATE)
 MASKABLE = (Amendment, Argument, Reformulation, Transcript)
 ANONYMOUS_NAME = "Anonymous contributor"
 HANDLE_SUFFIX_LENGTH = 8
@@ -55,10 +58,7 @@ def _author_parties(obj) -> set[int]:
 
 
 def is_masked(obj) -> bool:
-    return (
-        isinstance(obj, MASKABLE)
-        and Masking.objects.filter(content_type=_content_type(obj), object_id=obj.pk).exists()
-    )
+    return isinstance(obj, MASKABLE) and models.is_masked(obj)
 
 
 def masked_notice(obj) -> str:
@@ -90,13 +90,14 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
     if not tally(list(votes.values())):
         raise ValidationError(_("The committee did not approve the masking."))
     content_type = _content_type(obj)
+    extra: dict = {}
     try:
         with transaction.atomic():
             if isinstance(obj, Amendment):
                 # Lock order of the committee: article, amendment, then reviews.
                 if obj.target_version_id is not None:
                     Article.objects.select_for_update().get(pk=obj.target_version.article_id)
-                Amendment.objects.select_for_update().get(pk=obj.pk)
+                locked = Amendment.objects.select_for_update().get(pk=obj.pk)
             if Masking.objects.filter(content_type=content_type, object_id=obj.pk).exists():
                 raise ValidationError(_("This content is already masked."))
             masking = Masking.objects.create(
@@ -106,6 +107,10 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
                 masking.decided_by.set([member for member, approve in votes.items() if approve])
             if isinstance(obj, Amendment):
                 cancel_review_on_masking(obj)
+                if locked.state in NON_TERMINAL:
+                    locked.state = Amendment.REJECTED
+                    locked.save(update_fields=["state"])
+                    extra["amendment_state"] = Amendment.REJECTED
             record(
                 "moderation.masked",
                 None,
@@ -115,6 +120,7 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
                     "reason": reason,
                     "approvals": sum(1 for approve in votes.values() if approve),
                     "votes": len(votes),
+                    **extra,
                 },
             )
     except IntegrityError:
