@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Committee" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Committee" %}</h1>
+  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
+  <h2>{% trans "Amendments open for review" %}</h2>
+  <ul>
+    {% for amendment in amendments %}
+      <li>
+        <a href="{% url 'amendment_detail' amendment.pk %}">{{ amendment }}</a>
+        <form method="post" action="{% url 'committee_open_review' amendment.pk %}">{% csrf_token %}
+          <button type="submit">{% trans "Open review" %}</button></form>
+      </li>
+    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
+  </ul>
+  <h2>{% trans "Open reviews" %}</h2>
+  <ul>
+    {% for review in reviews %}
+      <li><a href="{% url 'committee_review' review.pk %}">{{ review }}</a></li>
+    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
+  </ul>
+  <h2>{% trans "Escalated reformulations" %}</h2>
+  <ul>
+    {% for reformulation in reformulations %}
+      <li><a href="{% url 'committee_arbitration' reformulation.pk %}">{{ reformulation }}</a></li>
+    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
+  </ul>
+{% endblock %}

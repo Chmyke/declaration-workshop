@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "journal",
     "amendments",
     "debate",
+    "committee",
 ]
 
 MIDDLEWARE = [

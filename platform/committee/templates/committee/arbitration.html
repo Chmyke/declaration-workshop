@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Arbitration" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Arbitration" %}</h1>
+  <p>{{ reformulation }}</p>
+  <blockquote>{{ reformulation.body }}</blockquote>
+  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
+  <h2>{% trans "Votes" %}</h2>
+  <ul>
+    {% for vote in votes %}
+      <li>{{ vote.member.public_handle }}: {% if vote.uphold %}{% trans "uphold" %}{% else %}{% trans "overrule" %}{% endif %}</li>
+    {% empty %}<li>{% trans "No votes yet." %}</li>{% endfor %}
+  </ul>
+  {% if arbitration %}
+    <h2>{% trans "Decision" %}</h2>
+    <p><strong>{{ arbitration.decision }}</strong></p>
+    <p>{{ arbitration.motivation }}</p>
+    <p>{% trans "Signed by" %}
+      {% for signatory in arbitration.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  {% elif can_vote %}
+    <form method="post" action="{% url 'committee_arbitration_vote' reformulation.pk %}">{% csrf_token %}
+      <button type="submit" name="uphold" value="1">{% trans "Uphold" %}</button>
+      <button type="submit" name="uphold" value="0">{% trans "Overrule" %}</button>
+    </form>
+    <form method="post" action="{% url 'committee_arbitration_close' reformulation.pk %}">{% csrf_token %}
+      <label for="motivation">{% trans "Motivation" %}</label>
+      <textarea name="motivation" id="motivation" required></textarea>
+      <button type="submit">{% trans "Close the arbitration" %}</button>
+    </form>
+  {% endif %}
+{% endblock %}

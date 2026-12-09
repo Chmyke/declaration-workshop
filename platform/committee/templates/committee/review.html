@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with pk=review.pk %}Review {{ pk }}{% endblocktrans %}{% endblock %}
+{% block content %}
+  <h1>{% blocktrans with pk=review.pk %}Review {{ pk }}{% endblocktrans %}</h1>
+  <p><a href="{% url 'amendment_detail' amendment.pk %}">{{ amendment }}</a></p>
+  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
+  <h2>{% trans "Votes" %}</h2>
+  <ul>
+    {% for vote in votes %}
+      <li>{{ vote.member.public_handle }}: {% if vote.approve %}{% trans "approve" %}{% else %}{% trans "reject" %}{% endif %}</li>
+    {% empty %}<li>{% trans "No votes yet." %}</li>{% endfor %}
+  </ul>
+  {% if response %}
+    <h2>{% trans "Motivated response" %}</h2>
+    <p><strong>{{ response.decision }}</strong></p>
+    <p>{{ response.motivation }}</p>
+    <p>{% trans "Signed by" %}
+      {% for signatory in response.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  {% elif review.is_open and user.is_authenticated and user.is_committee %}
+    {% if can_vote %}
+      <form method="post" action="{% url 'committee_vote' review.pk %}">{% csrf_token %}
+        <button type="submit" name="approve" value="1">{% trans "Approve" %}</button>
+        <button type="submit" name="approve" value="0">{% trans "Reject" %}</button>
+      </form>
+    {% endif %}
+    {% if user.pk != amendment.author_id %}
+      <form method="post" action="{% url 'committee_close' review.pk %}">{% csrf_token %}
+        <label for="motivation">{% trans "Motivation" %}</label>
+        <textarea name="motivation" id="motivation" required></textarea>
+        <button type="submit">{% trans "Close the review" %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+{% endblock %}

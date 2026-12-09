@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n markdown %}
+{% load i18n markdown features committee_tags %}
 {% block title %}{{ current.title }}{% endblock %}
 {% block content %}
   <h1>{{ current.title }}</h1>
@@ -13,6 +13,7 @@
         {% if previous %}
           (<a href="{% url 'article_diff' article.key previous.number version.number %}">{% trans "changes" %}</a>)
         {% endif %}
+        {% if_module "committee" %}{% adoption_note version %}{% endif_module %}
       </li>
     {% endfor %}
   </ul>

@@ -1,0 +1,4 @@
+{% load i18n %}{% if adoption %}
+  (<a href="{% url 'amendment_detail' adoption.amendment_id %}">{% trans "amendment" %}</a>,
+  <a href="{% url 'committee_review' review.pk %}">{% trans "motivated response" %}</a>)
+{% endif %}
