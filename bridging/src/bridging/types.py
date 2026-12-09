@@ -1,6 +1,7 @@
 """Rating types shared by the fit, scoring and simulation modules."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 HELPFUL = 1.0
 SOMEWHAT = 0.5
@@ -20,3 +21,17 @@ class Rating:
     def __post_init__(self) -> None:
         if isinstance(self.value, bool) or self.value not in _ALLOWED_VALUES:
             raise ValueError(f"rating value must be one of {_ALLOWED_VALUES}, got {self.value!r}")
+
+
+Status = Literal["bridging", "not_bridging", "insufficient_data"]
+
+
+@dataclass(frozen=True)
+class ItemScore:
+    """Fitted score and status of one idea."""
+
+    item_id: str
+    intercept: float
+    factor: float
+    n_ratings: int
+    status: Status
