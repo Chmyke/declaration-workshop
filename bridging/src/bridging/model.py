@@ -33,7 +33,7 @@ class FitResult:
     item_factors: dict[str, float]
 
 
-def _dedupe_last(ratings: Iterable[Rating]) -> list[Rating]:
+def dedupe_last(ratings: Iterable[Rating]) -> list[Rating]:
     """Keep the last rating per (rater_id, item_id), in input order."""
     latest: dict[tuple[str, str], Rating] = {}
     for rating in ratings:
@@ -50,7 +50,7 @@ def fit(
     reg_intercept: float = 0.15,
     reg_factor: float = 0.03,
 ) -> FitResult:
-    unique = _dedupe_last(ratings)
+    unique = dedupe_last(ratings)
     if not unique:
         return FitResult(0.0, {}, {}, {}, {})
 

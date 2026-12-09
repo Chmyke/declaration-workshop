@@ -35,3 +35,5 @@ class ItemScore:
     factor: float
     n_ratings: int
     status: Status
+    # Helpful raters on each side of the fitted axis: (negative, positive).
+    helpful_by_side: tuple[int, int] = (0, 0)

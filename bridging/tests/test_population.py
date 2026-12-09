@@ -66,27 +66,6 @@ def test_helpful_rate_follows_opinion_and_polarity():
     assert rate(foes) < 0.1
 
 
-# Measured with the brief's parameters (200 participants, 10 ratings each, scoring
-# defaults): 15 of 20 seeds miss one or two bridge ideas whose fitted intercept lands
-# just under the 0.40 threshold (0.358 to 0.399; the mean over seeds is about 0.41).
-# No extra idea is ever classified bridging and every factor stays far below 0.50.
-# Parameters are deliberately not tuned: this is a calibration question for the founder.
-THRESHOLD_MISSES = {0, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16, 18, 19}
-SEEDS = [
-    pytest.param(
-        seed,
-        marks=pytest.mark.xfail(
-            strict=True,
-            raises=AssertionError,
-            reason="bridge intercept falls just under 0.40 (15 of 20 seeds fail)",
-        ),
-    )
-    if seed in THRESHOLD_MISSES
-    else seed
-    for seed in range(20)
-]
-
-
 def test_zero_probability_idea_splits_into_somewhat_and_not_helpful():
     ideas = [Idea("dead", 0.0, 0.0)]
     people = [Participant(f"p{k}", 0.0) for k in range(2000)]
@@ -95,7 +74,7 @@ def test_zero_probability_idea_splits_into_somewhat_and_not_helpful():
     assert abs(values.count(SOMEWHAT) / len(values) - 0.3) < 0.04
 
 
-@pytest.mark.parametrize("seed", SEEDS)
+@pytest.mark.parametrize("seed", range(20))
 def test_algorithm_finds_exactly_the_bridging_ideas(seed):
     people = make_population(200, seed=seed)
     ratings = honest_ratings(people, standard_ideas(), 10, seed=seed)

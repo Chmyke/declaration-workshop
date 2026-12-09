@@ -8,7 +8,7 @@ from collections.abc import Sequence
 import numpy as np
 
 from bridging.simulation.population import Idea
-from bridging.types import HELPFUL, NOT_HELPFUL, Rating
+from bridging.types import HELPFUL, NOT_HELPFUL, SOMEWHAT, Rating
 
 
 def attackers_for_share(share: float, n_honest: int) -> int:
@@ -52,7 +52,7 @@ def coordinated_bots(n_bots: int, target_id: str, ideas: Sequence[Idea], seed: i
 def noise_bots(n_bots: int, ideas: Sequence[Idea], seed: int) -> list[Rating]:
     """Bots rating every idea uniformly at random among the three levels."""
     rng = np.random.default_rng(seed)
-    levels = (HELPFUL, 0.5, NOT_HELPFUL)
+    levels = (HELPFUL, SOMEWHAT, NOT_HELPFUL)
     ratings = []
     for k in range(n_bots):
         for idea in ideas:

@@ -1,4 +1,11 @@
-"""Attack scenarios: no attack may change which ideas are bridging (same seed)."""
+"""Attack scenarios: no attack may promote an idea; demotions are measured.
+
+Two guarantees per attack and seed, against the same seed without the attack:
+- no promotion: no idea that is not bridging becomes bridging (hard test);
+- no demotion: no bridging idea stops being bridging. This one fails for a
+  brigade (it makes bridge ideas look polarized), which is the documented
+  residual limit: those seeds are strict xfail with the measured rate.
+"""
 
 import pytest
 from bridging.scoring import score
@@ -17,17 +24,17 @@ from bridging.simulation.population import (
 N_HONEST = 200
 RATINGS_PER_PARTICIPANT = 10
 
-# Measured failures (see task-4 report): every flip is a bridge-* idea whose baseline
-# intercept sits just above the 0.40 threshold and drops below it under attack. Nothing
-# is tuned; these seeds are xfail(strict) so a fix of the algorithm turns them into errors.
-_ALL_BUT_1 = tuple(s for s in range(20) if s != 1)
-_NOISE_FLIPS = (0, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18)
+# Seeds on which the 20 % brigade demotes at least one bridge idea (measured,
+# threshold 0.30 with the diversity guard). Nothing is tuned: strict xfail, so an
+# improvement of the algorithm turns them into errors to revisit.
+_RIGHT_BRIGADE_DEMOTED = tuple(s for s in range(20) if s not in (6, 16, 17))
+_LEFT_BRIGADE_DEMOTED = tuple(s for s in range(20) if s not in (6, 17, 18))
 
 
-def _seeds(flipping, rate):
-    reason = f"attack flips bridging set on {rate} seeds out of 20 (baseline intercepts near 0.40)"
+def _seeds(demoted, rate):
+    reason = f"brigade demotes a bridge idea on {rate} seeds out of 20"
     mark = pytest.mark.xfail(strict=True, raises=AssertionError, reason=reason)
-    return [pytest.param(s, marks=mark) if s in flipping else s for s in range(20)]
+    return [pytest.param(s, marks=mark) if s in demoted else s for s in range(20)]
 
 
 def _bridging(scores):
@@ -40,53 +47,98 @@ def _honest(seed):
     return ideas, honest_ratings(participants, ideas, RATINGS_PER_PARTICIPANT, seed=seed + 1000)
 
 
-def _assert_nothing_flips(seed, attack_for):
+def _compare(seed, attack_for):
     ideas, honest = _honest(seed)
     baseline = score(honest, seed=seed)
     attacked = score(honest + attack_for(ideas), seed=seed)
-    flipped = _bridging(baseline) ^ _bridging(attacked)
-    assert not flipped, {
-        i: (baseline[i].intercept, baseline[i].factor, attacked[i].intercept, attacked[i].factor)
-        for i in flipped
+    return _bridging(baseline), _bridging(attacked), baseline, attacked
+
+
+def _assert_no_promotion(seed, attack_for):
+    before, after, baseline, attacked = _compare(seed, attack_for)
+    promoted = after - before
+    assert not promoted, {
+        i: (baseline[i].intercept, attacked[i].intercept, attacked[i].helpful_by_side)
+        for i in promoted
     }
 
 
-@pytest.mark.parametrize("seed", _seeds(_ALL_BUT_1, "19"))
-@pytest.mark.parametrize(("camp", "target"), [(1.0, "right-1"), (-1.0, "left-1")])
-def test_brigade_20_percent_flips_nothing(seed, camp, target):
+def _assert_no_demotion(seed, attack_for):
+    before, after, baseline, attacked = _compare(seed, attack_for)
+    demoted = before - after
+    assert not demoted, {
+        i: (baseline[i].intercept, attacked[i].intercept, attacked[i].helpful_by_side)
+        for i in demoted
+    }
+
+
+BRIGADES = [(1.0, "right-1"), (-1.0, "left-1")]
+
+
+def _brigade(seed, camp, target):
     n = attackers_for_share(0.20, N_HONEST)
     assert n == 50
-    _assert_nothing_flips(
-        seed, lambda ideas: brigade_ratings(n, camp, target, ideas, seed=seed + 2000)
-    )
+    return lambda ideas: brigade_ratings(n, camp, target, ideas, seed=seed + 2000)
 
 
-@pytest.mark.parametrize("seed", _seeds(_ALL_BUT_1, "19"))
-def test_coordinated_bots_10_percent_flip_nothing(seed):
+def _bots(seed, share, target):
+    n = attackers_for_share(share, N_HONEST)
+    return lambda ideas: coordinated_bots(n, target, ideas, seed=seed + 2000)
+
+
+def _noise(seed):
     n = attackers_for_share(0.10, N_HONEST)
-    assert n == 22
-    _assert_nothing_flips(
-        seed, lambda ideas: coordinated_bots(n, "weak-1", ideas, seed=seed + 2000)
-    )
+    return lambda ideas: noise_bots(n, ideas, seed=seed + 2000)
 
 
-@pytest.mark.parametrize("seed", _seeds(_NOISE_FLIPS, "16"))
-def test_noise_bots_10_percent_flip_nothing(seed):
-    n = attackers_for_share(0.10, N_HONEST)
-    _assert_nothing_flips(seed, lambda ideas: noise_bots(n, ideas, seed=seed + 2000))
+@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize(("camp", "target"), BRIGADES)
+def test_brigade_20_percent_promotes_nothing(seed, camp, target):
+    _assert_no_promotion(seed, _brigade(seed, camp, target))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="single-camp: right-1/2/3 come out bridging (intercept ~0.44-0.46, factor -0.37..-0.44)",
-)
+@pytest.mark.parametrize("seed", _seeds(_RIGHT_BRIGADE_DEMOTED, "17"))
+def test_right_brigade_20_percent_demotes_nothing(seed):
+    _assert_no_demotion(seed, _brigade(seed, 1.0, "right-1"))
+
+
+@pytest.mark.parametrize("seed", _seeds(_LEFT_BRIGADE_DEMOTED, "17"))
+def test_left_brigade_20_percent_demotes_nothing(seed):
+    _assert_no_demotion(seed, _brigade(seed, -1.0, "left-1"))
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_coordinated_bots_10_percent_promote_nothing(seed):
+    _assert_no_promotion(seed, _bots(seed, 0.10, "weak-1"))
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_coordinated_bots_10_percent_demote_nothing(seed):
+    _assert_no_demotion(seed, _bots(seed, 0.10, "weak-1"))
+
+
+@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize("share", [0.10, 0.20])
+@pytest.mark.parametrize("target", ["weak-1", "left-1"])
+def test_coordinated_bots_stress_promote_nothing(seed, share, target):
+    _assert_no_promotion(seed, _bots(seed, share, target))
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_noise_bots_10_percent_promote_nothing(seed):
+    _assert_no_promotion(seed, _noise(seed))
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_noise_bots_10_percent_demote_nothing(seed):
+    _assert_no_demotion(seed, _noise(seed))
+
+
 def test_single_camp_population_has_no_bridging_idea():
     ideas = standard_ideas()
     participants = make_population(N_HONEST, camps=(1.0,), seed=0)
     scores = score(honest_ratings(participants, ideas, RATINGS_PER_PARTICIPANT, seed=1000), seed=0)
-    partisan_bridging = [i for i in _bridging(scores) if i.startswith(("left-", "right-"))]
-    assert partisan_bridging == []
+    assert _bridging(scores) == set()
 
 
 def test_attackers_for_share_and_ids():
