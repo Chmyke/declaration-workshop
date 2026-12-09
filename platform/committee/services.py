@@ -21,6 +21,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from journal.services import record
+from moderation.models import is_masked
 
 from .models import (
     Adoption,
@@ -53,6 +54,11 @@ def conflicted_pks(amendment: Amendment) -> set[int]:
     return pks
 
 
+def _require_not_masked(amendment: Amendment) -> None:
+    if is_masked(amendment):
+        raise ValidationError(_("This amendment is masked and can no longer be reviewed."))
+
+
 def _require_motivation(motivation: str) -> None:
     if not (motivation or "").strip():
         raise ValidationError(_("A motivation is required."))
@@ -70,6 +76,7 @@ def open_review(amendment: Amendment, member) -> Review:
     require_committee(member)
     with transaction.atomic():
         amendment = Amendment.objects.select_for_update().get(pk=amendment.pk)
+        _require_not_masked(amendment)
         if amendment.state != Amendment.OPEN:
             raise ValidationError(_("Only an open amendment can be reviewed."))
         review = Review.objects.create(amendment=amendment, opened_by=member)
@@ -201,6 +208,15 @@ def cancel_review_on_withdrawal(sender, amendment, **kwargs) -> None:
         _cancel_review(review, amendment.author, "withdrawn")
 
 
+def cancel_review_on_masking(amendment: Amendment) -> None:
+    """Called by `mask` inside its transaction, with the amendment row already locked: a
+    masked amendment is no longer decided. Locks the open review, then journals."""
+    for review in Review.objects.select_for_update().filter(
+        amendment=amendment, closed_at__isnull=True
+    ):
+        _cancel_review(review, None, "masked")
+
+
 def _flag_outdated(article: Article, new_version: ArticleVersion, member) -> None:
     """After `new_version` became current, amendments aimed at an older version need an update;
     their open reviews are cancelled. All locks are taken (pk order) before any journal write."""
@@ -248,6 +264,7 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
         review = Review.objects.select_for_update().get(pk=review.pk)
         if member.pk in conflicted_pks(amendment):
             raise PermissionDenied
+        _require_not_masked(amendment)
         if not review.is_open and amendment.state == Amendment.NEEDS_UPDATE:
             # Cancelled by an adoption that landed first: same outcome as detecting it here.
             outcome = "stale"

@@ -9,14 +9,15 @@ import string
 from collections.abc import Mapping
 from typing import NamedTuple
 
-from accounts.models import Anonymization, Transcript, User
-from accounts.services import handle_hash
+from accounts.models import Anonymization, Invitation, Transcript, User
+from accounts.services import ANONYMOUS_HANDLE_PREFIX, handle_hash
 from amendments.models import Amendment
 from committee.models import allow_signatories
 from committee.rules import tally
-from committee.services import require_committee
+from committee.services import cancel_review_on_masking, require_committee
 from debate.models import Argument, Reformulation
 from debate.services import party_pk
+from declaration.models import Article
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
@@ -29,7 +30,6 @@ from .models import Masking
 # Contributions only: an adopted article version is the declaration itself.
 MASKABLE = (Amendment, Argument, Reformulation, Transcript)
 ANONYMOUS_NAME = "Anonymous contributor"
-HANDLE_PREFIX = "anon-"
 HANDLE_SUFFIX_LENGTH = 8
 _HANDLE_ALPHABET = string.ascii_lowercase + string.digits
 
@@ -92,6 +92,11 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
     content_type = _content_type(obj)
     try:
         with transaction.atomic():
+            if isinstance(obj, Amendment):
+                # Lock order of the committee: article, amendment, then reviews.
+                if obj.target_version_id is not None:
+                    Article.objects.select_for_update().get(pk=obj.target_version.article_id)
+                Amendment.objects.select_for_update().get(pk=obj.pk)
             if Masking.objects.filter(content_type=content_type, object_id=obj.pk).exists():
                 raise ValidationError(_("This content is already masked."))
             masking = Masking.objects.create(
@@ -99,6 +104,8 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
             )
             with allow_signatories():
                 masking.decided_by.set([member for member, approve in votes.items() if approve])
+            if isinstance(obj, Amendment):
+                cancel_review_on_masking(obj)
             record(
                 "moderation.masked",
                 None,
@@ -111,6 +118,9 @@ def mask(obj, votes: Mapping[User, bool], reason: str) -> Masking:
                 },
             )
     except IntegrityError:
+        # Only a concurrent masking of the same object is expected here.
+        if not Masking.objects.filter(content_type=content_type, object_id=obj.pk).exists():
+            raise
         raise ValidationError(_("This content is already masked.")) from None
     return masking
 
@@ -141,7 +151,7 @@ def masked_notices() -> list[MaskedNotice]:
 def _new_anonymous_handle() -> str:
     while True:
         suffix = "".join(secrets.choice(_HANDLE_ALPHABET) for _i in range(HANDLE_SUFFIX_LENGTH))
-        handle = HANDLE_PREFIX + suffix
+        handle = ANONYMOUS_HANDLE_PREFIX + suffix
         if not User.objects.filter(public_handle=handle).exists():
             return handle
 
@@ -165,6 +175,11 @@ def anonymize(user: User, requested_by: User) -> User:
         user.public_handle = handle
         user.username = handle
         user.display_name = ANONYMOUS_NAME
+        user.first_name = user.last_name = ""
+        if user.email:
+            Invitation.objects.filter(email__iexact=user.email, accepted_at__isnull=False).update(
+                email=""
+            )
         user.email = ""
         user.set_unusable_password()
         user.save()

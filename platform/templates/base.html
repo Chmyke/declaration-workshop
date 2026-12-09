@@ -21,6 +21,7 @@
       <noscript><button type="submit">{% trans "Change" %}</button></noscript>
     </form>
     <a href="{% url 'journal' %}">{% trans "Journal" %}</a>
+    {% if user.is_authenticated %}<a href="{% url 'anonymize_account' %}">{% trans "Anonymize my account" %}</a>{% endif %}
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer>

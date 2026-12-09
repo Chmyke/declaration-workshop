@@ -4,4 +4,5 @@ from . import views
 
 urlpatterns = [
     path("journal/", views.journal, name="journal"),
+    path("account/anonymize/", views.anonymize_account, name="anonymize_account"),
 ]

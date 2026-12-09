@@ -30,6 +30,13 @@ class Masking(ImmutableModel):
         return f"masking of {self.content_type.model} {self.object_id}"
 
 
+def is_masked(obj) -> bool:
+    """True iff a masking exists for `obj` (a pure query, usable from any app)."""
+    return Masking.objects.filter(
+        content_type=ContentType.objects.get_for_model(type(obj)), object_id=obj.pk
+    ).exists()
+
+
 # Same guard as the committee signatories: writable only inside `allow_signatories()`.
 m2m_changed.connect(
     guard_signatories,

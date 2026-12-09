@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Anonymize my account" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Anonymize my account" %}</h1>
+  <p>{% trans "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone." %}</p>
+  <form method="post">{% csrf_token %}
+    <button type="submit">{% trans "Yes, anonymize my account" %}</button>
+  </form>
+  <a href="{% url 'home' %}">{% trans "Cancel" %}</a>
+{% endblock %}

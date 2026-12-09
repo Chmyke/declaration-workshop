@@ -1,5 +1,7 @@
+from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from journal.models import JournalEntry
 
 from . import services
@@ -18,3 +20,13 @@ def journal(request):
         "moderation/journal.html",
         {"page": page, "rows": services.journal_rows(page.object_list)},
     )
+
+
+@login_required
+def anonymize_account(request):
+    """Self-service anonymization: explicit confirmation, then the member is signed out."""
+    if request.method == "POST":
+        services.anonymize(request.user, requested_by=request.user)
+        logout(request)
+        return redirect("home")
+    return render(request, "moderation/anonymize.html")

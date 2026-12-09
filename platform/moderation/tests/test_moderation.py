@@ -1,10 +1,18 @@
 import subprocess
 
 import pytest
-from accounts.models import Anonymization, Transcript, User
-from accounts.services import add_transcript, create_ai_account, handle_hash
+from accounts.models import Anonymization, Invitation, Transcript, User
+from accounts.services import (
+    accept_invitation,
+    add_transcript,
+    create_ai_account,
+    create_invitation,
+    handle_hash,
+)
 from amendments.tests.factories import make_amendment
 from archive.services import export, verify_archive
+from committee import services as committee
+from committee.models import Adoption
 from committee.rules import QuorumNotReached
 from core.immutable import ImmutableError
 from debate import services as debate
@@ -87,13 +95,20 @@ def test_mask_needs_reason(amendment, yes):
         mask(amendment, yes, "  ")
 
 
-def test_author_party_is_recused(amendment, board, author, ai_user, version):
-    votes = {board[0]: True, board[1]: True, author: True}
+def test_author_on_committee_is_recused(amendment, board, author):
+    author.is_committee = True
+    author.save()
     with pytest.raises(PermissionDenied):
-        mask(amendment, votes, REASON)
-    # The responsible human of an AI author is recused too.
+        mask(amendment, {board[0]: True, board[1]: True, author: True}, REASON)
+    assert not is_masked(amendment)
+    # Without the author the same vote passes: the refusal came from the recusal.
+    mask(amendment, {board[0]: True, board[1]: True, board[2]: True}, REASON)
+
+
+def test_responsible_of_ai_author_is_recused(board, author, ai_user, version):
     ai_amendment = make_amendment(ai_user, version)
     author.is_committee = True
+    author.save()
     with pytest.raises(PermissionDenied):
         mask(ai_amendment, {board[0]: True, board[1]: True, author: True}, REASON)
 
@@ -154,20 +169,26 @@ def test_mask_argument_and_reformulation(client, amendment, other, board, yes):
     assert "Masked content: reformulation reason" in page
 
 
-def test_masked_text_absent_from_contest_choices(
-    client, amendment, other, board, yes, member_login
-):
-    argument = make_argument(other, amendment, body=SECRET_BODY)
-    mask(argument, yes, REASON)
+def test_masked_text_absent_from_contest_choices(client, amendment, author, other, board, yes):
+    """Contest choices excerpt contributions: they need an accepted reformulation first."""
+    counterparty = board[4]
+    argument = make_argument(other, amendment, body="argument-secret")
+    argument_revision = argument.revisions.get()
+    rationale_revision = amendment.latest_revision
+    for target, decider in ((argument_revision, other), (rationale_revision, author)):
+        reformulation = debate.reformulate(counterparty, target, "restated by the counterparty")
+        debate.decide_reformulation(reformulation, decider, True)
+    client.force_login(counterparty)
+    url = f"/amendments/{amendment.pk}/"
+    page = get_page(client, url)
+    assert "bob: argument-secret" in page
+    assert f"#1: {SECRET_RATIONALE}" in page
+    mask(argument, yes, REASON)  # the argument alone: the amendment stays visible
+    page = get_page(client, url)
+    assert "argument-secret" not in page
+    assert f"#1: {SECRET_RATIONALE}" in page
     mask(amendment, {board[0]: True, board[1]: True, board[3]: True}, "amendment reason")
-    client.force_login(member_login)
-    assert SECRET_BODY not in get_page(client, f"/amendments/{amendment.pk}/")
-    assert SECRET_RATIONALE not in get_page(client, f"/amendments/{amendment.pk}/")
-
-
-@pytest.fixture
-def member_login(board):
-    return board[4]
+    assert SECRET_RATIONALE not in get_page(client, url)
 
 
 def test_mask_transcript(client, ai_user, author, yes):
@@ -287,3 +308,92 @@ def test_old_identity_absent_from_transcript_page(client, author, ai_user):
     page = get_page(client, f"/transcripts/{transcript.pk}/")
     assert old_handle not in page and old_name not in page
     assert User.objects.get(pk=author.pk).public_handle in page
+
+
+# Masking and the committee
+
+
+def test_masking_cancels_open_review(amendment, board, yes):
+    review = committee.open_review(amendment, board[3])
+    committee.cast_vote(review, board[4], True)
+    mask(amendment, yes, REASON)
+    review.refresh_from_db()
+    assert not review.is_open
+    events = list(JournalEntry.objects.order_by("seq").values_list("event", flat=True))
+    assert events.index("committee.review_cancelled") < events.index("moderation.masked")
+    entry = JournalEntry.objects.get(event="committee.review_cancelled")
+    assert entry.payload["reason"] == "masked"
+    assert verify_chain() == []
+
+
+def test_masked_amendment_cannot_be_reviewed_or_adopted(amendment, board, yes):
+    review = committee.open_review(amendment, board[3])
+    for member in yes:
+        committee.cast_vote(review, member, True)
+    mask(amendment, {board[0]: True, board[1]: True, board[4]: True}, REASON)
+    with pytest.raises(ValidationError):
+        committee.close_review(review, board[3], "Adopted anyway")
+    with pytest.raises(ValidationError):
+        committee.open_review(amendment, board[3])
+    assert not Adoption.objects.exists()
+
+
+# Self-service anonymization view
+
+
+def test_anonymize_view_asks_for_confirmation(client, author):
+    client.force_login(author)
+    page = get_page(client, "/account/anonymize/")
+    assert "<form" in page and "csrfmiddlewaretoken" in page
+    assert User.objects.get(pk=author.pk).display_name == author.display_name
+
+
+def test_anonymize_view_post_anonymizes_and_logs_out(client, author):
+    client.force_login(author)
+    response = client.post("/account/anonymize/")
+    assert response.status_code == 302 and response.url == "/"
+    assert User.objects.get(pk=author.pk).display_name == "Anonymous contributor"
+    assert "_auth_user_id" not in client.session
+
+
+def test_anonymize_view_needs_login(client):
+    for method in (client.get, client.post):
+        response = method("/account/anonymize/")
+        assert response.status_code == 302 and response.url.startswith("/accounts/login/")
+
+
+def test_anonymize_view_link_in_nav(client, author):
+    assert "/account/anonymize/" not in get_page(client, "/")
+    client.force_login(author)
+    assert "/account/anonymize/" in get_page(client, "/")
+
+
+# Minor rules
+
+
+def test_anon_prefix_reserved(chair):
+    with pytest.raises(ValidationError):
+        create_ai_account(chair, "X", "1", chair, "anon-abcd1234")
+
+
+def test_anonymize_clears_names_and_invitation_email(author, chair):
+    invitation = create_invitation(chair, author.email)
+    accept_invitation(invitation.token, "someone", "Someone", "pw-123456!", True)
+    Invitation.objects.filter(pk=invitation.pk).update(email=author.email)
+    author.first_name, author.last_name = "Alice", "Martin"
+    author.save()
+    anonymize(author, requested_by=author)
+    author.refresh_from_db()
+    assert (author.first_name, author.last_name) == ("", "")
+    assert Invitation.objects.get(pk=invitation.pk).email == ""
+
+
+def test_unexpected_integrity_error_is_not_masked(amendment, yes, monkeypatch):
+    from django.db import IntegrityError
+
+    def boom(*args, **kwargs):
+        raise IntegrityError("unrelated")
+
+    monkeypatch.setattr(Masking.objects, "create", boom)
+    with pytest.raises(IntegrityError):
+        mask(amendment, yes, REASON)

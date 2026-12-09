@@ -23,6 +23,9 @@ def create_invitation(inviter: User, email: str) -> Invitation:
     return Invitation.objects.create(email=email, invited_by=inviter)
 
 
+ANONYMOUS_HANDLE_PREFIX = "anon-"  # reserved for anonymized accounts
+
+
 def handle_hash(public_handle: str) -> str:
     """SHA-256 hex digest identifying a handle without publishing it."""
     return hashlib.sha256(public_handle.encode("utf-8")).hexdigest()
@@ -32,7 +35,8 @@ def _check_handle_free(public_handle: str) -> None:
     # A handle of an anonymized account stays reserved: journal entries written under it
     # are mapped to that account by hash, so a newcomer must not inherit them.
     if (
-        User.objects.filter(public_handle=public_handle).exists()
+        public_handle.startswith(ANONYMOUS_HANDLE_PREFIX)
+        or User.objects.filter(public_handle=public_handle).exists()
         or Anonymization.objects.filter(old_handle_hash=handle_hash(public_handle)).exists()
     ):
         raise ValidationError({"public_handle": _("This handle is already taken.")})
