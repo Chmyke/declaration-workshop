@@ -1,7 +1,8 @@
 """Append-only models: rows can be created, never changed or removed through the ORM."""
 
+from django.core.exceptions import ImproperlyConfigured
 from django.db import models
-from django.db.models.signals import pre_delete
+from django.db.models.signals import class_prepared, pre_delete
 from django.dispatch import receiver
 
 
@@ -16,10 +17,20 @@ class ImmutableQuerySet(models.QuerySet):
     def delete(self):
         raise ImmutableError("Immutable rows cannot be deleted.")
 
-    def bulk_create(self, objs, *args, ignore_conflicts=False, update_conflicts=False, **kwargs):
-        if ignore_conflicts or update_conflicts:
+    def bulk_create(
+        self,
+        objs,
+        batch_size=None,
+        *,
+        ignore_conflicts=False,
+        update_conflicts=False,
+        update_fields=None,
+        unique_fields=None,
+    ):
+        # Keyword-only: positional upsert arguments cannot slip past the guard.
+        if ignore_conflicts or update_conflicts or update_fields or unique_fields:
             raise ImmutableError("Immutable rows cannot be created with conflict handling.")
-        return super().bulk_create(objs, *args, **kwargs)
+        return super().bulk_create(objs, batch_size)
 
 
 class ImmutableModel(models.Model):
@@ -48,3 +59,16 @@ def refuse_cascade_delete(sender, **kwargs):
     """Cascades bypass delete(); this also disables Django's fast-delete path."""
     if issubclass(sender, ImmutableModel):
         raise ImmutableError(f"{sender.__name__} cannot be deleted.")
+
+
+@receiver(class_prepared)
+def require_guarded_base_manager(sender, **kwargs):
+    """A subclass Meta that forgets to inherit ImmutableModel.Meta would unguard _base_manager."""
+    if (
+        issubclass(sender, ImmutableModel)
+        and not sender._meta.abstract
+        and sender._meta.base_manager_name != "objects"
+    ):
+        raise ImproperlyConfigured(
+            f"{sender.__name__}.Meta must inherit ImmutableModel.Meta (base_manager_name)."
+        )

@@ -13,5 +13,5 @@ class JournalEntry(ImmutableModel):
     prev_hash = models.CharField(max_length=64)
     hash = models.CharField(max_length=64)
 
-    class Meta:
+    class Meta(ImmutableModel.Meta):
         ordering = ["seq"]

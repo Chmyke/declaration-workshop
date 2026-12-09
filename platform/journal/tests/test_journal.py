@@ -126,3 +126,29 @@ def test_payload_is_normalized_before_hashing():
     stored = JournalEntry.objects.get(pk=e.pk)
     assert stored.payload == {"2": [1, 2]}
     assert verify_chain() == []
+
+
+def test_bulk_create_positional_upsert_refused():
+    e = record("x", None, {})
+    dup = JournalEntry(seq=e.seq, created_at=e.created_at, event="forged", hash="h")
+    with pytest.raises(TypeError):
+        JournalEntry.objects.bulk_create([dup], None, False, True, ["event"], ["seq"])
+    assert JournalEntry.objects.get(pk=e.pk).event == "x"
+
+
+def test_base_manager_name_inherited():
+    assert JournalEntry._meta.base_manager_name == "objects"
+
+
+def test_subclass_without_inherited_meta_refused():
+    from core.immutable import ImmutableModel
+    from django.core.exceptions import ImproperlyConfigured
+    from django.db import models
+
+    with pytest.raises(ImproperlyConfigured):
+
+        class Bad(ImmutableModel):
+            name = models.CharField(max_length=5)
+
+            class Meta:
+                app_label = "journal"
