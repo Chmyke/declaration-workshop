@@ -1,5 +1,6 @@
 from functools import wraps
 
+from accounts.services import can_vote_or_support
 from amendments.models import Amendment
 from debate.models import Reformulation
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -20,7 +21,7 @@ def committee_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         user = request.user
-        if not (user.is_authenticated and user.is_committee):
+        if not (user.is_authenticated and user.is_committee and can_vote_or_support(user)):
             raise PermissionDenied
         return view(request, *args, **kwargs)
 
@@ -80,7 +81,10 @@ def review(request, pk):
             "amendment": review.amendment,
             "votes": review.votes.select_related("member"),
             "response": getattr(review, "response", None),
-            "can_vote": is_member and review.is_open and user.pk != review.amendment.author_id,
+            "can_vote": is_member
+            and review.is_open
+            and review.amendment.state == Amendment.UNDER_REVIEW
+            and user.pk not in services.conflicted_pks(review.amendment),
             "errors": request.session.pop(ERRORS_KEY, []),
         },
     )

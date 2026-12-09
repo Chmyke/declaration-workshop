@@ -24,7 +24,7 @@
         <button type="submit" name="approve" value="0">{% trans "Reject" %}</button>
       </form>
     {% endif %}
-    {% if user.pk != amendment.author_id %}
+    {% if can_vote %}
       <form method="post" action="{% url 'committee_close' review.pk %}">{% csrf_token %}
         <label for="motivation">{% trans "Motivation" %}</label>
         <textarea name="motivation" id="motivation" required></textarea>

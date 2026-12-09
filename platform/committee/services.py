@@ -2,9 +2,14 @@
 
 Every decision is public, motivated and signed by the members who voted. Adoption is the one
 place where the declaration text changes, so it runs in a single transaction under a lock on
-the article row."""
+the article row.
 
-from accounts.services import can_write
+Locking discipline (deadlock avoidance on PostgreSQL): `journal.services.record` locks the last
+journal entry, so a transaction must request every row lock it needs BEFORE its first `record`
+call, and always in the same order: article, amendment(s) in pk order, review(s), reformulation.
+Services below lock first, mutate, and write the journal last."""
+
+from accounts.services import can_vote_or_support
 from amendments.models import Amendment
 from debate.models import Reformulation
 from debate.services import decider_of, target_author
@@ -24,6 +29,7 @@ from .models import (
     CommitteeVote,
     MotivatedResponse,
     Review,
+    allow_signatories,
 )
 from .rules import StaleAmendment, tally
 from .signals import amendment_adopted
@@ -33,8 +39,18 @@ KEY_MAX_LENGTH = 40
 
 
 def _require_committee(user) -> None:
-    if not (can_write(user) and user.is_committee):
+    """Committee decisions are human: an AI account flagged committee is refused."""
+    if not (user.is_authenticated and user.is_committee and can_vote_or_support(user)):
         raise PermissionDenied
+
+
+def conflicted_pks(amendment: Amendment) -> set[int]:
+    """The author of an amendment, and the responsible human of an AI author, do not decide."""
+    author = amendment.author
+    pks = {author.pk}
+    if author.responsible_id is not None:
+        pks.add(author.responsible_id)
+    return pks
 
 
 def _require_motivation(motivation: str) -> None:
@@ -71,18 +87,20 @@ def cast_vote(review: Review, member, approve: bool) -> CommitteeVote:
     _require_committee(member)
     try:
         with transaction.atomic():
-            review = (
-                Review.objects.select_for_update().select_related("amendment").get(pk=review.pk)
+            amendment_id = Review.objects.values_list("amendment_id", flat=True).get(pk=review.pk)
+            amendment = (
+                Amendment.objects.select_for_update().select_related("author").get(pk=amendment_id)
             )
-            if not review.is_open:
+            review = Review.objects.select_for_update().get(pk=review.pk)
+            if not review.is_open or amendment.state != Amendment.UNDER_REVIEW:
                 raise ValidationError(_("This review is closed."))
-            if member.pk == review.amendment.author_id:
+            if member.pk in conflicted_pks(amendment):
                 raise PermissionDenied
             vote = CommitteeVote.objects.create(review=review, member=member, approve=approve)
             record(
                 "committee.voted",
                 member,
-                {"review": review.pk, "amendment": review.amendment_id, "approve": bool(approve)},
+                {"review": review.pk, "amendment": amendment.pk, "approve": bool(approve)},
             )
     except IntegrityError:
         raise ValidationError(_("You have already voted on this review.")) from None
@@ -162,6 +180,7 @@ def _apply(amendment: Amendment) -> list[ArticleVersion]:
 
 
 def _cancel_review(review: Review, member, reason: str) -> None:
+    """Close `review` without a response. The row must already be locked by the caller."""
     review.closed_at = timezone.now()
     review.save(update_fields=["closed_at"])
     record(
@@ -173,22 +192,26 @@ def _cancel_review(review: Review, member, reason: str) -> None:
 
 def _flag_outdated(article: Article, new_version: ArticleVersion, member) -> None:
     """After `new_version` became current, amendments aimed at an older version need an update;
-    their open reviews are cancelled."""
-    others = (
+    their open reviews are cancelled. All locks are taken (pk order) before any journal write."""
+    others = list(
         Amendment.objects.select_for_update()
         .filter(
             target_version__article=article,
             state__in=(Amendment.OPEN, Amendment.UNDER_REVIEW),
         )
         .exclude(target_version=new_version)
+        .order_by("pk")
+    )
+    reviews = list(
+        Review.objects.select_for_update()
+        .filter(amendment__in=others, closed_at__isnull=True)
+        .order_by("pk")
     )
     for other in others:
-        for review in Review.objects.select_for_update().filter(
-            amendment=other, closed_at__isnull=True
-        ):
-            _cancel_review(review, member, "outdated")
         other.state = Amendment.NEEDS_UPDATE
         other.save(update_fields=["state"])
+    for review in reviews:
+        _cancel_review(review, member, "outdated")
 
 
 def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
@@ -199,22 +222,29 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
     review is cancelled, and that outcome is committed before the exception is raised)."""
     _require_committee(member)
     _require_motivation(motivation)
-    stale = False
+    outcome = None  # "stale" or "withdrawn": committed, then reported by an exception
     response = None
     with transaction.atomic():
         review = Review.objects.select_related("amendment__target_version").get(pk=review.pk)
         target = review.amendment.target_version
-        # Lock order: article, amendment, review.
+        # Lock order: article, amendment, review. No journal write before all are locked.
         article = Article.objects.select_for_update().get(pk=target.article_id) if target else None
-        amendment = Amendment.objects.select_for_update().get(pk=review.amendment_id)
+        amendment = (
+            Amendment.objects.select_for_update()
+            .select_related("author")
+            .get(pk=review.amendment_id)
+        )
         review = Review.objects.select_for_update().get(pk=review.pk)
-        if member.pk == amendment.author_id:
+        if member.pk in conflicted_pks(amendment):
             raise PermissionDenied
         if not review.is_open and amendment.state == Amendment.NEEDS_UPDATE:
             # Cancelled by an adoption that landed first: same outcome as detecting it here.
-            stale = True
+            outcome = "stale"
         elif not review.is_open:
             raise ValidationError(_("This review is closed."))
+        elif amendment.state == Amendment.WITHDRAWN:
+            _cancel_review(review, member, "withdrawn")
+            outcome = "withdrawn"
         elif amendment.state != Amendment.UNDER_REVIEW:
             raise ValidationError(_("This amendment is no longer under review."))
         elif amendment.kind in TARGETED_KINDS and (
@@ -223,7 +253,7 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
             amendment.state = Amendment.NEEDS_UPDATE
             amendment.save(update_fields=["state"])
             _cancel_review(review, member, "stale")
-            stale = True
+            outcome = "stale"
         else:
             votes = list(review.votes.select_related("member"))
             adopted = tally([vote.approve for vote in votes])
@@ -232,7 +262,8 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
                 decision=MotivatedResponse.ADOPTED if adopted else MotivatedResponse.REJECTED,
                 motivation=motivation,
             )
-            response.signatories.set([vote.member for vote in votes])
+            with allow_signatories():
+                response.signatories.set([vote.member for vote in votes])
             review.closed_at = timezone.now()
             review.save(update_fields=["closed_at"])
             approvals = sum(1 for vote in votes if vote.approve)
@@ -263,8 +294,10 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
                 amendment.state = Amendment.REJECTED
                 amendment.save(update_fields=["state"])
                 record("committee.rejected", member, payload)
-    if stale:
+    if outcome == "stale":
         raise StaleAmendment(_("The amendment targets a version that is no longer current."))
+    if outcome == "withdrawn":
+        raise ValidationError(_("This amendment was withdrawn; its review is cancelled."))
     return response
 
 
@@ -275,9 +308,13 @@ def recused_pks(reformulation: Reformulation) -> set[int]:
     """The contester and whoever answers for the contested text do not arbitrate."""
     target = reformulation.target
     decider = decider_of(target)
-    pks = {reformulation.contester_id, target_author(target).pk}
-    if decider is not None:
-        pks.add(decider.pk)
+    pks = set()
+    # An AI account's responsible human answers for it, on either side of the dispute.
+    for account in (reformulation.contester, target_author(target), decider):
+        if account is not None:
+            pks.add(account.pk)
+            if account.responsible_id is not None:
+                pks.add(account.responsible_id)
     return pks
 
 
@@ -325,7 +362,8 @@ def arbitrate(
             decision=Arbitration.UPHELD if upheld else Arbitration.OVERRULED,
             motivation=motivation,
         )
-        arbitration.signatories.set(list(members_votes))
+        with allow_signatories():
+            arbitration.signatories.set(list(members_votes))
         reformulation.state = Reformulation.UPHELD if upheld else Reformulation.OVERRULED
         reformulation.decided_at = timezone.now()
         reformulation.save(update_fields=["state", "decided_at"])
@@ -344,10 +382,13 @@ def arbitrate(
 
 def close_arbitration(reformulation: Reformulation, member, motivation: str) -> Arbitration:
     _require_arbiter(reformulation, member)
-    votes = {
-        vote.member: vote.uphold
-        for vote in ArbitrationVote.objects.filter(reformulation=reformulation).select_related(
-            "member"
-        )
-    }
-    return arbitrate(reformulation, votes, motivation, actor=member)
+    with transaction.atomic():
+        # Lock first, then read the votes, so none can slip in between.
+        reformulation = Reformulation.objects.select_for_update().get(pk=reformulation.pk)
+        votes = {
+            vote.member: vote.uphold
+            for vote in ArbitrationVote.objects.filter(reformulation=reformulation).select_related(
+                "member"
+            )
+        }
+        return arbitrate(reformulation, votes, motivation, actor=member)

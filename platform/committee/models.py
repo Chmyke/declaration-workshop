@@ -1,10 +1,15 @@
+from contextlib import contextmanager
+from contextvars import ContextVar
+
 from amendments.models import Amendment
-from core.immutable import ImmutableModel
+from core.immutable import ImmutableError, ImmutableModel
 from debate.models import Reformulation
 from declaration.models import ArticleVersion
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.db.models.signals import m2m_changed
+from django.dispatch import receiver
 from django.utils import timezone
 
 
@@ -114,3 +119,24 @@ class Arbitration(ImmutableModel):
 
     class Meta(ImmutableModel.Meta):
         ordering = ["created_at", "id"]
+
+
+_signing = ContextVar("committee_signing", default=False)
+
+
+@contextmanager
+def allow_signatories():
+    """Signatories are written once, by the service creating the decision."""
+    token = _signing.set(True)
+    try:
+        yield
+    finally:
+        _signing.reset(token)
+
+
+@receiver(m2m_changed, sender=MotivatedResponse.signatories.through)
+@receiver(m2m_changed, sender=Arbitration.signatories.through)
+def guard_signatories(sender, action, **kwargs):
+    """Signatories of a published decision never change afterwards."""
+    if action.startswith("pre_") and not (action == "pre_add" and _signing.get()):
+        raise ImmutableError("Signatories of a decision cannot be changed.")

@@ -432,3 +432,154 @@ def test_arbitration_views(client, escalated, board, member):
     client.post(f"/committee/arbitrations/{escalated.pk}/close/", {"motivation": "Ok."})
     escalated.refresh_from_db()
     assert escalated.state == Reformulation.UPHELD
+
+
+# Fix round 1
+
+
+def test_flag_outdated_locks_before_journal(member, other, board, v1, amendment, monkeypatch):
+    """No row lock may be requested after the first journal write of a transaction."""
+    from django.db.models.query import QuerySet
+
+    for i in range(2):
+        sibling = make_amendment(other, v1, title=f"S{i}", body="s")
+        services.open_review(sibling, board[4])
+    log = []
+    real_record = services.record
+    real_sfu = QuerySet.select_for_update
+
+    def spy_record(event, *args, **kwargs):
+        log.append("record")
+        return real_record(event, *args, **kwargs)
+
+    def spy_sfu(self, *args, **kwargs):
+        if self.model.__name__ != "JournalEntry":  # record's own lock is the one we protect
+            log.append("lock")
+        return real_sfu(self, *args, **kwargs)
+
+    review = services.open_review(amendment, board[0])
+    for m in board[:3]:
+        services.cast_vote(review, m, True)
+    monkeypatch.setattr(services, "record", spy_record)
+    monkeypatch.setattr(QuerySet, "select_for_update", spy_sfu)
+    services.close_review(review, board[0], "Adopt.")
+    assert "record" in log
+    assert "lock" not in log[log.index("record") :]
+
+
+def test_withdrawn_amendment_blocks_votes_and_cancels_on_close(amendment, board):
+    from amendments.services import withdraw
+
+    review = services.open_review(amendment, board[0])
+    services.cast_vote(review, board[0], True)
+    withdraw(amendment, amendment.author)
+    with pytest.raises(ValidationError):
+        services.cast_vote(review, board[1], True)
+    with pytest.raises(ValidationError):
+        services.close_review(review, board[0], "Withdrawn.")
+    review.refresh_from_db()
+    assert not review.is_open
+    assert events()[-1] == "committee.review_cancelled"
+    assert not MotivatedResponse.objects.exists()
+
+
+def test_ai_committee_account_cannot_decide(amendment, board, member, v1):
+    from accounts.services import create_ai_account
+
+    ai = create_ai_account(board[0], "Claude", "5", member, "claude-5")
+    ai.is_committee = True
+    ai.save()
+    with pytest.raises(PermissionDenied):
+        services.open_review(amendment, ai)
+    review = services.open_review(amendment, board[0])
+    with pytest.raises(PermissionDenied):
+        services.cast_vote(review, ai, True)
+    with pytest.raises(PermissionDenied):
+        services.close_review(review, ai, "x")
+
+
+def test_ai_committee_account_gets_403(client, amendment, board, member):
+    from accounts.services import create_ai_account
+
+    ai = create_ai_account(board[0], "Claude", "5", member, "claude-5")
+    ai.is_committee = True
+    ai.save()
+    client.force_login(ai)
+    assert client.get("/committee/").status_code == 403
+
+
+def test_close_arbitration_locks_reformulation_before_reading_votes(escalated, board, monkeypatch):
+    from committee.models import ArbitrationVote as AV
+    from django.db.models.query import QuerySet
+
+    for m in board[:3]:
+        services.cast_arbitration_vote(escalated, m, True)
+    log = []
+    real_sfu = QuerySet.select_for_update
+    real_filter = AV.objects.__class__.filter
+
+    def spy_sfu(self, *a, **k):
+        if self.model is Reformulation:
+            log.append("lock")
+        return real_sfu(self, *a, **k)
+
+    def spy_filter(self, *a, **k):
+        if self.model is AV:
+            log.append("votes")
+        return real_filter(self, *a, **k)
+
+    monkeypatch.setattr(QuerySet, "select_for_update", spy_sfu)
+    monkeypatch.setattr(AV.objects.__class__, "filter", spy_filter)
+    services.close_arbitration(escalated, board[0], "Ok.")
+    assert log.index("lock") < log.index("votes")
+
+
+def test_signatories_cannot_change_afterwards(amendment, board, escalated):
+    from core.immutable import ImmutableError
+    from django.db import transaction
+
+    _, response = decide(amendment, board, [True, True, True])
+    with pytest.raises(ImmutableError), transaction.atomic():
+        response.signatories.add(board[4])
+    with pytest.raises(ImmutableError), transaction.atomic():
+        response.signatories.clear()
+    with pytest.raises(ImmutableError), transaction.atomic():
+        response.signatories.remove(board[0])
+    for m in board[:3]:
+        services.cast_arbitration_vote(escalated, m, True)
+    arbitration = services.close_arbitration(escalated, board[0], "Ok.")
+    with pytest.raises(ImmutableError), transaction.atomic():
+        arbitration.signatories.add(board[4])
+    with pytest.raises(ImmutableError), transaction.atomic():
+        arbitration.signatories.clear()
+    assert response.signatories.count() == 3
+
+
+def test_responsible_of_ai_author_is_recused(member, board, v1):
+    from accounts.services import create_ai_account
+
+    ai = create_ai_account(board[0], "Claude", "5", member, "claude-5")
+    member.is_committee = True
+    member.save()
+    amendment = make_amendment(ai, v1)
+    review = services.open_review(amendment, board[0])
+    with pytest.raises(PermissionDenied):
+        services.cast_vote(review, member, True)
+    for m in board[:3]:
+        services.cast_vote(review, m, True)
+    with pytest.raises(PermissionDenied):
+        services.close_review(review, member, "Mine.")
+
+
+def test_arbitration_recuses_responsible_of_ai_author(member, other, board, amendment):
+    from accounts.services import create_ai_account
+
+    ai = create_ai_account(board[0], "Claude", "5", member, "claude-5")
+    target = make_argument(ai, amendment, "pro", "P").latest_revision
+    reformulation = debate_services.reformulate(other, target, "restated")
+    reformulation.state = Reformulation.ESCALATED
+    reformulation.save()
+    member.is_committee = True
+    member.save()
+    with pytest.raises(PermissionDenied):
+        services.cast_arbitration_vote(reformulation, member, True)
