@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n markdown %}
+{% block title %}{{ current.title }}{% endblock %}
+{% block content %}
+  <h1>{{ current.title }}</h1>
+  {% if current.is_deleted %}<p>{% trans "This article has been removed." %}</p>{% endif %}
+  {{ current.body|markdown }}
+  <h2>{% trans "History" %}</h2>
+  <ul>
+    {% for version, previous in history %}
+      <li>
+        {% blocktrans with number=version.number date=version.created_at|date:"Y-m-d" %}Version {{ number }}, {{ date }}{% endblocktrans %}
+        {% if previous %}
+          (<a href="{% url 'article_diff' article.key previous.number version.number %}">{% trans "changes" %}</a>)
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

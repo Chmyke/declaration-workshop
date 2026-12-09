@@ -1,3 +1,7 @@
+import pytest
+
+
+@pytest.mark.django_db
 def test_home_is_public(client):
     response = client.get("/")
     assert response.status_code == 200
@@ -10,6 +14,7 @@ def test_languages():
     assert settings.LANGUAGE_CODE == "en"
 
 
+@pytest.mark.django_db
 def test_home_shows_licence_links_and_htmx(client):
     html = client.get("/").content.decode()
     assert "https://www.gnu.org/licenses/agpl-3.0.html" in html

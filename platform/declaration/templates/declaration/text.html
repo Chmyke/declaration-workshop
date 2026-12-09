@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n markdown %}
+{% block content %}
+  <h1>{% trans "Declaration workshop" %}</h1>
+  {% for version in versions %}
+    <article>
+      <h2><a href="{% url 'article' version.article.key %}">{{ version.title }}</a></h2>
+      {{ version.body|markdown }}
+    </article>
+  {% empty %}
+    <p>{% trans "The declaration has no articles yet." %}</p>
+  {% endfor %}
+{% endblock %}
