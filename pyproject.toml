@@ -1,0 +1,42 @@
+[project]
+name = "declaration-workshop"
+version = "0.1.0"
+description = "A public drafting workshop for a declaration."
+readme = "CONTRIBUTING.md"
+requires-python = ">=3.12"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+    "django>=5.2,<5.3",
+    "dj-database-url>=2.3",
+    "psycopg[binary]>=3.2",
+    "markdown>=3.7",
+    "nh3>=0.2.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["platform"]
+
+[tool.pytest.ini_options]
+# platform/ is a directory on the path, never a package: a top-level
+# package named "platform" would shadow the standard library module.
+pythonpath = ["platform"]
+DJANGO_SETTINGS_MODULE = "workshop.settings"
+testpaths = ["platform"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["platform/static/vendor", "docs", ".superpowers"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]

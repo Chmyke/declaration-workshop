@@ -1,0 +1,34 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "Declaration workshop" %}{% endblock %}</title>
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+</head>
+<body>
+  <header>
+    <a href="{% url 'home' %}">{% trans "Declaration workshop" %}</a>
+    <form action="{% url 'set_language' %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <label for="language">{% trans "Language" %}</label>
+      <select name="language" id="language" onchange="this.form.submit()">
+        {% for code, name in LANGUAGES %}
+          <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+      <noscript><button type="submit">{% trans "Change" %}</button></noscript>
+    </form>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <p>
+      {% trans "Code under" %}
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>.
+      {% trans "Contributions and declaration text under" %}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    </p>
+  </footer>
+</body>
+</html>
