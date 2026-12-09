@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "amendments",
     "debate",
     "committee",
+    "archive",
 ]
 
 MIDDLEWARE = [
@@ -99,3 +100,7 @@ LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Public Git archive (empty ARCHIVE_PATH disables the export after adoption).
+ARCHIVE_PATH = os.environ.get("ARCHIVE_PATH", "")
+ARCHIVE_REMOTE = os.environ.get("ARCHIVE_REMOTE", "")

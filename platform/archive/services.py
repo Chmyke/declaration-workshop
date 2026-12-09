@@ -1,0 +1,205 @@
+"""Public Git archive of the declaration: export after each adoption and consistency check.
+
+The archive holds the current articles, the journal hashes and the licence, so anyone can
+verify the history outside the platform. It never contains an email address: only article
+text, public handles and hashes are written.
+"""
+
+import logging
+import os
+import subprocess
+from pathlib import Path
+
+from amendments.models import Amendment
+from committee.models import MotivatedResponse
+from declaration.services import current_text
+from django.conf import settings
+from journal.models import JournalEntry
+from journal.services import verify_chain
+
+logger = logging.getLogger(__name__)
+
+AUTHOR_NAME = "Declaration Workshop"
+AUTHOR_EMAIL = "archive@invalid"
+FOUNDING_TITLE = "Founding text"
+LICENSE_TEXT = (
+    "The text of this declaration and its archive are licensed under the Creative Commons\n"
+    "Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).\n"
+    "\n"
+    "Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode\n"
+)
+HASHES_PATH = "journal/hashes.txt"
+
+
+def _git(repo_path: Path, *args: str, input: str | None = None) -> str:
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": AUTHOR_NAME,
+        "GIT_AUTHOR_EMAIL": AUTHOR_EMAIL,
+        "GIT_COMMITTER_NAME": AUTHOR_NAME,
+        "GIT_COMMITTER_EMAIL": AUTHOR_EMAIL,
+    }
+    result = subprocess.run(
+        ["git", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=repo_path,
+        env=env,
+        input=input,
+    )
+    return result.stdout
+
+
+def _init_repo(repo_path: Path) -> None:
+    repo_path.mkdir(parents=True, exist_ok=True)
+    if (repo_path / ".git").exists():
+        return
+    _git(repo_path, "init", "-b", "main")
+    _git(repo_path, "config", "user.name", AUTHOR_NAME)
+    _git(repo_path, "config", "user.email", AUTHOR_EMAIL)
+    _git(repo_path, "config", "core.autocrlf", "false")
+
+
+def _article_files() -> dict[str, bytes]:
+    """Expected `articles/...` files (relative POSIX path -> bytes) for the current text."""
+    return {
+        f"articles/{v.position:02d}-{v.article.key}.md": f"# {v.title}\n\n{v.body}\n".encode()
+        for v in current_text()
+    }
+
+
+def _hashes_file() -> bytes:
+    lines = [f"{seq} {hash_}\n" for seq, hash_ in _journal_rows()]
+    return "".join(lines).encode()
+
+
+def _journal_rows() -> list[tuple[int, str]]:
+    return list(JournalEntry.objects.order_by("seq").values_list("seq", "hash"))
+
+
+def _write(path: Path, content: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
+
+
+def _commit_message(amendment_id: int | None) -> str:
+    if amendment_id is None:
+        return "Sync archive"
+    amendment = Amendment.objects.get(pk=amendment_id)
+    revision = amendment.latest_revision
+    title = (
+        FOUNDING_TITLE
+        if amendment.kind == Amendment.FOUNDING or revision is None
+        else revision.proposed_title
+    )
+    response = (
+        MotivatedResponse.objects.filter(
+            review__amendment_id=amendment_id, decision=MotivatedResponse.ADOPTED
+        )
+        .order_by("-created_at", "-id")
+        .first()
+    )
+    parts = [f"Adopt amendment #{amendment_id}: {title}"]
+    if response is not None:
+        handles = sorted(response.signatories.values_list("public_handle", flat=True))
+        parts += [response.motivation.strip(), f"Signed: {', '.join(handles)}"]
+    return "\n\n".join(parts) + "\n"
+
+
+def export(repo_path: Path, amendment_id: int | None = None) -> str | None:
+    """Write the archive files into `repo_path` and commit if anything changed.
+
+    Returns the new commit id, or None when the archive was already up to date. Rerunning
+    after an interrupted export (files written, no commit) completes it with one commit.
+    """
+    repo_path = Path(repo_path)
+    _init_repo(repo_path)
+    articles = _article_files()
+    articles_dir = repo_path / "articles"
+    if articles_dir.is_dir():
+        for existing in articles_dir.iterdir():
+            if existing.is_file() and f"articles/{existing.name}" not in articles:
+                existing.unlink()
+    for relative, content in articles.items():
+        _write(repo_path / relative, content)
+    _write(repo_path / HASHES_PATH, _hashes_file())
+    _write(repo_path / "LICENSE", LICENSE_TEXT.encode())
+
+    _git(repo_path, "add", "-A")
+    if not _git(repo_path, "status", "--porcelain").strip():
+        return None
+    _git(repo_path, "commit", "-F", "-", input=_commit_message(amendment_id))
+    return _git(repo_path, "rev-parse", "HEAD").strip()
+
+
+def export_after_adoption(amendment_id: int) -> str | None:
+    """Export to `ARCHIVE_PATH` after an adoption, then push to `ARCHIVE_REMOTE` if set."""
+    path = settings.ARCHIVE_PATH
+    if not path:
+        logger.warning("ARCHIVE_PATH is not set: no archive export for amendment %s.", amendment_id)
+        return None
+    repo_path = Path(path)
+    commit = export(repo_path, amendment_id)
+    if settings.ARCHIVE_REMOTE:
+        _git(repo_path, "push", settings.ARCHIVE_REMOTE, "main")
+    return commit
+
+
+def export_after_adoption_receiver(sender, amendment_id, **kwargs):
+    """Signal receiver: an archive failure must never undo the committed adoption.
+
+    The failure is logged and stays detectable later by `verify_archive`."""
+    try:
+        export_after_adoption(amendment_id)
+    except Exception:
+        logger.exception("Archive export failed after amendment %s.", amendment_id)
+
+
+def _read(path: Path) -> bytes | None:
+    return path.read_bytes() if path.is_file() else None
+
+
+def verify_archive(repo_path: Path) -> list[str]:
+    """Human-readable discrepancies between the database and the archive files."""
+    repo_path = Path(repo_path)
+    problems = []
+
+    expected = _article_files()
+    articles_dir = repo_path / "articles"
+    present = (
+        {f"articles/{p.name}" for p in articles_dir.iterdir() if p.is_file()}
+        if articles_dir.is_dir()
+        else set()
+    )
+    for relative in sorted(expected):
+        content = _read(repo_path / relative)
+        if content is None:
+            problems.append(f"Article file missing: {relative}")
+        elif content != expected[relative]:
+            problems.append(f"Article file differs from the database: {relative}")
+    for relative in sorted(present - set(expected)):
+        problems.append(f"Unexpected article file: {relative}")
+
+    raw = _read(repo_path / HASHES_PATH)
+    archived = {}
+    if raw is None:
+        problems.append(f"Journal hashes file missing: {HASHES_PATH}")
+    else:
+        for line in raw.decode("utf-8", errors="replace").splitlines():
+            seq, _, hash_ = line.partition(" ")
+            archived[seq] = hash_
+    if raw is not None:
+        rows = dict(_journal_rows())
+        for seq, hash_ in rows.items():
+            if str(seq) not in archived:
+                problems.append(f"Journal hash missing for entry {seq}")
+            elif archived[str(seq)] != hash_:
+                problems.append(f"Journal hash differs for entry {seq}")
+        for seq in sorted(set(archived) - {str(s) for s in rows}):
+            problems.append(f"Unexpected journal hash for entry {seq}")
+
+    for seq in verify_chain():
+        problems.append(f"Journal chain invalid at entry {seq}")
+    return problems
