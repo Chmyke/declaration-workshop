@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Accept invitation" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Accept invitation" %}</h1>
+  {% if usable %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% trans "Create my account" %}</button>
+    </form>
+  {% else %}
+    <p>{% trans "This invitation is invalid, expired or already used." %}</p>
+  {% endif %}
+{% endblock %}

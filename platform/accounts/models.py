@@ -1,0 +1,76 @@
+import secrets
+
+from django.contrib.auth.models import AbstractUser
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+from .rules import INVITATION_EXPIRY, KIND_AI, KIND_HUMAN
+
+
+class User(AbstractUser):
+    """A workshop member. `public_handle` is the only public identifier."""
+
+    KIND_CHOICES = [(KIND_HUMAN, _("Human")), (KIND_AI, _("AI"))]
+
+    public_handle = models.SlugField(unique=True)
+    display_name = models.CharField(max_length=150)
+    kind = models.CharField(max_length=5, choices=KIND_CHOICES, default=KIND_HUMAN)
+    is_committee = models.BooleanField(default=False)
+    licence_accepted_at = models.DateTimeField(null=True, blank=True)
+    ai_system = models.CharField(max_length=100, blank=True)
+    ai_version = models.CharField(max_length=100, blank=True)
+    responsible = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="ai_accounts",
+        limit_choices_to={"kind": KIND_HUMAN},
+    )
+
+    def __str__(self):
+        return self.public_handle
+
+    def clean(self):
+        super().clean()
+        if self.kind == KIND_AI:
+            if self.responsible_id is None:
+                raise ValidationError(
+                    {"responsible": _("An AI account needs a responsible human.")}
+                )
+            if self.responsible.kind != KIND_HUMAN:
+                raise ValidationError({"responsible": _("The responsible account must be human.")})
+        elif self.responsible_id is not None:
+            raise ValidationError({"responsible": _("Only AI accounts have a responsible human.")})
+
+    def save(self, *args, **kwargs):
+        if not self.username:
+            self.username = self.public_handle
+        super().save(*args, **kwargs)
+
+
+def new_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+def default_expiry():
+    return timezone.now() + INVITATION_EXPIRY
+
+
+class Invitation(models.Model):
+    """A single-use invitation; the email is private and never published."""
+
+    email = models.EmailField()
+    token = models.CharField(max_length=64, unique=True, default=new_token, editable=False)
+    invited_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name="invitations")
+    expires_at = models.DateTimeField(default=default_expiry)
+    accepted_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"Invitation({self.pk})"
+
+    @property
+    def is_expired(self) -> bool:
+        return self.expires_at <= timezone.now()
