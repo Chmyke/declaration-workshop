@@ -77,6 +77,7 @@ SEEDS = [
         seed,
         marks=pytest.mark.xfail(
             strict=True,
+            raises=AssertionError,
             reason="bridge intercept falls just under 0.40 (15 of 20 seeds fail)",
         ),
     )
@@ -84,6 +85,14 @@ SEEDS = [
     else seed
     for seed in range(20)
 ]
+
+
+def test_zero_probability_idea_splits_into_somewhat_and_not_helpful():
+    ideas = [Idea("dead", 0.0, 0.0)]
+    people = [Participant(f"p{k}", 0.0) for k in range(2000)]
+    values = [r.value for r in honest_ratings(people, ideas, 1, seed=0)]
+    assert HELPFUL not in values
+    assert abs(values.count(SOMEWHAT) / len(values) - 0.3) < 0.04
 
 
 @pytest.mark.parametrize("seed", SEEDS)
