@@ -3,6 +3,7 @@
 from accounts.services import can_vote_or_support, can_write
 from declaration.services import current_version
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.validators import validate_slug
 from django.db import IntegrityError, transaction
 from django.utils.translation import gettext as _
 from journal.services import record
@@ -82,6 +83,11 @@ def propose_founding(author, items: list[dict], rationale: str) -> Amendment:
     if not (rationale or "").strip():
         raise ValidationError(_("A rationale is required."))
     keys = [item["key"] for item in items]
+    try:
+        for key in keys:
+            validate_slug(key)
+    except ValidationError:
+        raise ValidationError(_("Article keys must be slugs (letters, digits, - and _).")) from None
     if len(set(keys)) != len(keys):
         raise ValidationError(_("Article keys must be unique."))
     with transaction.atomic():

@@ -12,6 +12,7 @@ from committee.signals import amendment_adopted
 from declaration.models import Article
 from declaration.services import current_version
 from declaration.tests.factories import make_version
+from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.utils import timezone
@@ -149,28 +150,120 @@ def test_interrupted_export_resumes_with_single_commit(repo, adopted, monkeypatc
     assert export(repo) is None
 
 
-def test_verify_archive_clean_then_detects_edits(repo, adopted):
+def commit_all(repo, message="manual"):
+    git(repo, "add", "-A")
+    git(
+        repo,
+        "-c",
+        "user.name=x",
+        "-c",
+        "user.email=x@invalid",
+        "commit",
+        "-q",
+        "-m",
+        message,
+    )
+
+
+def test_verify_archive_detects_committed_edits(repo, adopted):
     export(repo, adopted.pk)
     assert verify_archive(repo) == []
 
     article = repo / "articles" / "01-a.md"
+    original = article.read_bytes()
     article.write_bytes(b"# Tampered\n\nx\n")
+    commit_all(repo)
     assert any("01-a.md" in p for p in verify_archive(repo))
     article.unlink()
+    commit_all(repo)
     assert any("missing" in p and "01-a.md" in p for p in verify_archive(repo))
-    export(repo)
+    article.write_bytes(original)
     (repo / "articles" / "09-extra.md").write_bytes(b"x")
+    commit_all(repo)
     assert any("09-extra.md" in p for p in verify_archive(repo))
     (repo / "articles" / "09-extra.md").unlink()
+    commit_all(repo)
+    assert verify_archive(repo) == []
 
     hashes = repo / "journal" / "hashes.txt"
     lines = hashes.read_text(encoding="utf-8").splitlines()
     hashes.write_text("\n".join(lines[1:]) + "\n", encoding="utf-8")
+    commit_all(repo)
     assert any("missing for entry 1" in p for p in verify_archive(repo))
     hashes.write_text("\n".join([*lines, "999 abc"]) + "\n", encoding="utf-8")
+    commit_all(repo)
     assert any("Unexpected journal hash for entry 999" in p for p in verify_archive(repo))
     hashes.write_text("\n".join(["1 bad", *lines[1:]]) + "\n", encoding="utf-8")
+    commit_all(repo)
     assert any("differs for entry 1" in p for p in verify_archive(repo))
+
+
+def test_verify_archive_reports_uncommitted_state(repo, adopted):
+    export(repo, adopted.pk)
+    make_version("a", 3, 1, "A3", "later")
+    # Correct files written but never committed (e.g. a swallowed commit failure).
+    services._write(repo / "articles" / "01-a.md", b"# A3\n\nlater\n")
+    services._write(repo / "journal" / "hashes.txt", services._hashes_file())
+    problems = verify_archive(repo)
+    assert any("uncommitted" in p.lower() for p in problems)
+    assert any("01-a.md" in p for p in problems)  # HEAD still holds the old text
+
+
+def test_verify_archive_reports_dirty_tree_after_reverted_tamper(repo, adopted):
+    export(repo, adopted.pk)
+    (repo / "scratch.txt").write_text("x", encoding="utf-8")
+    assert any("uncommitted" in p.lower() for p in verify_archive(repo))
+
+
+def test_verify_archive_without_head(repo, adopted):
+    services._init_repo(repo)
+    assert any("no commit" in p.lower() for p in verify_archive(repo))
+
+
+def test_export_refuses_unsafe_article_key(repo):
+    make_version("../evil", 1, 1, "Evil", "x")
+    with pytest.raises(ValueError):
+        export(repo)
+    assert not (repo.parent / "evil.md").exists()
+    assert not any(repo.rglob("*evil*"))
+
+
+def test_propose_founding_refuses_non_slug_keys(board):
+    for key in ["../x", "a/b", "", "a b"]:
+        with pytest.raises(ValidationError):
+            propose_founding(
+                board[0], [{"key": key, "position": 1, "title": "T", "body": "B"}], "r"
+            )
+
+
+def test_git_ignores_ambient_repo_variables(repo, tmp_path, monkeypatch):
+    make_version("a", 1, 1, "A", "text")
+    other = tmp_path / "other"
+    other.mkdir()
+    subprocess.run(["git", "init", "-q", str(other)], check=True)
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(other))
+    export(repo)
+    monkeypatch.delenv("GIT_DIR")
+    monkeypatch.delenv("GIT_WORK_TREE")
+    assert (repo / ".git").is_dir()
+    assert git(repo, "ls-files").split()[0] == "LICENSE" or "articles/01-a.md" in git(
+        repo, "ls-files"
+    )
+    assert not (other / "articles").exists()
+
+
+def test_git_calls_have_a_timeout(repo, monkeypatch):
+    seen = {}
+
+    def fake_run(*args, **kwargs):
+        seen.update(kwargs)
+        raise subprocess.TimeoutExpired(args[0], kwargs["timeout"])
+
+    monkeypatch.setattr(services.subprocess, "run", fake_run)
+    with pytest.raises(subprocess.TimeoutExpired):
+        services._git(repo, "status")
+    assert seen["timeout"] == services.GIT_TIMEOUT
 
 
 def test_verify_archive_reports_altered_journal_entry(repo, adopted):
