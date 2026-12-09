@@ -15,7 +15,8 @@ Atelier public de rédaction d'une déclaration.
 2. Sans `DATABASE_URL`, la base est un fichier SQLite local ignoré par git. Pour PostgreSQL 16 :
    `docker compose up -d`, puis
    `DATABASE_URL=postgres://workshop:workshop@localhost:5432/workshop`.
-3. Lancer le serveur : `uv run python platform/manage.py runserver`.
+3. Lancer le serveur en développement : `DJANGO_DEBUG=1 uv run python platform/manage.py runserver`.
+   Hors développement, `DJANGO_SECRET_KEY` est obligatoire (sinon le démarrage échoue).
 
 ### Vérifier
 
@@ -42,7 +43,8 @@ A public drafting workshop for a declaration.
 2. Without `DATABASE_URL`, the database is a local git-ignored SQLite file. For PostgreSQL 16:
    `docker compose up -d`, then
    `DATABASE_URL=postgres://workshop:workshop@localhost:5432/workshop`.
-3. Run the server: `uv run python platform/manage.py runserver`.
+3. Run the development server: `DJANGO_DEBUG=1 uv run python platform/manage.py runserver`.
+   Outside development, `DJANGO_SECRET_KEY` is required (startup fails without it).
 
 ### Verifying
 

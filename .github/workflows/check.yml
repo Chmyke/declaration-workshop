@@ -22,6 +22,8 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: ci-only-secret-key
       DATABASE_URL: postgres://workshop:workshop@localhost:5432/workshop
     steps:
       - uses: actions/checkout@v4

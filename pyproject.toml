@@ -30,7 +30,7 @@ members = ["platform"]
 # platform/ is a directory on the path, never a package: a top-level
 # package named "platform" would shadow the standard library module.
 pythonpath = ["platform"]
-DJANGO_SETTINGS_MODULE = "workshop.settings"
+DJANGO_SETTINGS_MODULE = "workshop.settings_test"
 testpaths = ["platform"]
 
 [tool.ruff]
