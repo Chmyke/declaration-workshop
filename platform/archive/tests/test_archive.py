@@ -338,3 +338,15 @@ def test_commands_require_a_path(settings):
 def test_current_version_unaffected_by_export(repo, adopted):
     export(repo, adopted.pk)
     assert current_version(Article.objects.get()).title == "New rights"
+
+
+def test_push_failure_log_never_contains_the_remote(tmp_path, adopted, settings, caplog):
+    """The remote URL may embed a credential: a failed push is logged redacted."""
+    secret_remote = str(tmp_path / "missing-SECRET-TOKEN.git")
+    settings.ARCHIVE_PATH = str(tmp_path / "archive")
+    settings.ARCHIVE_REMOTE = secret_remote
+    with caplog.at_level(logging.ERROR, logger="archive.services"):
+        export_after_adoption_receiver(None, adopted.pk)
+    assert "Archive export failed" in caplog.text
+    assert "push" in caplog.text and "<remote>" in caplog.text
+    assert "SECRET-TOKEN" not in caplog.text

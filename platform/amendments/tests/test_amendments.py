@@ -107,10 +107,10 @@ def test_update_to_current(member):
 
 def test_support_rules(member, other, ai_user, chair):
     a = make_amendment(ai_user, make_version("a", 1, 1, "A", "x"))  # AI may propose
-    s = services.support(a, member)
+    s = services.support(a, other)
     assert isinstance(s, Support)
     with pytest.raises(ValidationError):
-        services.support(a, member)  # duplicate
+        services.support(a, other)  # duplicate
     with pytest.raises(PermissionDenied):
         services.support(a, ai_user)
     b = make_amendment(member, a.target_version)
@@ -169,3 +169,27 @@ def test_public_pages_and_member_flow(client, member, other):
     assert Amendment.objects.get().state == "open"
     client.logout()
     assert "A3" in client.get(f"/amendments/{a.pk}/").content.decode()
+
+
+# Final review
+
+
+def test_responsible_human_cannot_support_their_ai_amendment(member, ai_user):
+    a = make_amendment(ai_user, make_version("a", 1, 1, "A", "x"))
+    assert ai_user.responsible_id == member.pk
+    with pytest.raises(PermissionDenied):
+        services.support(a, member)
+    assert not Support.objects.exists()
+
+
+def test_unrelated_integrity_error_on_support_is_not_masked(member, other, monkeypatch):
+    from django.db import IntegrityError
+
+    a = make_amendment(member, make_version("a", 1, 1, "A", "x"))
+
+    def boom(*args, **kwargs):
+        raise IntegrityError("unrelated")
+
+    monkeypatch.setattr(Support.objects, "create", boom)
+    with pytest.raises(IntegrityError):
+        services.support(a, other)

@@ -1,6 +1,6 @@
 """Proposing, revising, withdrawing and supporting amendments."""
 
-from accounts.services import can_vote_or_support, can_write, check_transcript
+from accounts.services import can_vote_or_support, can_write, check_transcript, party_pk
 from declaration.services import current_version
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.validators import validate_slug
@@ -198,7 +198,9 @@ def update_to_current(amendment, author, transcript=None, **fields) -> Amendment
 
 
 def support(amendment, user) -> Support:
-    if not can_vote_or_support(user) or user.pk == amendment.author_id:
+    """The author's party (the author, or the responsible human of an AI author) does not
+    support its own amendment."""
+    if not can_vote_or_support(user) or party_pk(user) == party_pk(amendment.author):
         raise PermissionDenied
     try:
         with transaction.atomic():
@@ -208,5 +210,8 @@ def support(amendment, user) -> Support:
             result = Support.objects.create(amendment=amendment, user=user)
             record("amendment.supported", user, {"amendment": amendment.pk})
     except IntegrityError:
+        # Only a concurrent duplicate support (unique_support) is expected here.
+        if not Support.objects.filter(amendment_id=amendment.pk, user_id=user.pk).exists():
+            raise
         raise ValidationError(_("You already support this amendment.")) from None
     return result

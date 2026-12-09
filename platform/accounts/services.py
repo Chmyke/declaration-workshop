@@ -10,7 +10,13 @@ from django.utils.translation import gettext as _
 from journal.services import record
 
 from .models import Anonymization, Invitation, Transcript, User
-from .rules import KIND_AI, KIND_HUMAN, can_vote_or_support, can_write  # noqa: F401
+from .rules import (  # noqa: F401
+    KIND_AI,
+    KIND_HUMAN,
+    can_vote_or_support,
+    can_write,
+    party_pk,
+)
 
 
 def _require_committee(user: User) -> None:

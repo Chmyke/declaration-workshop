@@ -10,13 +10,12 @@ from collections.abc import Mapping
 from typing import NamedTuple
 
 from accounts.models import Anonymization, Invitation, Transcript, User
-from accounts.services import ANONYMOUS_HANDLE_PREFIX, handle_hash
+from accounts.services import ANONYMOUS_HANDLE_PREFIX, handle_hash, party_pk
 from amendments.models import Amendment
 from committee.models import allow_signatories
 from committee.rules import tally
 from committee.services import cancel_review_on_masking, require_committee
 from debate.models import Argument, Reformulation
-from debate.services import party_pk
 from declaration.models import Article
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError

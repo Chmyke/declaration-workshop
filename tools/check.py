@@ -1,6 +1,6 @@
 """Single verification command: `uv run python tools/check.py`.
 
-Runs lint, format check and tests, stopping at the first failure.
+Runs lint, format check, the missing-migrations check and tests, stopping at the first failure.
 """
 
 import subprocess
@@ -15,6 +15,15 @@ def steps() -> list[list[str]]:
     commands = [
         [py, "-m", "ruff", "check", "."],
         [py, "-m", "ruff", "format", "--check", "."],
+        # Fails when a model change has no migration (test settings: no secret key needed).
+        [
+            py,
+            "platform/manage.py",
+            "makemigrations",
+            "--check",
+            "--dry-run",
+            "--settings=workshop.settings_test",
+        ],
         [py, "-m", "pytest", "platform"],
     ]
     if (ROOT / "bridging").is_dir():

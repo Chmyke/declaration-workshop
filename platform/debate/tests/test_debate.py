@@ -378,3 +378,63 @@ def test_other_humans_ai_can_reformulate_and_contest(chair, member, other, amend
         their_ai, amendment, "con", "no", contests=target, transcript=transcript
     )
     assert con.contests == target
+
+
+# Final review
+
+
+def test_escalate_due_never_locks_after_a_journal_write_in_one_transaction(
+    member, other, third, amendment, monkeypatch
+):
+    """Each overdue case is escalated in its own transaction (lock, then journal), so no row
+    lock follows a journal write: no deadlock with decide_reformulation or arbitration.
+    The journal head lock taken inside record() is excluded: it is the lock being protected."""
+    import contextlib
+
+    from django.db.models.query import QuerySet
+
+    t0 = timezone.now()
+    target = pro(member, amendment).latest_revision
+    for contester in (other, third):
+        r = services.reformulate(contester, target, "restated")
+        Reformulation.objects.filter(pk=r.pk).update(created_at=t0)
+    log = []
+    real_record = services.record
+    real_sfu = QuerySet.select_for_update
+    real_atomic = transaction.atomic
+
+    def spy_record(*args, **kwargs):
+        log.append("record")
+        return real_record(*args, **kwargs)
+
+    def spy_sfu(self, *args, **kwargs):
+        if self.model.__name__ != "JournalHead":  # record's own lock is the one we protect
+            log.append("lock")
+        return real_sfu(self, *args, **kwargs)
+
+    @contextlib.contextmanager
+    def spy_atomic(*args, **kwargs):
+        log.append("begin")
+        with real_atomic(*args, **kwargs):
+            yield
+        log.append("end")
+
+    monkeypatch.setattr(services, "record", spy_record)
+    monkeypatch.setattr(QuerySet, "select_for_update", spy_sfu)
+    monkeypatch.setattr(services.transaction, "atomic", spy_atomic)
+    done = services.escalate_due(t0 + timedelta(days=8))
+    monkeypatch.undo()
+    assert len(done) == 2
+    # `atomic` is patched module-wide, so record's own (nested) blocks appear too: only the
+    # outermost blocks are transactions here.
+    transactions, depth = [], 0
+    for step in log:
+        if step == "begin":
+            depth += 1
+            if depth == 1:
+                transactions.append([])
+        elif step == "end":
+            depth -= 1
+        else:
+            transactions[-1].append(step)
+    assert transactions == [["lock", "record"], ["lock", "record"]]

@@ -453,7 +453,7 @@ def test_flag_outdated_locks_before_journal(member, other, board, v1, amendment,
         return real_record(event, *args, **kwargs)
 
     def spy_sfu(self, *args, **kwargs):
-        if self.model.__name__ != "JournalEntry":  # record's own lock is the one we protect
+        if self.model.__name__ != "JournalHead":  # record's own lock is the one we protect
             log.append("lock")
         return real_sfu(self, *args, **kwargs)
 
@@ -627,3 +627,69 @@ def test_ai_committee_account_sees_no_forms(client, amendment, board, member, es
         .content.decode()
         .split("</header>")[1]
     )
+
+
+# Final review
+
+
+def test_arbitration_voter_who_left_the_committee_does_not_block_close(escalated, board):
+    for m in board[:3]:
+        services.cast_arbitration_vote(escalated, m, True)
+    board[1].is_committee = False
+    board[1].save()
+    arbitration = services.close_arbitration(escalated, board[0], "Fair restatement.")
+    assert arbitration.decision == "upheld"
+    assert set(arbitration.signatories.all()) == set(board[:3])
+
+
+@pytest.mark.parametrize(
+    "model_name, act",
+    [
+        (
+            "CommitteeVote",
+            lambda amendment, escalated, board: services.cast_vote(
+                services.open_review(amendment, board[0]), board[0], True
+            ),
+        ),
+        (
+            "ArbitrationVote",
+            lambda amendment, escalated, board: services.cast_arbitration_vote(
+                escalated, board[0], True
+            ),
+        ),
+    ],
+)
+def test_unrelated_integrity_error_on_vote_is_not_masked(
+    model_name, act, amendment, escalated, board, monkeypatch
+):
+    from committee import models as committee_models
+    from django.db import IntegrityError
+
+    def boom(*args, **kwargs):
+        raise IntegrityError("unrelated")
+
+    monkeypatch.setattr(getattr(committee_models, model_name).objects, "create", boom)
+    with pytest.raises(IntegrityError):
+        act(amendment, escalated, board)
+
+
+def test_joined_row_locks_only_lock_their_own_table(other, board, v1, amendment, monkeypatch):
+    """On PostgreSQL, FOR UPDATE on a joined query also locks the joined rows (authors, article
+    versions) unless restricted with `of=("self",)`."""
+    from django.db.models.sql.compiler import SQLCompiler
+
+    sibling = make_amendment(other, v1, title="S", body="s")
+    services.open_review(sibling, board[4])
+    unrestricted = []
+    real_as_sql = SQLCompiler.as_sql
+
+    def spy_as_sql(self, *args, **kwargs):
+        sql, params = real_as_sql(self, *args, **kwargs)
+        query = self.query
+        if query.select_for_update and " JOIN " in sql and not query.select_for_update_of:
+            unrestricted.append(query.model.__name__)
+        return sql, params
+
+    monkeypatch.setattr(SQLCompiler, "as_sql", spy_as_sql)
+    decide(amendment, board, [True, True, True])
+    assert unrestricted == []

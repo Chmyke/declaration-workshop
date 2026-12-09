@@ -152,3 +152,89 @@ def test_subclass_without_inherited_meta_refused():
 
             class Meta:
                 app_label = "journal"
+
+
+# Final review: the journal head is the lock target that serializes sequence allocation.
+# Real concurrency (two transactions racing on PostgreSQL READ COMMITTED) is exercised by the
+# PostgreSQL CI run of this suite; locally, SQLite serializes writers, so these tests pin the
+# design: every record goes through the single head row, never through the last entry.
+
+
+def _head():
+    from journal.models import JournalHead
+
+    return JournalHead.objects.get(pk=1)
+
+
+def test_head_exists_and_starts_at_genesis():
+    head = _head()
+    assert (head.last_seq, head.last_hash) == (0, "0" * 64)
+
+
+def test_head_advances_with_each_record():
+    e1 = record("a", None, {})
+    assert (_head().last_seq, _head().last_hash) == (e1.seq, e1.hash)
+    e2 = record("b", None, {})
+    assert (_head().last_seq, _head().last_hash) == (e2.seq, e2.hash)
+    assert list(JournalEntry.objects.values_list("seq", flat=True)) == [1, 2]
+
+
+def test_record_locks_the_head_not_the_last_entry(monkeypatch):
+    from django.db.models.query import QuerySet
+
+    locked = []
+    real_sfu = QuerySet.select_for_update
+
+    def spy_sfu(self, *args, **kwargs):
+        locked.append(self.model.__name__)
+        return real_sfu(self, *args, **kwargs)
+
+    record("a", None, {})
+    monkeypatch.setattr(QuerySet, "select_for_update", spy_sfu)
+    record("b", None, {})
+    assert locked == ["JournalHead"]
+
+
+def test_stale_last_entry_cannot_produce_a_duplicate_seq(monkeypatch):
+    """Under READ COMMITTED a waiter used to re-read the old last entry and reuse its seq.
+    The seq now comes from the locked head, so even a stale view of the entries is harmless."""
+    record("a", None, {})
+    stale = JournalEntry.objects.order_by("-seq").first()
+    record("b", None, {})
+    queryset_class = type(JournalEntry.objects.all())
+    real_first = queryset_class.first
+
+    def stale_first(self):
+        return stale if self.model is JournalEntry else real_first(self)
+
+    monkeypatch.setattr(queryset_class, "first", stale_first)
+    e3 = record("c", None, {})
+    monkeypatch.undo()
+    assert e3.seq == 3 and e3.prev_hash == JournalEntry.objects.get(seq=2).hash
+    assert verify_chain() == []
+
+
+def test_missing_head_is_recreated_from_the_last_entry():
+    """A flushed head row (e.g. a transactional test flush) is rebuilt, never reset to zero."""
+    from django.db import connection
+
+    record("a", None, {})
+    e2 = record("b", None, {})
+    with connection.cursor() as cursor:
+        cursor.execute("DELETE FROM journal_journalhead")
+    e3 = record("c", None, {})
+    assert e3.seq == 3 and e3.prev_hash == e2.hash
+    assert verify_chain() == []
+
+
+def test_verify_chain_checks_the_head():
+    from django.db import connection
+
+    record("a", None, {})
+    record("b", None, {})
+    with connection.cursor() as cursor:  # a truncated tail leaves the head ahead
+        cursor.execute("UPDATE journal_journalhead SET last_seq = 5")
+    assert verify_chain() == [5]
+    with connection.cursor() as cursor:
+        cursor.execute("UPDATE journal_journalhead SET last_seq = 2, last_hash = %s", ["f" * 64])
+    assert verify_chain() == [2]

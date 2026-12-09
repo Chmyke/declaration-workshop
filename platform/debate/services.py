@@ -3,7 +3,7 @@ first restates it in words its author accepts. The clock is always a parameter."
 
 from datetime import datetime
 
-from accounts.services import can_write, check_transcript
+from accounts.services import can_write, check_transcript, party_pk
 from amendments.models import Amendment, AmendmentRevision
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
@@ -58,12 +58,6 @@ def decider_of(target):
 def _check_debatable(amendment):
     if amendment.state not in DEBATABLE:
         raise ValidationError(_("This amendment is not open to debate."))
-
-
-def party_pk(user) -> int:
-    """The human who answers for `user`: the user themselves, or the responsible human of an
-    AI account. Two accounts of one party are one voice in a debate."""
-    return user.responsible_id if user.kind == "ai" else user.pk
 
 
 def _is_counterparty(contester, target) -> bool:
@@ -230,37 +224,49 @@ def _escalate(reformulation, reason) -> Reformulation:
     return reformulation
 
 
+def _due_for_escalation(rows: list[Reformulation], now: datetime):
+    """(reformulation, reason) to escalate among the rows of one (contester, target) pair,
+    or None: nothing while one is escalated or able to contest; else the timed-out pending
+    one, or the most recent refused one after MAX_REFUSALS refusals."""
+    states = {row.state for row in rows}
+    if Reformulation.ESCALATED in states or states & set(UNLOCKING):
+        return None
+    deadline = now - REFORMULATION_TIMEOUT
+    for row in sorted(rows, key=lambda r: (r.created_at, r.pk)):
+        if row.state == Reformulation.PENDING and row.created_at <= deadline:
+            return row, "timeout"
+    refused = [row for row in rows if row.state == Reformulation.REFUSED]
+    if len(refused) < MAX_REFUSALS:
+        return None
+    return max(refused, key=lambda r: (r.created_at, r.pk)), "refusals"
+
+
 def escalate_due(now: datetime) -> list[Reformulation]:
     """Escalate every overdue case once: the timed-out pending reformulation, or the most
-    recent refused one after MAX_REFUSALS refusals. Safe to run repeatedly."""
+    recent refused one after MAX_REFUSALS refusals. Safe to run repeatedly.
+
+    Each case runs in its own transaction (lock its rows, then journal), so no row lock is
+    ever requested after a journal write: see the locking discipline in committee.services."""
+    pairs = {
+        (r.contester_id, r.target_argument_revision_id, r.target_rationale_revision_id)
+        for r in Reformulation.objects.filter(
+            state__in=[Reformulation.PENDING, Reformulation.REFUSED]
+        ).select_related("target_argument_revision__argument__amendment")
+        if _target_amendment(r.target).state in DEBATABLE
+    }
     escalated: list[Reformulation] = []
-    with transaction.atomic():
-        pairs = {
-            (r.contester_id, r.target_argument_revision_id, r.target_rationale_revision_id)
-            for r in Reformulation.objects.filter(
-                state__in=[Reformulation.PENDING, Reformulation.REFUSED]
-            ).select_related("target_argument_revision__argument__amendment")
-            if _target_amendment(r.target).state in DEBATABLE
-        }
-        for contester_id, arg_rev_id, rat_rev_id in sorted(pairs, key=repr):
-            rows = Reformulation.objects.select_for_update().filter(
-                contester_id=contester_id,
-                target_argument_revision_id=arg_rev_id,
-                target_rationale_revision_id=rat_rev_id,
+    for contester_id, arg_rev_id, rat_rev_id in sorted(pairs, key=repr):
+        with transaction.atomic():
+            rows = list(
+                Reformulation.objects.select_for_update()
+                .filter(
+                    contester_id=contester_id,
+                    target_argument_revision_id=arg_rev_id,
+                    target_rationale_revision_id=rat_rev_id,
+                )
+                .order_by("pk")
             )
-            if rows.filter(state=Reformulation.ESCALATED).exists():
-                continue
-            if rows.filter(state__in=UNLOCKING).exists():  # already able to contest
-                continue
-            overdue = rows.filter(
-                state=Reformulation.PENDING, created_at__lte=now - REFORMULATION_TIMEOUT
-            ).first()
-            reason = "timeout"
-            if overdue is None:
-                refused = rows.filter(state=Reformulation.REFUSED).order_by("-created_at", "-id")
-                if refused.count() < MAX_REFUSALS:
-                    continue
-                overdue = refused.first()
-                reason = "refusals"
-            escalated.append(_escalate(overdue, reason))
+            due = _due_for_escalation(rows, now)
+            if due is not None:
+                escalated.append(_escalate(*due))
     return escalated

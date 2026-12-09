@@ -4,10 +4,11 @@ Every decision is public, motivated and signed by the members who voted. Adoptio
 place where the declaration text changes, so it runs in a single transaction under a lock on
 the article row.
 
-Locking discipline (deadlock avoidance on PostgreSQL): `journal.services.record` locks the last
-journal entry, so a transaction must request every row lock it needs BEFORE its first `record`
+Locking discipline (deadlock avoidance on PostgreSQL): `journal.services.record` locks the
+journal head row, so a transaction must request every row lock it needs BEFORE its first `record`
 call, and always in the same order: article, amendment(s) in pk order, review(s), reformulation.
-Services below lock first, mutate, and write the journal last."""
+Services below lock first, mutate, and write the journal last. A locking query that joins other
+tables restricts its lock to its own rows with `of=("self",)`."""
 
 from accounts.services import can_vote_or_support
 from amendments.models import Amendment
@@ -96,7 +97,9 @@ def cast_vote(review: Review, member, approve: bool) -> CommitteeVote:
         with transaction.atomic():
             amendment_id = Review.objects.values_list("amendment_id", flat=True).get(pk=review.pk)
             amendment = (
-                Amendment.objects.select_for_update().select_related("author").get(pk=amendment_id)
+                Amendment.objects.select_for_update(of=("self",))
+                .select_related("author")
+                .get(pk=amendment_id)
             )
             review = Review.objects.select_for_update().get(pk=review.pk)
             if not review.is_open:
@@ -112,6 +115,9 @@ def cast_vote(review: Review, member, approve: bool) -> CommitteeVote:
                 {"review": review.pk, "amendment": amendment.pk, "approve": bool(approve)},
             )
     except IntegrityError:
+        # Only a concurrent duplicate vote (unique_committee_vote) is expected here.
+        if not CommitteeVote.objects.filter(review_id=review.pk, member_id=member.pk).exists():
+            raise
         raise ValidationError(_("You have already voted on this review.")) from None
     return vote
 
@@ -221,7 +227,7 @@ def _flag_outdated(article: Article, new_version: ArticleVersion, member) -> Non
     """After `new_version` became current, amendments aimed at an older version need an update;
     their open reviews are cancelled. All locks are taken (pk order) before any journal write."""
     others = list(
-        Amendment.objects.select_for_update()
+        Amendment.objects.select_for_update(of=("self",))
         .filter(
             target_version__article=article,
             state__in=(Amendment.OPEN, Amendment.UNDER_REVIEW),
@@ -257,7 +263,7 @@ def close_review(review: Review, member, motivation: str) -> MotivatedResponse:
         # Lock order: article, amendment, review. No journal write before all are locked.
         article = Article.objects.select_for_update().get(pk=target.article_id) if target else None
         amendment = (
-            Amendment.objects.select_for_update()
+            Amendment.objects.select_for_update(of=("self",))
             .select_related("author")
             .get(pk=review.amendment_id)
         )
@@ -368,6 +374,11 @@ def cast_arbitration_vote(reformulation: Reformulation, member, uphold: bool) ->
                 {"reformulation": reformulation.pk, "uphold": bool(uphold)},
             )
     except IntegrityError:
+        # Only a concurrent duplicate vote (unique_arbitration_vote) is expected here.
+        if not ArbitrationVote.objects.filter(
+            reformulation_id=reformulation.pk, member_id=member.pk
+        ).exists():
+            raise
         raise ValidationError(_("You have already voted on this arbitration.")) from None
     return vote
 
@@ -376,10 +387,14 @@ def arbitrate(
     reformulation: Reformulation, members_votes: dict, motivation: str, actor=None
 ) -> Arbitration:
     """Tally `members_votes` (member -> uphold) with the review rules; quorum 3, strict
-    majority upholds, a tie overrules."""
+    majority upholds, a tie overrules.
+
+    Committee membership is checked when each vote is cast, as for reviews: a voter who has
+    since left the committee still counts. Recusal is re-checked here."""
     _require_motivation(motivation)
-    for member in members_votes:
-        _require_arbiter(reformulation, member)
+    recused = recused_pks(reformulation)
+    if any(member.pk in recused for member in members_votes):
+        raise PermissionDenied
     upheld = tally(list(members_votes.values()))
     with transaction.atomic():
         reformulation = Reformulation.objects.select_for_update().get(pk=reformulation.pk)

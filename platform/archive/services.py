@@ -180,6 +180,32 @@ def export(repo_path: Path, amendment_id: int | None = None) -> str | None:
     return _git(repo_path, "rev-parse", "HEAD").strip()
 
 
+class ArchivePushError(Exception):
+    """A push to the archive remote failed. The message never contains the remote URL."""
+
+
+def _redact(text: str, remote: str) -> str:
+    return (text or "").replace(remote, "<remote>").strip()
+
+
+def _push(repo_path: Path, remote: str) -> None:
+    """Push `main` to `remote`. The remote URL may embed a credential, so a failure is
+    re-raised as ArchivePushError with the URL redacted and the original exception (whose
+    message holds the full command line) dropped."""
+    try:
+        _git(repo_path, "push", remote, "main")
+    except subprocess.CalledProcessError as error:
+        message = (
+            f"git push to <remote> failed ({type(error).__name__}, return code "
+            f"{error.returncode}): {_redact(error.stderr, remote)}"
+        )
+    except (subprocess.SubprocessError, OSError) as error:
+        message = f"git push to <remote> failed ({type(error).__name__})"
+    else:
+        return
+    raise ArchivePushError(message) from None
+
+
 def export_after_adoption(amendment_id: int) -> str | None:
     """Export to `ARCHIVE_PATH` after an adoption, then push to `ARCHIVE_REMOTE` if set."""
     path = settings.ARCHIVE_PATH
@@ -189,7 +215,7 @@ def export_after_adoption(amendment_id: int) -> str | None:
     repo_path = Path(path)
     commit = export(repo_path, amendment_id)
     if settings.ARCHIVE_REMOTE:
-        _git(repo_path, "push", settings.ARCHIVE_REMOTE, "main")
+        _push(repo_path, settings.ARCHIVE_REMOTE)
     return commit
 
 
