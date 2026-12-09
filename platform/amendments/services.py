@@ -8,6 +8,7 @@ from django.utils.translation import gettext as _
 from journal.services import record
 
 from .models import Amendment, AmendmentRevision, FoundingItem, Support
+from .signals import amendment_withdrawn
 
 REVISABLE = (Amendment.OPEN, Amendment.NEEDS_UPDATE)
 SUPPORTABLE = (Amendment.OPEN, Amendment.UNDER_REVIEW)
@@ -157,6 +158,8 @@ def withdraw(amendment, author) -> Amendment:
             raise ValidationError(_("This amendment can no longer be withdrawn."))
         amendment.state = Amendment.WITHDRAWN
         amendment.save(update_fields=["state"])
+        # Receivers may lock and write; ours must come before this function's own record().
+        amendment_withdrawn.send(sender=Amendment, amendment=amendment)
         record("amendment.withdrawn", author, {"amendment": amendment.pk})
     return amendment
 

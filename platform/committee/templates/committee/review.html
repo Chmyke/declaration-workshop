@@ -17,7 +17,7 @@
     <p>{{ response.motivation }}</p>
     <p>{% trans "Signed by" %}
       {% for signatory in response.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
-  {% elif review.is_open and user.is_authenticated and user.is_committee %}
+  {% elif review.is_open and is_member %}
     {% if can_vote %}
       <form method="post" action="{% url 'committee_vote' review.pk %}">{% csrf_token %}
         <button type="submit" name="approve" value="1">{% trans "Approve" %}</button>

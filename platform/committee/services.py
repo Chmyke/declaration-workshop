@@ -92,8 +92,10 @@ def cast_vote(review: Review, member, approve: bool) -> CommitteeVote:
                 Amendment.objects.select_for_update().select_related("author").get(pk=amendment_id)
             )
             review = Review.objects.select_for_update().get(pk=review.pk)
-            if not review.is_open or amendment.state != Amendment.UNDER_REVIEW:
+            if not review.is_open:
                 raise ValidationError(_("This review is closed."))
+            if amendment.state != Amendment.UNDER_REVIEW:
+                raise ValidationError(_("This amendment is no longer under review."))
             if member.pk in conflicted_pks(amendment):
                 raise PermissionDenied
             vote = CommitteeVote.objects.create(review=review, member=member, approve=approve)
@@ -188,6 +190,15 @@ def _cancel_review(review: Review, member, reason: str) -> None:
         member,
         {"review": review.pk, "amendment": review.amendment_id, "reason": reason},
     )
+
+
+def cancel_review_on_withdrawal(sender, amendment, **kwargs) -> None:
+    """Receiver of `amendment_withdrawn`: the amendment row is already locked by the sender,
+    so lock its open review and cancel it (this precedes the sender's own journal write)."""
+    for review in Review.objects.select_for_update().filter(
+        amendment=amendment, closed_at__isnull=True
+    ):
+        _cancel_review(review, amendment.author, "withdrawn")
 
 
 def _flag_outdated(article: Article, new_version: ArticleVersion, member) -> None:

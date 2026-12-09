@@ -21,11 +21,15 @@ def committee_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         user = request.user
-        if not (user.is_authenticated and user.is_committee and can_vote_or_support(user)):
+        if not _is_member(user):
             raise PermissionDenied
         return view(request, *args, **kwargs)
 
     return wrapper
+
+
+def _is_member(user) -> bool:
+    return bool(user.is_authenticated and user.is_committee and can_vote_or_support(user))
 
 
 def _messages(exc) -> list[str]:
@@ -72,7 +76,7 @@ def open_review(request, pk):
 def review(request, pk):
     review = get_object_or_404(Review.objects.select_related("amendment__author"), pk=pk)
     user = request.user
-    is_member = user.is_authenticated and user.is_committee
+    is_member = _is_member(user)
     return render(
         request,
         "committee/review.html",
@@ -81,6 +85,7 @@ def review(request, pk):
             "amendment": review.amendment,
             "votes": review.votes.select_related("member"),
             "response": getattr(review, "response", None),
+            "is_member": is_member,
             "can_vote": is_member
             and review.is_open
             and review.amendment.state == Amendment.UNDER_REVIEW
@@ -119,7 +124,7 @@ def close(request, pk):
 def arbitration(request, pk):
     reformulation = get_object_or_404(Reformulation, pk=pk)
     user = request.user
-    is_member = user.is_authenticated and user.is_committee
+    is_member = _is_member(user)
     return render(
         request,
         "committee/arbitration.html",

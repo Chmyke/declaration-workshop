@@ -468,11 +468,10 @@ def test_flag_outdated_locks_before_journal(member, other, board, v1, amendment,
 
 
 def test_withdrawn_amendment_blocks_votes_and_cancels_on_close(amendment, board):
-    from amendments.services import withdraw
-
     review = services.open_review(amendment, board[0])
     services.cast_vote(review, board[0], True)
-    withdraw(amendment, amendment.author)
+    # Safety net: a withdrawal that bypassed the signal (e.g. a direct state change).
+    Amendment.objects.filter(pk=amendment.pk).update(state=Amendment.WITHDRAWN)
     with pytest.raises(ValidationError):
         services.cast_vote(review, board[1], True)
     with pytest.raises(ValidationError):
@@ -583,3 +582,48 @@ def test_arbitration_recuses_responsible_of_ai_author(member, other, board, amen
     member.save()
     with pytest.raises(PermissionDenied):
         services.cast_arbitration_vote(reformulation, member, True)
+
+
+# Fix round 2
+
+
+def test_withdrawal_cancels_open_review_and_leaves_dashboard(client, amendment, board):
+    from amendments.services import withdraw
+
+    review = services.open_review(amendment, board[0])
+    withdraw(amendment, amendment.author)
+    review.refresh_from_db()
+    assert not review.is_open
+    assert events()[-2:] == ["committee.review_cancelled", "amendment.withdrawn"]
+    client.force_login(board[0])
+    html = client.get("/committee/").content.decode()
+    assert f"/committee/reviews/{review.pk}/" not in html
+
+
+def test_vote_on_withdrawn_says_not_under_review(amendment, board):
+    review = services.open_review(amendment, board[0])
+    # Simulate a withdrawal that did not cancel the review (safety net path).
+    Amendment.objects.filter(pk=amendment.pk).update(state=Amendment.WITHDRAWN)
+    with pytest.raises(ValidationError) as exc:
+        services.cast_vote(review, board[1], True)
+    assert "no longer under review" in str(exc.value)
+
+
+def test_ai_committee_account_sees_no_forms(client, amendment, board, member, escalated):
+    from accounts.services import create_ai_account
+
+    ai = create_ai_account(board[0], "Claude", "5", member, "claude-5")
+    ai.is_committee = True
+    ai.save()
+    review = services.open_review(amendment, board[0])
+    client.force_login(ai)
+    assert (
+        "<form"
+        not in client.get(f"/committee/reviews/{review.pk}/").content.decode().split("</header>")[1]
+    )
+    assert (
+        "<form"
+        not in client.get(f"/committee/arbitrations/{escalated.pk}/")
+        .content.decode()
+        .split("</header>")[1]
+    )
