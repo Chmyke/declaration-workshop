@@ -412,9 +412,10 @@ def test_masking_open_amendment_rejects_it_and_leaves_dashboard(client, amendmen
 
 
 def test_masking_under_review_amendment_rejects_it(client, amendment, board, yes):
-    committee.open_review(amendment, board[3])
+    review = committee.open_review(amendment, board[3])
     client.force_login(board[3])
-    assert f"/amendments/{amendment.pk}/" in get_page(client, "/committee/reviews/1/")
+    page = get_page(client, f"/committee/reviews/{review.pk}/")
+    assert f"/amendments/{amendment.pk}/" in page
     mask(amendment, yes, REASON)
     amendment.refresh_from_db()
     assert amendment.state == "rejected"
