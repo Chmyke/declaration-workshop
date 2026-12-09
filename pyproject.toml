@@ -11,6 +11,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "markdown>=3.7",
     "nh3>=0.2.20",
+    "bridging",
 ]
 
 [dependency-groups]
@@ -24,7 +25,10 @@ dev = [
 package = false
 
 [tool.uv.workspace]
-members = ["platform"]
+members = ["platform", "bridging"]
+
+[tool.uv.sources]
+bridging = { workspace = true }
 
 [tool.pytest.ini_options]
 # platform/ is a directory on the path, never a package: a top-level
