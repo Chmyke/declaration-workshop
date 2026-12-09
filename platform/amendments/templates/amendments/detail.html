@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n debate_tags %}
 {% block title %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endblock %}
 {% block content %}
   <h1>{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}</h1>
@@ -33,4 +33,5 @@
         <button type="submit">{% trans "Withdraw" %}</button></form>
     {% endif %}
   {% endif %}
+  {% debate_section amendment %}
 {% endblock %}

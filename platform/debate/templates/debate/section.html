@@ -1,0 +1,53 @@
+{% load i18n %}{% if enabled %}
+<section id="debate">
+  <h2>{% trans "Debate" %}</h2>
+
+  <h3>{% trans "Rationale" %}</h3>
+  {% for row in rationales %}
+    <div>
+      <p>{% blocktrans with n=row.obj.number %}Rationale, revision {{ n }}{% endblocktrans %}: {{ row.obj.rationale }}</p>
+      {% include "debate/reformulations.html" with reformulations=row.reformulations %}
+      {% if writer and debatable %}
+        <form method="post" action="{% url 'reformulate_rationale' row.obj.pk %}">{% csrf_token %}
+          <textarea name="body" required></textarea>
+          <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <h3>{% trans "Arguments" %}</h3>
+  {% for argument in arguments %}
+    <article>
+      <p><strong>{{ argument.obj.side }}</strong>, {{ argument.obj.author.public_handle }}
+        {% if argument.obj.contests_id %}({% blocktrans with pk=argument.obj.contests_id %}contests argument revision {{ pk }}{% endblocktrans %}){% endif %}
+        {% if argument.obj.contests_rationale_id %}({% blocktrans with pk=argument.obj.contests_rationale_id %}contests rationale revision {{ pk }}{% endblocktrans %}){% endif %}
+      </p>
+      {% for revision in argument.revisions %}
+        <div>
+          <p>{% blocktrans with n=revision.obj.number %}Revision {{ n }}{% endblocktrans %}: {{ revision.obj.body }}</p>
+          {% include "debate/reformulations.html" with reformulations=revision.reformulations %}
+          {% if writer and debatable %}
+            <form method="post" action="{% url 'reformulate_argument' revision.obj.pk %}">{% csrf_token %}
+              <textarea name="body" required></textarea>
+              <button type="submit">{% trans "Reformulate before contesting" %}</button></form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </article>
+  {% empty %}
+    <p>{% trans "No argument yet." %}</p>
+  {% endfor %}
+
+  {% if writer and debatable %}
+    <h3>{% trans "Post an argument" %}</h3>
+    <form method="post" action="{% url 'argument_post' amendment.pk %}">{% csrf_token %}
+      <select name="side"><option value="pro">pro</option><option value="con">con</option></select>
+      <textarea name="body" required></textarea>
+      <select name="contests">
+        <option value="">{% trans "Contests nothing" %}</option>
+        {% for value, label in contestable %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+      </select>
+      <button type="submit">{% trans "Post" %}</button></form>
+  {% endif %}
+</section>
+{% endif %}

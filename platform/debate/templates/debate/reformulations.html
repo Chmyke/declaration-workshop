@@ -1,0 +1,11 @@
+{% load i18n %}{% if reformulations %}<ul>
+  {% for row in reformulations %}
+    <li>{{ row.obj.contester.public_handle }}: {{ row.obj.body }} [{{ row.obj.state }}]
+      {% if row.can_decide %}
+        <form method="post" action="{% url 'reformulation_decide' row.obj.pk %}">{% csrf_token %}
+          <button name="decision" value="accept" type="submit">{% trans "Accept" %}</button>
+          <button name="decision" value="refuse" type="submit">{% trans "Refuse" %}</button></form>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>{% endif %}
