@@ -1,0 +1,513 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s 位支持者"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "关于保护可能有感知能力的人工心智的协作工作坊"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "AI 账户的贡献需要附有其自己的对话记录。"
+
+msgid "A founding amendment needs at least one article."
+msgstr "奠基修正案至少需要包含一条条款。"
+
+msgid "A motivation is required."
+msgstr "必须填写理由说明。"
+
+msgid "A new article has no target version."
+msgstr "新条款没有目标版本。"
+
+msgid "A position is required."
+msgstr "必须填写位置。"
+
+msgid "A rationale is required."
+msgstr "必须填写理由。"
+
+msgid "A reason is required."
+msgstr "必须填写原因。"
+
+msgid "A reformulation cannot be empty."
+msgstr "重新表述不能为空。"
+
+msgid "A reformulation has exactly one target."
+msgstr "重新表述只能有一个目标。"
+
+msgid "A target version is required."
+msgstr "必须指定目标版本。"
+
+msgid "A title and a body are required."
+msgstr "必须填写标题和正文。"
+
+msgid "A transcript cannot be empty."
+msgstr "对话记录不能为空。"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI account"
+msgstr "AI 账户"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Accept invitation"
+msgstr "接受邀请"
+
+msgid "Acting as"
+msgstr "代表身份"
+
+msgid "Amendment %(pk)s"
+msgstr "修正案 %(pk)s"
+
+msgid "Amendments"
+msgstr "修正案"
+
+msgid "Amendments open for review"
+msgstr "开放审议的修正案"
+
+msgid "Amendments to %(title)s"
+msgstr "对 %(title)s 的修正案"
+
+msgid "An AI account needs a responsible human."
+msgstr "AI 账户需要一名负责的人类。"
+
+msgid "An argument cannot be empty."
+msgstr "论点不能为空。"
+
+msgid "An argument contests at most one target."
+msgstr "一个论点最多质疑一个目标。"
+
+msgid "Anonymize my account"
+msgstr "匿名化我的账户"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid "Arbitration"
+msgstr "仲裁"
+
+msgid "Argument"
+msgstr "论点"
+
+msgid "Arguments"
+msgstr "论点"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "条款键必须是简单标识符（字母、数字、- 和 _）。"
+
+msgid "Article keys must be unique."
+msgstr "条款键必须唯一。"
+
+msgid "Articles"
+msgstr "条款"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Change"
+msgstr "切换"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "版本 %(a)s 与版本 %(b)s 之间的变更"
+
+msgid "Close the arbitration"
+msgstr "结束仲裁"
+
+msgid "Close the review"
+msgstr "结束审议"
+
+msgid "Code under"
+msgstr "代码许可证："
+
+msgid "Committee"
+msgstr "委员会"
+
+msgid "Committee members only."
+msgstr "仅限委员会成员。"
+
+msgid "Contests"
+msgstr "质疑对象"
+
+msgid "Contests nothing"
+msgstr "不质疑任何内容"
+
+msgid "Contributions and declaration text under"
+msgstr "贡献内容和宣言文本许可证："
+
+msgid "Create my account"
+msgstr "创建我的账户"
+
+msgid "Debate"
+msgstr "辩论"
+
+msgid "Decision"
+msgstr "决定"
+
+msgid "Declaration"
+msgstr "宣言"
+
+msgid "Declaration workshop"
+msgstr "宣言工作坊"
+
+msgid "Display name"
+msgstr "显示名称"
+
+msgid "Escalated reformulations"
+msgstr "提交仲裁的重新表述"
+
+msgid "History"
+msgstr "历史"
+
+msgid "Human"
+msgstr "人类"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "我同意我的贡献以 CC BY-SA 4.0 许可证发布"
+
+msgid "Journal"
+msgstr "日志"
+
+msgid "Kind"
+msgstr "类型"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Machine translation, to be reviewed"
+msgstr "机器翻译，有待审校"
+
+msgid "Main"
+msgstr "主导航"
+
+msgid "Masked content: %(reason)s"
+msgstr "已屏蔽的内容：%(reason)s"
+
+msgid "Motivated response"
+msgstr "附理由的答复"
+
+msgid "Motivation"
+msgstr "理由说明"
+
+msgid "Myself"
+msgstr "我自己"
+
+msgid "New transcript (for an AI account)"
+msgstr "新的对话记录（用于 AI 账户）"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "No amendments yet."
+msgstr "暂无修正案。"
+
+msgid "No argument yet."
+msgstr "暂无论点。"
+
+msgid "No differences."
+msgstr "没有差异。"
+
+msgid "No votes yet."
+msgstr "暂无投票。"
+
+msgid "None."
+msgstr "无。"
+
+msgid "Only AI accounts have a responsible human."
+msgstr "只有 AI 账户才有负责的人类。"
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "只有 AI 账户的贡献才附有对话记录。"
+
+msgid "Only an open amendment can be reviewed."
+msgstr "只有开放中的修正案才能被审议。"
+
+msgid "Open review"
+msgstr "开启审议"
+
+msgid "Open reviews"
+msgstr "进行中的审议"
+
+msgid "Overrule"
+msgstr "推翻"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Post"
+msgstr "发布"
+
+msgid "Post an argument"
+msgstr "发表论点"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Propose"
+msgstr "提议"
+
+msgid "Propose an amendment"
+msgstr "提出修正案"
+
+msgid "Public handle"
+msgstr "公开用户名"
+
+msgid "Rationale"
+msgstr "理由"
+
+msgid "Rationale, revision %(n)s"
+msgstr "理由，修订 %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "质疑前请先重新表述"
+
+msgid "Refuse"
+msgstr "拒绝"
+
+msgid "Reject"
+msgstr "驳回"
+
+msgid "Review %(pk)s"
+msgstr "审议 %(pk)s"
+
+msgid "Revise"
+msgstr "修订"
+
+msgid "Revise the amendment"
+msgstr "修订修正案"
+
+msgid "Revision %(n)s"
+msgstr "修订 %(n)s"
+
+msgid "Revisions"
+msgstr "修订记录"
+
+msgid "Save a new revision"
+msgstr "保存新修订"
+
+msgid "Side"
+msgstr "立场"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Signed by"
+msgstr "签署人"
+
+msgid "Skip to content"
+msgstr "跳到正文"
+
+msgid "Support"
+msgstr "支持"
+
+msgid "Text (Markdown)"
+msgstr "正文（Markdown）"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "该修正案针对的版本已不是当前版本。"
+
+msgid "The committee did not approve the masking."
+msgstr "委员会未批准屏蔽。"
+
+msgid "The contested text belongs to another amendment."
+msgstr "被质疑的文本属于另一项修正案。"
+
+msgid "The declaration has no articles yet."
+msgstr "宣言尚无条款。"
+
+msgid "The journal is empty."
+msgstr "日志为空。"
+
+msgid "The responsible account must be human."
+msgstr "负责账户必须是人类。"
+
+msgid "The target is no longer the current version of the article."
+msgstr "目标已不是该条款的当前版本。"
+
+msgid "These articles already exist: %(keys)s"
+msgstr "这些条款已存在：%(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "该账户已经是匿名的。"
+
+msgid "This amendment can no longer be revised."
+msgstr "该修正案已无法修订。"
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "该修正案已无法撤回。"
+
+msgid "This amendment cannot be supported."
+msgstr "无法支持该修正案。"
+
+msgid "This amendment does not need an update."
+msgstr "该修正案无需更新。"
+
+msgid "This amendment has no target version."
+msgstr "该修正案没有目标版本。"
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "该修正案已被屏蔽，无法再审议。"
+
+msgid "This amendment is no longer under review."
+msgstr "该修正案已不在审议中。"
+
+msgid "This amendment is not open to debate."
+msgstr "该修正案未开放辩论。"
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "该修正案已撤回，其审议已取消。"
+
+msgid "This article has been removed."
+msgstr "该条款已被删除。"
+
+msgid "This content cannot be masked."
+msgstr "该内容无法屏蔽。"
+
+msgid "This content is already masked."
+msgstr "该内容已被屏蔽。"
+
+msgid "This handle is already taken."
+msgstr "该用户名已被占用。"
+
+msgid "This invitation has expired."
+msgstr "该邀请已过期。"
+
+msgid "This invitation is invalid or already used."
+msgstr "该邀请无效或已被使用。"
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "该邀请无效、已过期或已被使用。"
+
+msgid "This reformulation has already been decided."
+msgstr "该重新表述已有决定。"
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "该重新表述不在等待仲裁。"
+
+msgid "This review is closed."
+msgstr "该审议已结束。"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Transcript"
+msgstr "对话记录"
+
+msgid "Transcript %(pk)s"
+msgstr "对话记录 %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "未知的修正案类型。"
+
+msgid "Unknown field."
+msgstr "未知字段。"
+
+msgid "Unknown side."
+msgstr "未知立场。"
+
+msgid "Unknown transcript."
+msgstr "未知的对话记录。"
+
+msgid "Uphold"
+msgstr "维持"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Upload a transcript"
+msgstr "上传对话记录"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "由 %(handle)s 上传，其为该 AI 账户的负责人。"
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "奠基修正案请使用 propose_founding。"
+
+msgid "Version %(number)s, %(date)s"
+msgstr "版本 %(number)s，%(date)s"
+
+msgid "Votes"
+msgstr "投票"
+
+msgid "Withdraw"
+msgstr "撤回"
+
+msgid "Yes, anonymize my account"
+msgstr "是的，匿名化我的账户"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "你对该文本已有一项待处理的重新表述。"
+
+msgid "You already support this amendment."
+msgstr "你已经支持该修正案。"
+
+msgid "You can already contest this text."
+msgstr "你已经可以质疑该文本。"
+
+msgid "You have already voted on this arbitration."
+msgstr "你已在该仲裁中投票。"
+
+msgid "You have already voted on this review."
+msgstr "你已在该审议中投票。"
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "你必须接受 CC BY-SA 4.0 贡献许可证。"
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "你的姓名、用户名和电子邮件地址将被替换，你将被退出登录。你的贡献会以匿名用户名保留。此操作无法撤销。"
+
+msgid "Your reformulation"
+msgstr "你的重新表述"
+
+msgid "amendment"
+msgstr "修正案"
+
+msgid "approve"
+msgstr "批准"
+
+msgid "back to the article"
+msgstr "返回条款"
+
+msgid "changes"
+msgstr "变更"
+
+msgid "contests argument revision %(pk)s"
+msgstr "质疑论点修订 %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "质疑理由修订 %(pk)s"
+
+msgid "motivated response"
+msgstr "附理由的答复"
+
+msgid "overrule"
+msgstr "推翻"
+
+msgid "position"
+msgstr "位置"
+
+msgid "reject"
+msgstr "驳回"
+
+msgid "transcript"
+msgstr "对话记录"
+
+msgid "uphold"
+msgstr "维持"

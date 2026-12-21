@@ -10,7 +10,9 @@ def test_home_is_public(client):
 def test_languages():
     from django.conf import settings
 
-    assert [code for code, _ in settings.LANGUAGES] == ["en", "fr"]
+    assert [code for code, _ in settings.LANGUAGES] == [
+        "en", "fr", "es", "ar", "zh-hans", "ru", "pt", "de", "hi", "ja", "sw", "eo",
+    ]  # fmt: skip
     assert settings.LANGUAGE_CODE == "en"
 
 

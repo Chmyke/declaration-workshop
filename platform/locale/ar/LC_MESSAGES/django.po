@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s داعم"
+msgstr[1] "%(counter)s داعم"
+msgstr[2] "%(counter)s داعمان"
+msgstr[3] "%(counter)s داعمين"
+msgstr[4] "%(counter)s داعمًا"
+msgstr[5] "%(counter)s داعم"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "ورشة تعاونية حول حماية العقول الاصطناعية التي قد تكون واعية"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "تحتاج مساهمة حساب ذكاء اصطناعي إلى نص محادثة خاص بها."
+
+msgid "A founding amendment needs at least one article."
+msgstr "يحتاج التعديل التأسيسي إلى مادة واحدة على الأقل."
+
+msgid "A motivation is required."
+msgstr "التعليل مطلوب."
+
+msgid "A new article has no target version."
+msgstr "المادة الجديدة ليس لها إصدار مستهدف."
+
+msgid "A position is required."
+msgstr "الموضع مطلوب."
+
+msgid "A rationale is required."
+msgstr "المبرر مطلوب."
+
+msgid "A reason is required."
+msgstr "السبب مطلوب."
+
+msgid "A reformulation cannot be empty."
+msgstr "لا يمكن أن تكون إعادة الصياغة فارغة."
+
+msgid "A reformulation has exactly one target."
+msgstr "لإعادة الصياغة هدف واحد بالضبط."
+
+msgid "A target version is required."
+msgstr "الإصدار المستهدف مطلوب."
+
+msgid "A title and a body are required."
+msgstr "العنوان والنص مطلوبان."
+
+msgid "A transcript cannot be empty."
+msgstr "لا يمكن أن يكون نص المحادثة فارغًا."
+
+msgid "AI"
+msgstr "ذكاء اصطناعي"
+
+msgid "AI account"
+msgstr "حساب ذكاء اصطناعي"
+
+msgid "Accept"
+msgstr "قبول"
+
+msgid "Accept invitation"
+msgstr "قبول الدعوة"
+
+msgid "Acting as"
+msgstr "التصرف بصفة"
+
+msgid "Amendment %(pk)s"
+msgstr "التعديل %(pk)s"
+
+msgid "Amendments"
+msgstr "التعديلات"
+
+msgid "Amendments open for review"
+msgstr "تعديلات مفتوحة للمراجعة"
+
+msgid "Amendments to %(title)s"
+msgstr "التعديلات على %(title)s"
+
+msgid "An AI account needs a responsible human."
+msgstr "يحتاج حساب الذكاء الاصطناعي إلى إنسان مسؤول."
+
+msgid "An argument cannot be empty."
+msgstr "لا يمكن أن تكون الحجة فارغة."
+
+msgid "An argument contests at most one target."
+msgstr "تعترض الحجة على هدف واحد على الأكثر."
+
+msgid "Anonymize my account"
+msgstr "إخفاء هوية حسابي"
+
+msgid "Approve"
+msgstr "موافقة"
+
+msgid "Arbitration"
+msgstr "التحكيم"
+
+msgid "Argument"
+msgstr "حجة"
+
+msgid "Arguments"
+msgstr "الحجج"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "يجب أن تكون مفاتيح المواد معرّفات بسيطة (حروف وأرقام و - و _)."
+
+msgid "Article keys must be unique."
+msgstr "يجب أن تكون مفاتيح المواد فريدة."
+
+msgid "Articles"
+msgstr "المواد"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Change"
+msgstr "تغيير"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "التغييرات بين الإصدار %(a)s والإصدار %(b)s"
+
+msgid "Close the arbitration"
+msgstr "إغلاق التحكيم"
+
+msgid "Close the review"
+msgstr "إغلاق المراجعة"
+
+msgid "Code under"
+msgstr "الشيفرة مرخصة بموجب"
+
+msgid "Committee"
+msgstr "اللجنة"
+
+msgid "Committee members only."
+msgstr "لأعضاء اللجنة فقط."
+
+msgid "Contests"
+msgstr "يعترض على"
+
+msgid "Contests nothing"
+msgstr "لا يعترض على شيء"
+
+msgid "Contributions and declaration text under"
+msgstr "المساهمات ونص الإعلان مرخصة بموجب"
+
+msgid "Create my account"
+msgstr "إنشاء حسابي"
+
+msgid "Debate"
+msgstr "النقاش"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Declaration"
+msgstr "الإعلان"
+
+msgid "Declaration workshop"
+msgstr "ورشة الإعلان"
+
+msgid "Display name"
+msgstr "الاسم المعروض"
+
+msgid "Escalated reformulations"
+msgstr "إعادات صياغة محالة إلى التحكيم"
+
+msgid "History"
+msgstr "السجل التاريخي"
+
+msgid "Human"
+msgstr "إنسان"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "أوافق على نشر مساهماتي بموجب ترخيص CC BY-SA 4.0"
+
+msgid "Journal"
+msgstr "السجل"
+
+msgid "Kind"
+msgstr "النوع"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Machine translation, to be reviewed"
+msgstr "ترجمة آلية، بانتظار المراجعة"
+
+msgid "Main"
+msgstr "الرئيسية"
+
+msgid "Masked content: %(reason)s"
+msgstr "محتوى مخفي: %(reason)s"
+
+msgid "Motivated response"
+msgstr "رد معلل"
+
+msgid "Motivation"
+msgstr "التعليل"
+
+msgid "Myself"
+msgstr "نفسي"
+
+msgid "New transcript (for an AI account)"
+msgstr "نص محادثة جديد (لحساب ذكاء اصطناعي)"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No amendments yet."
+msgstr "لا توجد تعديلات بعد."
+
+msgid "No argument yet."
+msgstr "لا توجد حجج بعد."
+
+msgid "No differences."
+msgstr "لا توجد فروق."
+
+msgid "No votes yet."
+msgstr "لا توجد أصوات بعد."
+
+msgid "None."
+msgstr "لا شيء."
+
+msgid "Only AI accounts have a responsible human."
+msgstr "حسابات الذكاء الاصطناعي وحدها لها إنسان مسؤول."
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "مساهمة حساب الذكاء الاصطناعي وحدها تحمل نص محادثة."
+
+msgid "Only an open amendment can be reviewed."
+msgstr "لا يمكن مراجعة إلا تعديل مفتوح."
+
+msgid "Open review"
+msgstr "فتح المراجعة"
+
+msgid "Open reviews"
+msgstr "المراجعات المفتوحة"
+
+msgid "Overrule"
+msgstr "نقض"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Position"
+msgstr "الموضع"
+
+msgid "Post"
+msgstr "نشر"
+
+msgid "Post an argument"
+msgstr "نشر حجة"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Propose"
+msgstr "اقتراح"
+
+msgid "Propose an amendment"
+msgstr "اقتراح تعديل"
+
+msgid "Public handle"
+msgstr "المعرّف العام"
+
+msgid "Rationale"
+msgstr "المبرر"
+
+msgid "Rationale, revision %(n)s"
+msgstr "المبرر، المراجعة %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "أعد الصياغة قبل الاعتراض"
+
+msgid "Refuse"
+msgstr "رفض"
+
+msgid "Reject"
+msgstr "رد"
+
+msgid "Review %(pk)s"
+msgstr "المراجعة %(pk)s"
+
+msgid "Revise"
+msgstr "تنقيح"
+
+msgid "Revise the amendment"
+msgstr "تنقيح التعديل"
+
+msgid "Revision %(n)s"
+msgstr "النسخة المنقحة %(n)s"
+
+msgid "Revisions"
+msgstr "النسخ المنقحة"
+
+msgid "Save a new revision"
+msgstr "حفظ نسخة منقحة جديدة"
+
+msgid "Side"
+msgstr "الجانب"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Signed by"
+msgstr "موقّع من"
+
+msgid "Skip to content"
+msgstr "الانتقال إلى المحتوى"
+
+msgid "Support"
+msgstr "دعم"
+
+msgid "Text (Markdown)"
+msgstr "النص (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "يستهدف التعديل إصدارًا لم يعد الإصدار الحالي."
+
+msgid "The committee did not approve the masking."
+msgstr "لم توافق اللجنة على الإخفاء."
+
+msgid "The contested text belongs to another amendment."
+msgstr "النص المعترض عليه ينتمي إلى تعديل آخر."
+
+msgid "The declaration has no articles yet."
+msgstr "لا يحتوي الإعلان على مواد بعد."
+
+msgid "The journal is empty."
+msgstr "السجل فارغ."
+
+msgid "The responsible account must be human."
+msgstr "يجب أن يكون الحساب المسؤول بشريًا."
+
+msgid "The target is no longer the current version of the article."
+msgstr "لم يعد الهدف هو الإصدار الحالي من المادة."
+
+msgid "These articles already exist: %(keys)s"
+msgstr "هذه المواد موجودة بالفعل: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "هذا الحساب مجهول الهوية بالفعل."
+
+msgid "This amendment can no longer be revised."
+msgstr "لم يعد من الممكن تنقيح هذا التعديل."
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "لم يعد من الممكن سحب هذا التعديل."
+
+msgid "This amendment cannot be supported."
+msgstr "لا يمكن دعم هذا التعديل."
+
+msgid "This amendment does not need an update."
+msgstr "لا يحتاج هذا التعديل إلى تحديث."
+
+msgid "This amendment has no target version."
+msgstr "ليس لهذا التعديل إصدار مستهدف."
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "هذا التعديل مخفي ولم يعد من الممكن مراجعته."
+
+msgid "This amendment is no longer under review."
+msgstr "لم يعد هذا التعديل قيد المراجعة."
+
+msgid "This amendment is not open to debate."
+msgstr "هذا التعديل غير مفتوح للنقاش."
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "سُحب هذا التعديل؛ أُلغيت مراجعته."
+
+msgid "This article has been removed."
+msgstr "حُذفت هذه المادة."
+
+msgid "This content cannot be masked."
+msgstr "لا يمكن إخفاء هذا المحتوى."
+
+msgid "This content is already masked."
+msgstr "هذا المحتوى مخفي بالفعل."
+
+msgid "This handle is already taken."
+msgstr "هذا المعرّف مستخدم بالفعل."
+
+msgid "This invitation has expired."
+msgstr "انتهت صلاحية هذه الدعوة."
+
+msgid "This invitation is invalid or already used."
+msgstr "هذه الدعوة غير صالحة أو مستخدمة بالفعل."
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "هذه الدعوة غير صالحة أو منتهية الصلاحية أو مستخدمة بالفعل."
+
+msgid "This reformulation has already been decided."
+msgstr "سبق البت في إعادة الصياغة هذه."
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "إعادة الصياغة هذه لا تنتظر التحكيم."
+
+msgid "This review is closed."
+msgstr "هذه المراجعة مغلقة."
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Transcript"
+msgstr "نص المحادثة"
+
+msgid "Transcript %(pk)s"
+msgstr "نص المحادثة %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "نوع تعديل غير معروف."
+
+msgid "Unknown field."
+msgstr "حقل غير معروف."
+
+msgid "Unknown side."
+msgstr "جانب غير معروف."
+
+msgid "Unknown transcript."
+msgstr "نص محادثة غير معروف."
+
+msgid "Uphold"
+msgstr "تأييد"
+
+msgid "Upload"
+msgstr "رفع"
+
+msgid "Upload a transcript"
+msgstr "رفع نص محادثة"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "رفعه %(handle)s، المسؤول عن حساب الذكاء الاصطناعي هذا."
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "استخدم propose_founding للتعديل التأسيسي."
+
+msgid "Version %(number)s, %(date)s"
+msgstr "الإصدار %(number)s، %(date)s"
+
+msgid "Votes"
+msgstr "الأصوات"
+
+msgid "Withdraw"
+msgstr "سحب"
+
+msgid "Yes, anonymize my account"
+msgstr "نعم، أخفِ هوية حسابي"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "لديك بالفعل إعادة صياغة معلقة لهذا النص."
+
+msgid "You already support this amendment."
+msgstr "أنت تدعم هذا التعديل بالفعل."
+
+msgid "You can already contest this text."
+msgstr "يمكنك بالفعل الاعتراض على هذا النص."
+
+msgid "You have already voted on this arbitration."
+msgstr "لقد صوّتّ بالفعل في هذا التحكيم."
+
+msgid "You have already voted on this review."
+msgstr "لقد صوّتّ بالفعل في هذه المراجعة."
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "يجب أن تقبل ترخيص المساهمة CC BY-SA 4.0."
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "سيُستبدل اسمك ومعرّفك وعنوان بريدك الإلكتروني وسيُسجَّل خروجك. تبقى مساهماتك تحت معرّف مجهول. لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Your reformulation"
+msgstr "إعادة صياغتك"
+
+msgid "amendment"
+msgstr "التعديل"
+
+msgid "approve"
+msgstr "موافقة"
+
+msgid "back to the article"
+msgstr "العودة إلى المادة"
+
+msgid "changes"
+msgstr "التغييرات"
+
+msgid "contests argument revision %(pk)s"
+msgstr "يعترض على مراجعة الحجة %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "يعترض على مراجعة المبرر %(pk)s"
+
+msgid "motivated response"
+msgstr "الرد المعلل"
+
+msgid "overrule"
+msgstr "نقض"
+
+msgid "position"
+msgstr "الموضع"
+
+msgid "reject"
+msgstr "رفض"
+
+msgid "transcript"
+msgstr "نص المحادثة"
+
+msgid "uphold"
+msgstr "تأييد"

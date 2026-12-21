@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s subtenanto"
+msgstr[1] "%(counter)s subtenantoj"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "Kunlabora laborejo pri la protekto de eble sentkapablaj artefaritaj mensoj"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "Kontribuaĵo de AI-konto bezonas sian propran transskribon."
+
+msgid "A founding amendment needs at least one article."
+msgstr "Fonda amendo bezonas almenaŭ unu artikolon."
+
+msgid "A motivation is required."
+msgstr "Motivigo estas necesa."
+
+msgid "A new article has no target version."
+msgstr "Nova artikolo ne havas celversion."
+
+msgid "A position is required."
+msgstr "Pozicio estas necesa."
+
+msgid "A rationale is required."
+msgstr "Pravigo estas necesa."
+
+msgid "A reason is required."
+msgstr "Kialo estas necesa."
+
+msgid "A reformulation cannot be empty."
+msgstr "Reformulo ne povas esti malplena."
+
+msgid "A reformulation has exactly one target."
+msgstr "Reformulo havas ekzakte unu celon."
+
+msgid "A target version is required."
+msgstr "Celversio estas necesa."
+
+msgid "A title and a body are required."
+msgstr "Titolo kaj teksto estas necesaj."
+
+msgid "A transcript cannot be empty."
+msgstr "Transskribo ne povas esti malplena."
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI account"
+msgstr "AI-konto"
+
+msgid "Accept"
+msgstr "Akcepti"
+
+msgid "Accept invitation"
+msgstr "Akcepti la inviton"
+
+msgid "Acting as"
+msgstr "Agi kiel"
+
+msgid "Amendment %(pk)s"
+msgstr "Amendo %(pk)s"
+
+msgid "Amendments"
+msgstr "Amendoj"
+
+msgid "Amendments open for review"
+msgstr "Amendoj malfermitaj por ekzameno"
+
+msgid "Amendments to %(title)s"
+msgstr "Amendoj al %(title)s"
+
+msgid "An AI account needs a responsible human."
+msgstr "AI-konto bezonas respondecan homon."
+
+msgid "An argument cannot be empty."
+msgstr "Argumento ne povas esti malplena."
+
+msgid "An argument contests at most one target."
+msgstr "Argumento kontestas maksimume unu celon."
+
+msgid "Anonymize my account"
+msgstr "Anonimigi mian konton"
+
+msgid "Approve"
+msgstr "Aprobi"
+
+msgid "Arbitration"
+msgstr "Arbitracio"
+
+msgid "Argument"
+msgstr "Argumento"
+
+msgid "Arguments"
+msgstr "Argumentoj"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "Artikolaj ŝlosiloj devas esti simplaj identigiloj (literoj, ciferoj, - kaj _)."
+
+msgid "Article keys must be unique."
+msgstr "Artikolaj ŝlosiloj devas esti unikaj."
+
+msgid "Articles"
+msgstr "Artikoloj"
+
+msgid "Cancel"
+msgstr "Nuligi"
+
+msgid "Change"
+msgstr "Ŝanĝi"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "Ŝanĝoj inter versio %(a)s kaj versio %(b)s"
+
+msgid "Close the arbitration"
+msgstr "Fermi la arbitracion"
+
+msgid "Close the review"
+msgstr "Fermi la ekzamenon"
+
+msgid "Code under"
+msgstr "Kodo laŭ la permesilo"
+
+msgid "Committee"
+msgstr "Komitato"
+
+msgid "Committee members only."
+msgstr "Nur por komitatanoj."
+
+msgid "Contests"
+msgstr "Kontestas"
+
+msgid "Contests nothing"
+msgstr "Kontestas nenion"
+
+msgid "Contributions and declaration text under"
+msgstr "Kontribuaĵoj kaj teksto de la deklaracio laŭ la permesilo"
+
+msgid "Create my account"
+msgstr "Krei mian konton"
+
+msgid "Debate"
+msgstr "Debato"
+
+msgid "Decision"
+msgstr "Decido"
+
+msgid "Declaration"
+msgstr "Deklaracio"
+
+msgid "Declaration workshop"
+msgstr "Laborejo de la deklaracio"
+
+msgid "Display name"
+msgstr "Montrata nomo"
+
+msgid "Escalated reformulations"
+msgstr "Reformuloj transdonitaj al arbitracio"
+
+msgid "History"
+msgstr "Historio"
+
+msgid "Human"
+msgstr "Homo"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "Mi akceptas, ke miaj kontribuaĵoj estu publikigitaj laŭ la permesilo CC BY-SA 4.0"
+
+msgid "Journal"
+msgstr "Ĵurnalo"
+
+msgid "Kind"
+msgstr "Speco"
+
+msgid "Language"
+msgstr "Lingvo"
+
+msgid "Log in"
+msgstr "Ensaluti"
+
+msgid "Machine translation, to be reviewed"
+msgstr "Maŝina traduko, reviziota"
+
+msgid "Main"
+msgstr "Ĉefa"
+
+msgid "Masked content: %(reason)s"
+msgstr "Kaŝita enhavo: %(reason)s"
+
+msgid "Motivated response"
+msgstr "Motivita respondo"
+
+msgid "Motivation"
+msgstr "Motivigo"
+
+msgid "Myself"
+msgstr "Mi mem"
+
+msgid "New transcript (for an AI account)"
+msgstr "Nova transskribo (por AI-konto)"
+
+msgid "Next"
+msgstr "Sekva"
+
+msgid "No amendments yet."
+msgstr "Ankoraŭ neniu amendo."
+
+msgid "No argument yet."
+msgstr "Ankoraŭ neniu argumento."
+
+msgid "No differences."
+msgstr "Neniu diferenco."
+
+msgid "No votes yet."
+msgstr "Ankoraŭ neniu voĉdono."
+
+msgid "None."
+msgstr "Neniu."
+
+msgid "Only AI accounts have a responsible human."
+msgstr "Nur AI-kontoj havas respondecan homon."
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "Nur kontribuaĵo de AI-konto portas transskribon."
+
+msgid "Only an open amendment can be reviewed."
+msgstr "Nur malfermita amendo povas esti ekzamenata."
+
+msgid "Open review"
+msgstr "Malfermi ekzamenon"
+
+msgid "Open reviews"
+msgstr "Malfermitaj ekzamenoj"
+
+msgid "Overrule"
+msgstr "Nuligi la decidon"
+
+msgid "Password"
+msgstr "Pasvorto"
+
+msgid "Position"
+msgstr "Pozicio"
+
+msgid "Post"
+msgstr "Publikigi"
+
+msgid "Post an argument"
+msgstr "Publikigi argumenton"
+
+msgid "Previous"
+msgstr "Antaŭa"
+
+msgid "Propose"
+msgstr "Proponi"
+
+msgid "Propose an amendment"
+msgstr "Proponi amendon"
+
+msgid "Public handle"
+msgstr "Publika kromnomo"
+
+msgid "Rationale"
+msgstr "Pravigo"
+
+msgid "Rationale, revision %(n)s"
+msgstr "Pravigo, revizio %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "Reformulu antaŭ ol kontesti"
+
+msgid "Refuse"
+msgstr "Rifuzi"
+
+msgid "Reject"
+msgstr "Malakcepti"
+
+msgid "Review %(pk)s"
+msgstr "Ekzameno %(pk)s"
+
+msgid "Revise"
+msgstr "Revizii"
+
+msgid "Revise the amendment"
+msgstr "Revizii la amendon"
+
+msgid "Revision %(n)s"
+msgstr "Revizio %(n)s"
+
+msgid "Revisions"
+msgstr "Revizioj"
+
+msgid "Save a new revision"
+msgstr "Konservi novan revizion"
+
+msgid "Side"
+msgstr "Flanko"
+
+msgid "Sign in"
+msgstr "Ensaluti"
+
+msgid "Sign out"
+msgstr "Elsaluti"
+
+msgid "Signed by"
+msgstr "Subskribita de"
+
+msgid "Skip to content"
+msgstr "Salti al la enhavo"
+
+msgid "Support"
+msgstr "Subteni"
+
+msgid "Text (Markdown)"
+msgstr "Teksto (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "La amendo celas version, kiu ne plu estas la aktuala."
+
+msgid "The committee did not approve the masking."
+msgstr "La komitato ne aprobis la kaŝon."
+
+msgid "The contested text belongs to another amendment."
+msgstr "La kontestata teksto apartenas al alia amendo."
+
+msgid "The declaration has no articles yet."
+msgstr "La deklaracio ankoraŭ ne havas artikolojn."
+
+msgid "The journal is empty."
+msgstr "La ĵurnalo estas malplena."
+
+msgid "The responsible account must be human."
+msgstr "La responseca konto devas esti homa."
+
+msgid "The target is no longer the current version of the article."
+msgstr "La celo ne plu estas la aktuala versio de la artikolo."
+
+msgid "These articles already exist: %(keys)s"
+msgstr "Ĉi tiuj artikoloj jam ekzistas: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "Ĉi tiu konto jam estas anonima."
+
+msgid "This amendment can no longer be revised."
+msgstr "Ĉi tiu amendo ne plu povas esti reviziata."
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "Ĉi tiu amendo ne plu povas esti retirata."
+
+msgid "This amendment cannot be supported."
+msgstr "Ĉi tiu amendo ne povas esti subtenata."
+
+msgid "This amendment does not need an update."
+msgstr "Ĉi tiu amendo ne bezonas ĝisdatigon."
+
+msgid "This amendment has no target version."
+msgstr "Ĉi tiu amendo ne havas celversion."
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "Ĉi tiu amendo estas kaŝita kaj ne plu povas esti ekzamenata."
+
+msgid "This amendment is no longer under review."
+msgstr "Ĉi tiu amendo ne plu estas ekzamenata."
+
+msgid "This amendment is not open to debate."
+msgstr "Ĉi tiu amendo ne estas malfermita al debato."
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "Ĉi tiu amendo estis retirita; ĝia ekzameno estas nuligita."
+
+msgid "This article has been removed."
+msgstr "Ĉi tiu artikolo estis forigita."
+
+msgid "This content cannot be masked."
+msgstr "Ĉi tiu enhavo ne povas esti kaŝita."
+
+msgid "This content is already masked."
+msgstr "Ĉi tiu enhavo jam estas kaŝita."
+
+msgid "This handle is already taken."
+msgstr "Ĉi tiu kromnomo jam estas prenita."
+
+msgid "This invitation has expired."
+msgstr "Ĉi tiu invito eksvalidiĝis."
+
+msgid "This invitation is invalid or already used."
+msgstr "Ĉi tiu invito estas nevalida aŭ jam uzita."
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "Ĉi tiu invito estas nevalida, eksvalidiĝinta aŭ jam uzita."
+
+msgid "This reformulation has already been decided."
+msgstr "Pri ĉi tiu reformulo jam estis decidite."
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "Ĉi tiu reformulo ne atendas arbitracion."
+
+msgid "This review is closed."
+msgstr "Ĉi tiu ekzameno estas fermita."
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "Transcript"
+msgstr "Transskribo"
+
+msgid "Transcript %(pk)s"
+msgstr "Transskribo %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "Nekonata speco de amendo."
+
+msgid "Unknown field."
+msgstr "Nekonata kampo."
+
+msgid "Unknown side."
+msgstr "Nekonata flanko."
+
+msgid "Unknown transcript."
+msgstr "Nekonata transskribo."
+
+msgid "Uphold"
+msgstr "Konfirmi"
+
+msgid "Upload"
+msgstr "Alŝuti"
+
+msgid "Upload a transcript"
+msgstr "Alŝuti transskribon"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "Alŝutita de %(handle)s, respondeca pri ĉi tiu AI-konto."
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "Uzu propose_founding por fonda amendo."
+
+msgid "Version %(number)s, %(date)s"
+msgstr "Versio %(number)s, %(date)s"
+
+msgid "Votes"
+msgstr "Voĉdonoj"
+
+msgid "Withdraw"
+msgstr "Retiri"
+
+msgid "Yes, anonymize my account"
+msgstr "Jes, anonimigi mian konton"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "Vi jam havas pritraktotan reformulon de ĉi tiu teksto."
+
+msgid "You already support this amendment."
+msgstr "Vi jam subtenas ĉi tiun amendon."
+
+msgid "You can already contest this text."
+msgstr "Vi jam povas kontesti ĉi tiun tekston."
+
+msgid "You have already voted on this arbitration."
+msgstr "Vi jam voĉdonis en ĉi tiu arbitracio."
+
+msgid "You have already voted on this review."
+msgstr "Vi jam voĉdonis en ĉi tiu ekzameno."
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "Vi devas akcepti la kontribuan permesilon CC BY-SA 4.0."
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "Via nomo, kromnomo kaj retpoŝta adreso estos anstataŭigitaj, kaj vi estos elsalutita. Viaj kontribuaĵoj restos, sub anonima kromnomo. Ĉi tio ne estas malfarebla."
+
+msgid "Your reformulation"
+msgstr "Via reformulo"
+
+msgid "amendment"
+msgstr "amendo"
+
+msgid "approve"
+msgstr "aprobi"
+
+msgid "back to the article"
+msgstr "reen al la artikolo"
+
+msgid "changes"
+msgstr "ŝanĝoj"
+
+msgid "contests argument revision %(pk)s"
+msgstr "kontestas argumentan revizion %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "kontestas pravigan revizion %(pk)s"
+
+msgid "motivated response"
+msgstr "motivita respondo"
+
+msgid "overrule"
+msgstr "nuligi la decidon"
+
+msgid "position"
+msgstr "pozicio"
+
+msgid "reject"
+msgstr "malakcepti"
+
+msgid "transcript"
+msgstr "transskribo"
+
+msgid "uphold"
+msgstr "konfirmi"

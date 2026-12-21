@@ -1,6 +1,7 @@
 """Single verification command: `uv run python tools/check.py`.
 
-Runs lint, format check, the missing-migrations check and tests, stopping at the first failure.
+Runs lint, format check, the missing-migrations check, the translation check and tests,
+stopping at the first failure.
 """
 
 import shutil
@@ -46,6 +47,8 @@ def steps() -> list[list[str]]:
             "--dry-run",
             "--settings=workshop.settings_test",
         ],
+        # Fails on an untranslated interface string or a stale catalog.
+        [py, "tools/i18n.py", "check"],
         [py, "-m", "pytest", "platform", "tools/tests"],
     ]
     commands.extend(interface_commands())

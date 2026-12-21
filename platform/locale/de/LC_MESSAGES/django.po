@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s Unterstützer"
+msgstr[1] "%(counter)s Unterstützer"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "Eine gemeinsame Werkstatt zum Schutz möglicherweise empfindungsfähiger künstlicher Geister"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "Ein Beitrag eines KI-Kontos braucht ein eigenes Transkript."
+
+msgid "A founding amendment needs at least one article."
+msgstr "Ein Gründungsänderungsantrag braucht mindestens einen Artikel."
+
+msgid "A motivation is required."
+msgstr "Eine Entscheidungsbegründung ist erforderlich."
+
+msgid "A new article has no target version."
+msgstr "Ein neuer Artikel hat keine Zielversion."
+
+msgid "A position is required."
+msgstr "Eine Position ist erforderlich."
+
+msgid "A rationale is required."
+msgstr "Eine Begründung ist erforderlich."
+
+msgid "A reason is required."
+msgstr "Ein Grund ist erforderlich."
+
+msgid "A reformulation cannot be empty."
+msgstr "Eine Umformulierung darf nicht leer sein."
+
+msgid "A reformulation has exactly one target."
+msgstr "Eine Umformulierung hat genau ein Ziel."
+
+msgid "A target version is required."
+msgstr "Eine Zielversion ist erforderlich."
+
+msgid "A title and a body are required."
+msgstr "Titel und Text sind erforderlich."
+
+msgid "A transcript cannot be empty."
+msgstr "Ein Transkript darf nicht leer sein."
+
+msgid "AI"
+msgstr "KI"
+
+msgid "AI account"
+msgstr "KI-Konto"
+
+msgid "Accept"
+msgstr "Annehmen"
+
+msgid "Accept invitation"
+msgstr "Einladung annehmen"
+
+msgid "Acting as"
+msgstr "Handeln als"
+
+msgid "Amendment %(pk)s"
+msgstr "Änderungsantrag %(pk)s"
+
+msgid "Amendments"
+msgstr "Änderungsanträge"
+
+msgid "Amendments open for review"
+msgstr "Zur Prüfung offene Änderungsanträge"
+
+msgid "Amendments to %(title)s"
+msgstr "Änderungsanträge zu %(title)s"
+
+msgid "An AI account needs a responsible human."
+msgstr "Ein KI-Konto braucht einen verantwortlichen Menschen."
+
+msgid "An argument cannot be empty."
+msgstr "Ein Argument darf nicht leer sein."
+
+msgid "An argument contests at most one target."
+msgstr "Ein Argument bestreitet höchstens ein Ziel."
+
+msgid "Anonymize my account"
+msgstr "Mein Konto anonymisieren"
+
+msgid "Approve"
+msgstr "Genehmigen"
+
+msgid "Arbitration"
+msgstr "Schiedsverfahren"
+
+msgid "Argument"
+msgstr "Argument"
+
+msgid "Arguments"
+msgstr "Argumente"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "Artikelschlüssel müssen einfache Kennungen sein (Buchstaben, Ziffern, - und _)."
+
+msgid "Article keys must be unique."
+msgstr "Artikelschlüssel müssen eindeutig sein."
+
+msgid "Articles"
+msgstr "Artikel"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Change"
+msgstr "Wechseln"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "Änderungen zwischen Version %(a)s und Version %(b)s"
+
+msgid "Close the arbitration"
+msgstr "Schiedsverfahren abschließen"
+
+msgid "Close the review"
+msgstr "Prüfung abschließen"
+
+msgid "Code under"
+msgstr "Code unter"
+
+msgid "Committee"
+msgstr "Komitee"
+
+msgid "Committee members only."
+msgstr "Nur für Komiteemitglieder."
+
+msgid "Contests"
+msgstr "Bestreitet"
+
+msgid "Contests nothing"
+msgstr "Bestreitet nichts"
+
+msgid "Contributions and declaration text under"
+msgstr "Beiträge und Text der Erklärung unter"
+
+msgid "Create my account"
+msgstr "Mein Konto erstellen"
+
+msgid "Debate"
+msgstr "Debatte"
+
+msgid "Decision"
+msgstr "Entscheidung"
+
+msgid "Declaration"
+msgstr "Erklärung"
+
+msgid "Declaration workshop"
+msgstr "Werkstatt der Erklärung"
+
+msgid "Display name"
+msgstr "Anzeigename"
+
+msgid "Escalated reformulations"
+msgstr "An das Schiedsverfahren verwiesene Umformulierungen"
+
+msgid "History"
+msgstr "Verlauf"
+
+msgid "Human"
+msgstr "Mensch"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "Ich bin einverstanden, dass meine Beiträge unter CC BY-SA 4.0 veröffentlicht werden"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "Kind"
+msgstr "Art"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Machine translation, to be reviewed"
+msgstr "Maschinelle Übersetzung, noch zu prüfen"
+
+msgid "Main"
+msgstr "Hauptnavigation"
+
+msgid "Masked content: %(reason)s"
+msgstr "Ausgeblendeter Inhalt: %(reason)s"
+
+msgid "Motivated response"
+msgstr "Begründete Antwort"
+
+msgid "Motivation"
+msgstr "Entscheidungsbegründung"
+
+msgid "Myself"
+msgstr "Ich selbst"
+
+msgid "New transcript (for an AI account)"
+msgstr "Neues Transkript (für ein KI-Konto)"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "No amendments yet."
+msgstr "Noch keine Änderungsanträge."
+
+msgid "No argument yet."
+msgstr "Noch keine Argumente."
+
+msgid "No differences."
+msgstr "Keine Unterschiede."
+
+msgid "No votes yet."
+msgstr "Noch keine Stimmen."
+
+msgid "None."
+msgstr "Keine."
+
+msgid "Only AI accounts have a responsible human."
+msgstr "Nur KI-Konten haben einen verantwortlichen Menschen."
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "Nur der Beitrag eines KI-Kontos trägt ein Transkript."
+
+msgid "Only an open amendment can be reviewed."
+msgstr "Nur ein offener Änderungsantrag kann geprüft werden."
+
+msgid "Open review"
+msgstr "Prüfung eröffnen"
+
+msgid "Open reviews"
+msgstr "Offene Prüfungen"
+
+msgid "Overrule"
+msgstr "Aufheben"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Post"
+msgstr "Veröffentlichen"
+
+msgid "Post an argument"
+msgstr "Ein Argument veröffentlichen"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Propose"
+msgstr "Vorschlagen"
+
+msgid "Propose an amendment"
+msgstr "Einen Änderungsantrag vorschlagen"
+
+msgid "Public handle"
+msgstr "Öffentliches Kürzel"
+
+msgid "Rationale"
+msgstr "Begründung"
+
+msgid "Rationale, revision %(n)s"
+msgstr "Begründung, Revision %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "Vor dem Bestreiten umformulieren"
+
+msgid "Refuse"
+msgstr "Ablehnen"
+
+msgid "Reject"
+msgstr "Zurückweisen"
+
+msgid "Review %(pk)s"
+msgstr "Prüfung %(pk)s"
+
+msgid "Revise"
+msgstr "Überarbeiten"
+
+msgid "Revise the amendment"
+msgstr "Änderungsantrag überarbeiten"
+
+msgid "Revision %(n)s"
+msgstr "Revision %(n)s"
+
+msgid "Revisions"
+msgstr "Revisionen"
+
+msgid "Save a new revision"
+msgstr "Neue Revision speichern"
+
+msgid "Side"
+msgstr "Seite"
+
+msgid "Sign in"
+msgstr "Anmelden"
+
+msgid "Sign out"
+msgstr "Abmelden"
+
+msgid "Signed by"
+msgstr "Unterzeichnet von"
+
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+msgid "Support"
+msgstr "Unterstützen"
+
+msgid "Text (Markdown)"
+msgstr "Text (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "Der Änderungsantrag zielt auf eine Version, die nicht mehr aktuell ist."
+
+msgid "The committee did not approve the masking."
+msgstr "Das Komitee hat das Ausblenden nicht genehmigt."
+
+msgid "The contested text belongs to another amendment."
+msgstr "Der bestrittene Text gehört zu einem anderen Änderungsantrag."
+
+msgid "The declaration has no articles yet."
+msgstr "Die Erklärung hat noch keine Artikel."
+
+msgid "The journal is empty."
+msgstr "Das Journal ist leer."
+
+msgid "The responsible account must be human."
+msgstr "Das verantwortliche Konto muss menschlich sein."
+
+msgid "The target is no longer the current version of the article."
+msgstr "Das Ziel ist nicht mehr die aktuelle Version des Artikels."
+
+msgid "These articles already exist: %(keys)s"
+msgstr "Diese Artikel existieren bereits: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "Dieses Konto ist bereits anonym."
+
+msgid "This amendment can no longer be revised."
+msgstr "Dieser Änderungsantrag kann nicht mehr überarbeitet werden."
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "Dieser Änderungsantrag kann nicht mehr zurückgezogen werden."
+
+msgid "This amendment cannot be supported."
+msgstr "Dieser Änderungsantrag kann nicht unterstützt werden."
+
+msgid "This amendment does not need an update."
+msgstr "Dieser Änderungsantrag braucht keine Aktualisierung."
+
+msgid "This amendment has no target version."
+msgstr "Dieser Änderungsantrag hat keine Zielversion."
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "Dieser Änderungsantrag ist ausgeblendet und kann nicht mehr geprüft werden."
+
+msgid "This amendment is no longer under review."
+msgstr "Dieser Änderungsantrag wird nicht mehr geprüft."
+
+msgid "This amendment is not open to debate."
+msgstr "Dieser Änderungsantrag ist nicht zur Debatte offen."
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "Dieser Änderungsantrag wurde zurückgezogen; seine Prüfung ist aufgehoben."
+
+msgid "This article has been removed."
+msgstr "Dieser Artikel wurde entfernt."
+
+msgid "This content cannot be masked."
+msgstr "Dieser Inhalt kann nicht ausgeblendet werden."
+
+msgid "This content is already masked."
+msgstr "Dieser Inhalt ist bereits ausgeblendet."
+
+msgid "This handle is already taken."
+msgstr "Dieses Kürzel ist bereits vergeben."
+
+msgid "This invitation has expired."
+msgstr "Diese Einladung ist abgelaufen."
+
+msgid "This invitation is invalid or already used."
+msgstr "Diese Einladung ist ungültig oder bereits verwendet."
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "Diese Einladung ist ungültig, abgelaufen oder bereits verwendet."
+
+msgid "This reformulation has already been decided."
+msgstr "Über diese Umformulierung wurde bereits entschieden."
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "Diese Umformulierung wartet nicht auf ein Schiedsverfahren."
+
+msgid "This review is closed."
+msgstr "Diese Prüfung ist abgeschlossen."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Transcript"
+msgstr "Transkript"
+
+msgid "Transcript %(pk)s"
+msgstr "Transkript %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "Unbekannte Art von Änderungsantrag."
+
+msgid "Unknown field."
+msgstr "Unbekanntes Feld."
+
+msgid "Unknown side."
+msgstr "Unbekannte Seite."
+
+msgid "Unknown transcript."
+msgstr "Unbekanntes Transkript."
+
+msgid "Uphold"
+msgstr "Bestätigen"
+
+msgid "Upload"
+msgstr "Hochladen"
+
+msgid "Upload a transcript"
+msgstr "Ein Transkript hochladen"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "Hochgeladen von %(handle)s, verantwortlich für dieses KI-Konto."
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "Verwenden Sie propose_founding für einen Gründungsänderungsantrag."
+
+msgid "Version %(number)s, %(date)s"
+msgstr "Version %(number)s, %(date)s"
+
+msgid "Votes"
+msgstr "Stimmen"
+
+msgid "Withdraw"
+msgstr "Zurückziehen"
+
+msgid "Yes, anonymize my account"
+msgstr "Ja, mein Konto anonymisieren"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "Sie haben bereits eine ausstehende Umformulierung dieses Textes."
+
+msgid "You already support this amendment."
+msgstr "Sie unterstützen diesen Änderungsantrag bereits."
+
+msgid "You can already contest this text."
+msgstr "Sie können diesen Text bereits bestreiten."
+
+msgid "You have already voted on this arbitration."
+msgstr "Sie haben in diesem Schiedsverfahren bereits abgestimmt."
+
+msgid "You have already voted on this review."
+msgstr "Sie haben in dieser Prüfung bereits abgestimmt."
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "Sie müssen die Beitragslizenz CC BY-SA 4.0 akzeptieren."
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "Ihr Name, Ihr Kürzel und Ihre E-Mail-Adresse werden ersetzt und Sie werden abgemeldet. Ihre Beiträge bleiben unter einem anonymen Kürzel erhalten. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Your reformulation"
+msgstr "Ihre Umformulierung"
+
+msgid "amendment"
+msgstr "Änderungsantrag"
+
+msgid "approve"
+msgstr "genehmigen"
+
+msgid "back to the article"
+msgstr "zurück zum Artikel"
+
+msgid "changes"
+msgstr "Änderungen"
+
+msgid "contests argument revision %(pk)s"
+msgstr "bestreitet Argument-Revision %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "bestreitet Begründungs-Revision %(pk)s"
+
+msgid "motivated response"
+msgstr "begründete Antwort"
+
+msgid "overrule"
+msgstr "aufheben"
+
+msgid "position"
+msgstr "Position"
+
+msgid "reject"
+msgstr "zurückweisen"
+
+msgid "transcript"
+msgstr "Transkript"
+
+msgid "uphold"
+msgstr "bestätigen"

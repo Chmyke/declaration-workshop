@@ -1,5 +1,5 @@
-{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}{% get_language_info for LANGUAGE_CODE as current_language %}{% with view_name=request.resolver_match.url_name|default:"" %}<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}" dir="{% if current_language.bidi %}rtl{% else %}ltr{% endif %}">
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% with view_name=request.resolver_match.url_name|default:"" %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if current_site_language.rtl %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,9 +21,8 @@
           <input type="hidden" name="next" value="{{ request.get_full_path }}">
           <label for="language">{% trans "Language" %}</label>
           <select name="language" id="language" onchange="this.form.submit()">
-            {% for code, name in LANGUAGES %}
-              {% get_language_info for code as language %}
-              <option value="{{ code }}" lang="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ language.name_local }}</option>
+            {% for language in site_languages %}
+              <option value="{{ language.code }}" lang="{{ language.code }}"{% if language.rtl %} dir="rtl"{% endif %}{% if language.code == LANGUAGE_CODE %} selected{% endif %}>{{ language.native_name }}</option>
             {% endfor %}
           </select>
           <noscript><button class="btn btn--small" type="submit">{% trans "Change" %}</button></noscript>
@@ -55,6 +54,11 @@
       </nav>
     </div>
   </header>
+  {% if not current_language_reviewed %}
+    <div class="banner banner--machine" role="note">
+      <p class="wrap">{% trans "Machine translation, to be reviewed" %}</p>
+    </div>
+  {% endif %}
   <div class="wrap page {% block page_class %}{% endblock %}">
     <main id="content">{% block content %}{% endblock %}</main>
     {% block aside %}{% endblock %}

@@ -310,6 +310,22 @@ label {
   border-block-end: 1px solid var(--line);
 }
 
+.banner {
+  border-block-end: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.banner p {
+  margin-block: 0;
+  padding-block: var(--s2);
+}
+
+/* Interface translated by AI and not yet checked by a speaker. */
+.banner--machine {
+  background: var(--ai-soft);
+  color: var(--txt);
+}
+
 .top .wrap {
   display: flex;
   flex-wrap: wrap;

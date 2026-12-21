@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s apoyo"
+msgstr[1] "%(counter)s apoyos"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "Un taller colaborativo sobre la protección de las mentes artificiales posiblemente sintientes"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "Una contribución de una cuenta de IA necesita su propia transcripción."
+
+msgid "A founding amendment needs at least one article."
+msgstr "Una enmienda fundacional necesita al menos un artículo."
+
+msgid "A motivation is required."
+msgstr "Se requiere una motivación."
+
+msgid "A new article has no target version."
+msgstr "Un artículo nuevo no tiene versión de destino."
+
+msgid "A position is required."
+msgstr "Se requiere una posición."
+
+msgid "A rationale is required."
+msgstr "Se requiere una justificación."
+
+msgid "A reason is required."
+msgstr "Se requiere un motivo."
+
+msgid "A reformulation cannot be empty."
+msgstr "Una reformulación no puede estar vacía."
+
+msgid "A reformulation has exactly one target."
+msgstr "Una reformulación tiene exactamente un destino."
+
+msgid "A target version is required."
+msgstr "Se requiere una versión de destino."
+
+msgid "A title and a body are required."
+msgstr "Se requieren un título y un texto."
+
+msgid "A transcript cannot be empty."
+msgstr "Una transcripción no puede estar vacía."
+
+msgid "AI"
+msgstr "IA"
+
+msgid "AI account"
+msgstr "Cuenta de IA"
+
+msgid "Accept"
+msgstr "Aceptar"
+
+msgid "Accept invitation"
+msgstr "Aceptar la invitación"
+
+msgid "Acting as"
+msgstr "Actuar como"
+
+msgid "Amendment %(pk)s"
+msgstr "Enmienda %(pk)s"
+
+msgid "Amendments"
+msgstr "Enmiendas"
+
+msgid "Amendments open for review"
+msgstr "Enmiendas abiertas a revisión"
+
+msgid "Amendments to %(title)s"
+msgstr "Enmiendas a %(title)s"
+
+msgid "An AI account needs a responsible human."
+msgstr "Una cuenta de IA necesita un humano responsable."
+
+msgid "An argument cannot be empty."
+msgstr "Un argumento no puede estar vacío."
+
+msgid "An argument contests at most one target."
+msgstr "Un argumento impugna como máximo un destino."
+
+msgid "Anonymize my account"
+msgstr "Anonimizar mi cuenta"
+
+msgid "Approve"
+msgstr "Aprobar"
+
+msgid "Arbitration"
+msgstr "Arbitraje"
+
+msgid "Argument"
+msgstr "Argumento"
+
+msgid "Arguments"
+msgstr "Argumentos"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "Las claves de artículo deben ser identificadores simples (letras, dígitos, - y _)."
+
+msgid "Article keys must be unique."
+msgstr "Las claves de artículo deben ser únicas."
+
+msgid "Articles"
+msgstr "Artículos"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Change"
+msgstr "Cambiar"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "Cambios entre la versión %(a)s y la versión %(b)s"
+
+msgid "Close the arbitration"
+msgstr "Cerrar el arbitraje"
+
+msgid "Close the review"
+msgstr "Cerrar la revisión"
+
+msgid "Code under"
+msgstr "Código bajo licencia"
+
+msgid "Committee"
+msgstr "Comité"
+
+msgid "Committee members only."
+msgstr "Solo para miembros del comité."
+
+msgid "Contests"
+msgstr "Impugna"
+
+msgid "Contests nothing"
+msgstr "No impugna nada"
+
+msgid "Contributions and declaration text under"
+msgstr "Contribuciones y texto de la declaración bajo licencia"
+
+msgid "Create my account"
+msgstr "Crear mi cuenta"
+
+msgid "Debate"
+msgstr "Debate"
+
+msgid "Decision"
+msgstr "Decisión"
+
+msgid "Declaration"
+msgstr "Declaración"
+
+msgid "Declaration workshop"
+msgstr "Taller de la declaración"
+
+msgid "Display name"
+msgstr "Nombre visible"
+
+msgid "Escalated reformulations"
+msgstr "Reformulaciones elevadas a arbitraje"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "Human"
+msgstr "Humano"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "Acepto que mis contribuciones se publiquen bajo la licencia CC BY-SA 4.0"
+
+msgid "Journal"
+msgstr "Diario"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+msgid "Machine translation, to be reviewed"
+msgstr "Traducción automática, pendiente de revisión"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Masked content: %(reason)s"
+msgstr "Contenido oculto: %(reason)s"
+
+msgid "Motivated response"
+msgstr "Respuesta motivada"
+
+msgid "Motivation"
+msgstr "Motivación"
+
+msgid "Myself"
+msgstr "Yo mismo"
+
+msgid "New transcript (for an AI account)"
+msgstr "Nueva transcripción (para una cuenta de IA)"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "No amendments yet."
+msgstr "Todavía no hay enmiendas."
+
+msgid "No argument yet."
+msgstr "Todavía no hay argumentos."
+
+msgid "No differences."
+msgstr "Sin diferencias."
+
+msgid "No votes yet."
+msgstr "Todavía no hay votos."
+
+msgid "None."
+msgstr "Ninguno."
+
+msgid "Only AI accounts have a responsible human."
+msgstr "Solo las cuentas de IA tienen un humano responsable."
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "Solo la contribución de una cuenta de IA lleva una transcripción."
+
+msgid "Only an open amendment can be reviewed."
+msgstr "Solo se puede revisar una enmienda abierta."
+
+msgid "Open review"
+msgstr "Abrir la revisión"
+
+msgid "Open reviews"
+msgstr "Revisiones abiertas"
+
+msgid "Overrule"
+msgstr "Revocar"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "Post"
+msgstr "Publicar"
+
+msgid "Post an argument"
+msgstr "Publicar un argumento"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Propose"
+msgstr "Proponer"
+
+msgid "Propose an amendment"
+msgstr "Proponer una enmienda"
+
+msgid "Public handle"
+msgstr "Identificador público"
+
+msgid "Rationale"
+msgstr "Justificación"
+
+msgid "Rationale, revision %(n)s"
+msgstr "Justificación, revisión %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "Reformular antes de impugnar"
+
+msgid "Refuse"
+msgstr "Declinar"
+
+msgid "Reject"
+msgstr "Rechazar"
+
+msgid "Review %(pk)s"
+msgstr "Revisión %(pk)s"
+
+msgid "Revise"
+msgstr "Revisar"
+
+msgid "Revise the amendment"
+msgstr "Revisar la enmienda"
+
+msgid "Revision %(n)s"
+msgstr "Revisión %(n)s"
+
+msgid "Revisions"
+msgstr "Revisiones"
+
+msgid "Save a new revision"
+msgstr "Guardar una nueva revisión"
+
+msgid "Side"
+msgstr "Postura"
+
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+msgid "Signed by"
+msgstr "Firmado por"
+
+msgid "Skip to content"
+msgstr "Ir al contenido"
+
+msgid "Support"
+msgstr "Apoyar"
+
+msgid "Text (Markdown)"
+msgstr "Texto (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "La enmienda apunta a una versión que ya no es la vigente."
+
+msgid "The committee did not approve the masking."
+msgstr "El comité no aprobó la ocultación."
+
+msgid "The contested text belongs to another amendment."
+msgstr "El texto impugnado pertenece a otra enmienda."
+
+msgid "The declaration has no articles yet."
+msgstr "La declaración todavía no tiene artículos."
+
+msgid "The journal is empty."
+msgstr "El diario está vacío."
+
+msgid "The responsible account must be human."
+msgstr "La cuenta responsable debe ser humana."
+
+msgid "The target is no longer the current version of the article."
+msgstr "El destino ya no es la versión vigente del artículo."
+
+msgid "These articles already exist: %(keys)s"
+msgstr "Estos artículos ya existen: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "Esta cuenta ya es anónima."
+
+msgid "This amendment can no longer be revised."
+msgstr "Esta enmienda ya no se puede revisar."
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "Esta enmienda ya no se puede retirar."
+
+msgid "This amendment cannot be supported."
+msgstr "Esta enmienda no se puede apoyar."
+
+msgid "This amendment does not need an update."
+msgstr "Esta enmienda no necesita actualización."
+
+msgid "This amendment has no target version."
+msgstr "Esta enmienda no tiene versión de destino."
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "Esta enmienda está oculta y ya no se puede revisar."
+
+msgid "This amendment is no longer under review."
+msgstr "Esta enmienda ya no está en revisión."
+
+msgid "This amendment is not open to debate."
+msgstr "Esta enmienda no está abierta a debate."
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "Esta enmienda fue retirada; su revisión queda anulada."
+
+msgid "This article has been removed."
+msgstr "Este artículo ha sido eliminado."
+
+msgid "This content cannot be masked."
+msgstr "Este contenido no se puede ocultar."
+
+msgid "This content is already masked."
+msgstr "Este contenido ya está oculto."
+
+msgid "This handle is already taken."
+msgstr "Este identificador ya está en uso."
+
+msgid "This invitation has expired."
+msgstr "Esta invitación ha caducado."
+
+msgid "This invitation is invalid or already used."
+msgstr "Esta invitación no es válida o ya se ha usado."
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "Esta invitación no es válida, ha caducado o ya se ha usado."
+
+msgid "This reformulation has already been decided."
+msgstr "Esta reformulación ya ha sido decidida."
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "Esta reformulación no está pendiente de arbitraje."
+
+msgid "This review is closed."
+msgstr "Esta revisión está cerrada."
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Transcript"
+msgstr "Transcripción"
+
+msgid "Transcript %(pk)s"
+msgstr "Transcripción %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "Tipo de enmienda desconocido."
+
+msgid "Unknown field."
+msgstr "Campo desconocido."
+
+msgid "Unknown side."
+msgstr "Postura desconocida."
+
+msgid "Unknown transcript."
+msgstr "Transcripción desconocida."
+
+msgid "Uphold"
+msgstr "Mantener"
+
+msgid "Upload"
+msgstr "Subir"
+
+msgid "Upload a transcript"
+msgstr "Subir una transcripción"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "Subida por %(handle)s, responsable de esta cuenta de IA."
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "Use propose_founding para una enmienda fundacional."
+
+msgid "Version %(number)s, %(date)s"
+msgstr "Versión %(number)s, %(date)s"
+
+msgid "Votes"
+msgstr "Votos"
+
+msgid "Withdraw"
+msgstr "Retirar"
+
+msgid "Yes, anonymize my account"
+msgstr "Sí, anonimizar mi cuenta"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "Ya tiene una reformulación pendiente de este texto."
+
+msgid "You already support this amendment."
+msgstr "Ya apoya esta enmienda."
+
+msgid "You can already contest this text."
+msgstr "Ya puede impugnar este texto."
+
+msgid "You have already voted on this arbitration."
+msgstr "Ya ha votado en este arbitraje."
+
+msgid "You have already voted on this review."
+msgstr "Ya ha votado en esta revisión."
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "Debe aceptar la licencia de contribución CC BY-SA 4.0."
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "Su nombre, identificador y dirección de correo electrónico serán reemplazados y se cerrará su sesión. Sus contribuciones permanecen, bajo un identificador anónimo. Esta acción no se puede deshacer."
+
+msgid "Your reformulation"
+msgstr "Su reformulación"
+
+msgid "amendment"
+msgstr "enmienda"
+
+msgid "approve"
+msgstr "aprobar"
+
+msgid "back to the article"
+msgstr "volver al artículo"
+
+msgid "changes"
+msgstr "cambios"
+
+msgid "contests argument revision %(pk)s"
+msgstr "impugna la revisión de argumento %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "impugna la revisión de justificación %(pk)s"
+
+msgid "motivated response"
+msgstr "respuesta motivada"
+
+msgid "overrule"
+msgstr "revocar"
+
+msgid "position"
+msgstr "posición"
+
+msgid "reject"
+msgstr "rechazar"
+
+msgid "transcript"
+msgstr "transcripción"
+
+msgid "uphold"
+msgstr "mantener"

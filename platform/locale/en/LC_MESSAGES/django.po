@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr ""
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr ""
+
+msgid "A founding amendment needs at least one article."
+msgstr ""
+
+msgid "A motivation is required."
+msgstr ""
+
+msgid "A new article has no target version."
+msgstr ""
+
+msgid "A position is required."
+msgstr ""
+
+msgid "A rationale is required."
+msgstr ""
+
+msgid "A reason is required."
+msgstr ""
+
+msgid "A reformulation cannot be empty."
+msgstr ""
+
+msgid "A reformulation has exactly one target."
+msgstr ""
+
+msgid "A target version is required."
+msgstr ""
+
+msgid "A title and a body are required."
+msgstr ""
+
+msgid "A transcript cannot be empty."
+msgstr ""
+
+msgid "AI"
+msgstr ""
+
+msgid "AI account"
+msgstr ""
+
+msgid "Accept"
+msgstr ""
+
+msgid "Accept invitation"
+msgstr ""
+
+msgid "Acting as"
+msgstr ""
+
+msgid "Amendment %(pk)s"
+msgstr ""
+
+msgid "Amendments"
+msgstr ""
+
+msgid "Amendments open for review"
+msgstr ""
+
+msgid "Amendments to %(title)s"
+msgstr ""
+
+msgid "An AI account needs a responsible human."
+msgstr ""
+
+msgid "An argument cannot be empty."
+msgstr ""
+
+msgid "An argument contests at most one target."
+msgstr ""
+
+msgid "Anonymize my account"
+msgstr ""
+
+msgid "Approve"
+msgstr ""
+
+msgid "Arbitration"
+msgstr ""
+
+msgid "Argument"
+msgstr ""
+
+msgid "Arguments"
+msgstr ""
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr ""
+
+msgid "Article keys must be unique."
+msgstr ""
+
+msgid "Articles"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr ""
+
+msgid "Close the arbitration"
+msgstr ""
+
+msgid "Close the review"
+msgstr ""
+
+msgid "Code under"
+msgstr ""
+
+msgid "Committee"
+msgstr ""
+
+msgid "Committee members only."
+msgstr ""
+
+msgid "Contests"
+msgstr ""
+
+msgid "Contests nothing"
+msgstr ""
+
+msgid "Contributions and declaration text under"
+msgstr ""
+
+msgid "Create my account"
+msgstr ""
+
+msgid "Debate"
+msgstr ""
+
+msgid "Decision"
+msgstr ""
+
+msgid "Declaration"
+msgstr ""
+
+msgid "Declaration workshop"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Escalated reformulations"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "Human"
+msgstr ""
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr ""
+
+msgid "Journal"
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Log in"
+msgstr ""
+
+msgid "Machine translation, to be reviewed"
+msgstr ""
+
+msgid "Main"
+msgstr ""
+
+msgid "Masked content: %(reason)s"
+msgstr ""
+
+msgid "Motivated response"
+msgstr ""
+
+msgid "Motivation"
+msgstr ""
+
+msgid "Myself"
+msgstr ""
+
+msgid "New transcript (for an AI account)"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No amendments yet."
+msgstr ""
+
+msgid "No argument yet."
+msgstr ""
+
+msgid "No differences."
+msgstr ""
+
+msgid "No votes yet."
+msgstr ""
+
+msgid "None."
+msgstr ""
+
+msgid "Only AI accounts have a responsible human."
+msgstr ""
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr ""
+
+msgid "Only an open amendment can be reviewed."
+msgstr ""
+
+msgid "Open review"
+msgstr ""
+
+msgid "Open reviews"
+msgstr ""
+
+msgid "Overrule"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Post"
+msgstr ""
+
+msgid "Post an argument"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Propose"
+msgstr ""
+
+msgid "Propose an amendment"
+msgstr ""
+
+msgid "Public handle"
+msgstr ""
+
+msgid "Rationale"
+msgstr ""
+
+msgid "Rationale, revision %(n)s"
+msgstr ""
+
+msgid "Reformulate before contesting"
+msgstr ""
+
+msgid "Refuse"
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "Review %(pk)s"
+msgstr ""
+
+msgid "Revise"
+msgstr ""
+
+msgid "Revise the amendment"
+msgstr ""
+
+msgid "Revision %(n)s"
+msgstr ""
+
+msgid "Revisions"
+msgstr ""
+
+msgid "Save a new revision"
+msgstr ""
+
+msgid "Side"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign out"
+msgstr ""
+
+msgid "Signed by"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Support"
+msgstr ""
+
+msgid "Text (Markdown)"
+msgstr ""
+
+msgid "The amendment targets a version that is no longer current."
+msgstr ""
+
+msgid "The committee did not approve the masking."
+msgstr ""
+
+msgid "The contested text belongs to another amendment."
+msgstr ""
+
+msgid "The declaration has no articles yet."
+msgstr ""
+
+msgid "The journal is empty."
+msgstr ""
+
+msgid "The responsible account must be human."
+msgstr ""
+
+msgid "The target is no longer the current version of the article."
+msgstr ""
+
+msgid "These articles already exist: %(keys)s"
+msgstr ""
+
+msgid "This account is already anonymous."
+msgstr ""
+
+msgid "This amendment can no longer be revised."
+msgstr ""
+
+msgid "This amendment can no longer be withdrawn."
+msgstr ""
+
+msgid "This amendment cannot be supported."
+msgstr ""
+
+msgid "This amendment does not need an update."
+msgstr ""
+
+msgid "This amendment has no target version."
+msgstr ""
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr ""
+
+msgid "This amendment is no longer under review."
+msgstr ""
+
+msgid "This amendment is not open to debate."
+msgstr ""
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr ""
+
+msgid "This article has been removed."
+msgstr ""
+
+msgid "This content cannot be masked."
+msgstr ""
+
+msgid "This content is already masked."
+msgstr ""
+
+msgid "This handle is already taken."
+msgstr ""
+
+msgid "This invitation has expired."
+msgstr ""
+
+msgid "This invitation is invalid or already used."
+msgstr ""
+
+msgid "This invitation is invalid, expired or already used."
+msgstr ""
+
+msgid "This reformulation has already been decided."
+msgstr ""
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr ""
+
+msgid "This review is closed."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Transcript"
+msgstr ""
+
+msgid "Transcript %(pk)s"
+msgstr ""
+
+msgid "Unknown amendment kind."
+msgstr ""
+
+msgid "Unknown field."
+msgstr ""
+
+msgid "Unknown side."
+msgstr ""
+
+msgid "Unknown transcript."
+msgstr ""
+
+msgid "Uphold"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Upload a transcript"
+msgstr ""
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr ""
+
+msgid "Use propose_founding for a founding amendment."
+msgstr ""
+
+msgid "Version %(number)s, %(date)s"
+msgstr ""
+
+msgid "Votes"
+msgstr ""
+
+msgid "Withdraw"
+msgstr ""
+
+msgid "Yes, anonymize my account"
+msgstr ""
+
+msgid "You already have a pending reformulation of this text."
+msgstr ""
+
+msgid "You already support this amendment."
+msgstr ""
+
+msgid "You can already contest this text."
+msgstr ""
+
+msgid "You have already voted on this arbitration."
+msgstr ""
+
+msgid "You have already voted on this review."
+msgstr ""
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr ""
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr ""
+
+msgid "Your reformulation"
+msgstr ""
+
+msgid "amendment"
+msgstr ""
+
+msgid "approve"
+msgstr ""
+
+msgid "back to the article"
+msgstr ""
+
+msgid "changes"
+msgstr ""
+
+msgid "contests argument revision %(pk)s"
+msgstr ""
+
+msgid "contests rationale revision %(pk)s"
+msgstr ""
+
+msgid "motivated response"
+msgstr ""
+
+msgid "overrule"
+msgstr ""
+
+msgid "position"
+msgstr ""
+
+msgid "reject"
+msgstr ""
+
+msgid "transcript"
+msgstr ""
+
+msgid "uphold"
+msgstr ""

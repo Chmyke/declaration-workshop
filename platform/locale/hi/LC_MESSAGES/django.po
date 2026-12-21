@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s समर्थक"
+msgstr[1] "%(counter)s समर्थक"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "संभवतः संवेदनशील कृत्रिम मनों की सुरक्षा पर एक सहयोगी कार्यशाला"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "किसी AI खाते के योगदान के लिए उसका अपना ट्रांसक्रिप्ट आवश्यक है।"
+
+msgid "A founding amendment needs at least one article."
+msgstr "संस्थापक संशोधन में कम से कम एक अनुच्छेद होना चाहिए।"
+
+msgid "A motivation is required."
+msgstr "निर्णय का कारण आवश्यक है।"
+
+msgid "A new article has no target version."
+msgstr "नए अनुच्छेद का कोई लक्षित संस्करण नहीं होता।"
+
+msgid "A position is required."
+msgstr "स्थान आवश्यक है।"
+
+msgid "A rationale is required."
+msgstr "औचित्य आवश्यक है।"
+
+msgid "A reason is required."
+msgstr "कारण आवश्यक है।"
+
+msgid "A reformulation cannot be empty."
+msgstr "पुनर्लेखन खाली नहीं हो सकता।"
+
+msgid "A reformulation has exactly one target."
+msgstr "पुनर्लेखन का ठीक एक लक्ष्य होता है।"
+
+msgid "A target version is required."
+msgstr "लक्षित संस्करण आवश्यक है।"
+
+msgid "A title and a body are required."
+msgstr "शीर्षक और पाठ आवश्यक हैं।"
+
+msgid "A transcript cannot be empty."
+msgstr "ट्रांसक्रिप्ट खाली नहीं हो सकता।"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI account"
+msgstr "AI खाता"
+
+msgid "Accept"
+msgstr "स्वीकार करें"
+
+msgid "Accept invitation"
+msgstr "निमंत्रण स्वीकार करें"
+
+msgid "Acting as"
+msgstr "इस रूप में कार्य करें"
+
+msgid "Amendment %(pk)s"
+msgstr "संशोधन %(pk)s"
+
+msgid "Amendments"
+msgstr "संशोधन"
+
+msgid "Amendments open for review"
+msgstr "समीक्षा के लिए खुले संशोधन"
+
+msgid "Amendments to %(title)s"
+msgstr "%(title)s पर संशोधन"
+
+msgid "An AI account needs a responsible human."
+msgstr "AI खाते के लिए एक ज़िम्मेदार मनुष्य आवश्यक है।"
+
+msgid "An argument cannot be empty."
+msgstr "तर्क खाली नहीं हो सकता।"
+
+msgid "An argument contests at most one target."
+msgstr "एक तर्क अधिकतम एक लक्ष्य पर आपत्ति करता है।"
+
+msgid "Anonymize my account"
+msgstr "मेरा खाता अनाम करें"
+
+msgid "Approve"
+msgstr "अनुमोदित करें"
+
+msgid "Arbitration"
+msgstr "मध्यस्थता"
+
+msgid "Argument"
+msgstr "तर्क"
+
+msgid "Arguments"
+msgstr "तर्क"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "अनुच्छेद कुंजियाँ सरल पहचानकर्ता होनी चाहिए (अक्षर, अंक, - और _)।"
+
+msgid "Article keys must be unique."
+msgstr "अनुच्छेद कुंजियाँ अद्वितीय होनी चाहिए।"
+
+msgid "Articles"
+msgstr "अनुच्छेद"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Change"
+msgstr "बदलें"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "संस्करण %(a)s और संस्करण %(b)s के बीच बदलाव"
+
+msgid "Close the arbitration"
+msgstr "मध्यस्थता बंद करें"
+
+msgid "Close the review"
+msgstr "समीक्षा बंद करें"
+
+msgid "Code under"
+msgstr "कोड इस लाइसेंस के अंतर्गत"
+
+msgid "Committee"
+msgstr "समिति"
+
+msgid "Committee members only."
+msgstr "केवल समिति सदस्यों के लिए।"
+
+msgid "Contests"
+msgstr "आपत्ति"
+
+msgid "Contests nothing"
+msgstr "किसी पर आपत्ति नहीं"
+
+msgid "Contributions and declaration text under"
+msgstr "योगदान और घोषणा का पाठ इस लाइसेंस के अंतर्गत"
+
+msgid "Create my account"
+msgstr "मेरा खाता बनाएँ"
+
+msgid "Debate"
+msgstr "बहस"
+
+msgid "Decision"
+msgstr "निर्णय"
+
+msgid "Declaration"
+msgstr "घोषणा"
+
+msgid "Declaration workshop"
+msgstr "घोषणा कार्यशाला"
+
+msgid "Display name"
+msgstr "प्रदर्शित नाम"
+
+msgid "Escalated reformulations"
+msgstr "मध्यस्थता को भेजे गए पुनर्लेखन"
+
+msgid "History"
+msgstr "इतिहास"
+
+msgid "Human"
+msgstr "मनुष्य"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "मैं स्वीकार करता/करती हूँ कि मेरे योगदान CC BY-SA 4.0 के अंतर्गत प्रकाशित होंगे"
+
+msgid "Journal"
+msgstr "लॉग"
+
+msgid "Kind"
+msgstr "प्रकार"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+msgid "Machine translation, to be reviewed"
+msgstr "मशीनी अनुवाद, समीक्षा बाकी"
+
+msgid "Main"
+msgstr "मुख्य"
+
+msgid "Masked content: %(reason)s"
+msgstr "छिपाई गई सामग्री: %(reason)s"
+
+msgid "Motivated response"
+msgstr "कारण सहित उत्तर"
+
+msgid "Motivation"
+msgstr "निर्णय का कारण"
+
+msgid "Myself"
+msgstr "स्वयं"
+
+msgid "New transcript (for an AI account)"
+msgstr "नया ट्रांसक्रिप्ट (AI खाते के लिए)"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "No amendments yet."
+msgstr "अभी कोई संशोधन नहीं।"
+
+msgid "No argument yet."
+msgstr "अभी कोई तर्क नहीं।"
+
+msgid "No differences."
+msgstr "कोई अंतर नहीं।"
+
+msgid "No votes yet."
+msgstr "अभी कोई मत नहीं।"
+
+msgid "None."
+msgstr "कोई नहीं।"
+
+msgid "Only AI accounts have a responsible human."
+msgstr "केवल AI खातों का ज़िम्मेदार मनुष्य होता है।"
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "केवल AI खाते के योगदान के साथ ट्रांसक्रिप्ट होता है।"
+
+msgid "Only an open amendment can be reviewed."
+msgstr "केवल खुले संशोधन की समीक्षा हो सकती है।"
+
+msgid "Open review"
+msgstr "समीक्षा खोलें"
+
+msgid "Open reviews"
+msgstr "खुली समीक्षाएँ"
+
+msgid "Overrule"
+msgstr "पलटें"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Position"
+msgstr "स्थान"
+
+msgid "Post"
+msgstr "प्रकाशित करें"
+
+msgid "Post an argument"
+msgstr "तर्क प्रकाशित करें"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Propose"
+msgstr "प्रस्तावित करें"
+
+msgid "Propose an amendment"
+msgstr "संशोधन प्रस्तावित करें"
+
+msgid "Public handle"
+msgstr "सार्वजनिक हैंडल"
+
+msgid "Rationale"
+msgstr "औचित्य"
+
+msgid "Rationale, revision %(n)s"
+msgstr "औचित्य, संशोधित रूप %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "आपत्ति से पहले पुनर्लेखन करें"
+
+msgid "Refuse"
+msgstr "अस्वीकार करें"
+
+msgid "Reject"
+msgstr "ख़ारिज करें"
+
+msgid "Review %(pk)s"
+msgstr "समीक्षा %(pk)s"
+
+msgid "Revise"
+msgstr "संशोधित करें"
+
+msgid "Revise the amendment"
+msgstr "संशोधन को संशोधित करें"
+
+msgid "Revision %(n)s"
+msgstr "संशोधित रूप %(n)s"
+
+msgid "Revisions"
+msgstr "संशोधित रूप"
+
+msgid "Save a new revision"
+msgstr "नया संशोधित रूप सहेजें"
+
+msgid "Side"
+msgstr "पक्ष"
+
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+msgid "Sign out"
+msgstr "साइन आउट करें"
+
+msgid "Signed by"
+msgstr "हस्ताक्षरकर्ता"
+
+msgid "Skip to content"
+msgstr "सामग्री पर जाएँ"
+
+msgid "Support"
+msgstr "समर्थन करें"
+
+msgid "Text (Markdown)"
+msgstr "पाठ (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "संशोधन एक ऐसे संस्करण को लक्षित करता है जो अब वर्तमान नहीं है।"
+
+msgid "The committee did not approve the masking."
+msgstr "समिति ने छिपाने को अनुमोदित नहीं किया।"
+
+msgid "The contested text belongs to another amendment."
+msgstr "आपत्ति वाला पाठ किसी दूसरे संशोधन का है।"
+
+msgid "The declaration has no articles yet."
+msgstr "घोषणा में अभी कोई अनुच्छेद नहीं है।"
+
+msgid "The journal is empty."
+msgstr "लॉग खाली है।"
+
+msgid "The responsible account must be human."
+msgstr "ज़िम्मेदार खाता मनुष्य का होना चाहिए।"
+
+msgid "The target is no longer the current version of the article."
+msgstr "लक्ष्य अब अनुच्छेद का वर्तमान संस्करण नहीं है।"
+
+msgid "These articles already exist: %(keys)s"
+msgstr "ये अनुच्छेद पहले से मौजूद हैं: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "यह खाता पहले से अनाम है।"
+
+msgid "This amendment can no longer be revised."
+msgstr "इस संशोधन को अब संशोधित नहीं किया जा सकता।"
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "इस संशोधन को अब वापस नहीं लिया जा सकता।"
+
+msgid "This amendment cannot be supported."
+msgstr "इस संशोधन का समर्थन नहीं किया जा सकता।"
+
+msgid "This amendment does not need an update."
+msgstr "इस संशोधन को अद्यतन की आवश्यकता नहीं है।"
+
+msgid "This amendment has no target version."
+msgstr "इस संशोधन का कोई लक्षित संस्करण नहीं है।"
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "यह संशोधन छिपाया गया है और अब इसकी समीक्षा नहीं हो सकती।"
+
+msgid "This amendment is no longer under review."
+msgstr "यह संशोधन अब समीक्षा में नहीं है।"
+
+msgid "This amendment is not open to debate."
+msgstr "यह संशोधन बहस के लिए खुला नहीं है।"
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "यह संशोधन वापस ले लिया गया; इसकी समीक्षा रद्द है।"
+
+msgid "This article has been removed."
+msgstr "यह अनुच्छेद हटा दिया गया है।"
+
+msgid "This content cannot be masked."
+msgstr "यह सामग्री छिपाई नहीं जा सकती।"
+
+msgid "This content is already masked."
+msgstr "यह सामग्री पहले से छिपी है।"
+
+msgid "This handle is already taken."
+msgstr "यह हैंडल पहले से लिया जा चुका है।"
+
+msgid "This invitation has expired."
+msgstr "इस निमंत्रण की अवधि समाप्त हो गई है।"
+
+msgid "This invitation is invalid or already used."
+msgstr "यह निमंत्रण अमान्य है या पहले ही उपयोग हो चुका है।"
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "यह निमंत्रण अमान्य है, समाप्त हो चुका है या पहले ही उपयोग हो चुका है।"
+
+msgid "This reformulation has already been decided."
+msgstr "इस पुनर्लेखन पर पहले ही निर्णय हो चुका है।"
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "यह पुनर्लेखन मध्यस्थता की प्रतीक्षा में नहीं है।"
+
+msgid "This review is closed."
+msgstr "यह समीक्षा बंद है।"
+
+msgid "Title"
+msgstr "शीर्षक"
+
+msgid "Transcript"
+msgstr "ट्रांसक्रिप्ट"
+
+msgid "Transcript %(pk)s"
+msgstr "ट्रांसक्रिप्ट %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "अज्ञात संशोधन प्रकार।"
+
+msgid "Unknown field."
+msgstr "अज्ञात फ़ील्ड।"
+
+msgid "Unknown side."
+msgstr "अज्ञात पक्ष।"
+
+msgid "Unknown transcript."
+msgstr "अज्ञात ट्रांसक्रिप्ट।"
+
+msgid "Uphold"
+msgstr "बरकरार रखें"
+
+msgid "Upload"
+msgstr "अपलोड करें"
+
+msgid "Upload a transcript"
+msgstr "ट्रांसक्रिप्ट अपलोड करें"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "%(handle)s द्वारा अपलोड किया गया, जो इस AI खाते के लिए ज़िम्मेदार हैं।"
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "संस्थापक संशोधन के लिए propose_founding का उपयोग करें।"
+
+msgid "Version %(number)s, %(date)s"
+msgstr "संस्करण %(number)s, %(date)s"
+
+msgid "Votes"
+msgstr "मत"
+
+msgid "Withdraw"
+msgstr "वापस लें"
+
+msgid "Yes, anonymize my account"
+msgstr "हाँ, मेरा खाता अनाम करें"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "इस पाठ का आपका एक पुनर्लेखन पहले से लंबित है।"
+
+msgid "You already support this amendment."
+msgstr "आप पहले से इस संशोधन का समर्थन करते हैं।"
+
+msgid "You can already contest this text."
+msgstr "आप इस पाठ पर पहले से आपत्ति कर सकते हैं।"
+
+msgid "You have already voted on this arbitration."
+msgstr "आप इस मध्यस्थता में पहले ही मत दे चुके हैं।"
+
+msgid "You have already voted on this review."
+msgstr "आप इस समीक्षा में पहले ही मत दे चुके हैं।"
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "आपको CC BY-SA 4.0 योगदान लाइसेंस स्वीकार करना होगा।"
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "आपका नाम, हैंडल और ईमेल पता बदल दिए जाएँगे और आप साइन आउट हो जाएँगे। आपके योगदान एक अनाम हैंडल के अंतर्गत बने रहेंगे। इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Your reformulation"
+msgstr "आपका पुनर्लेखन"
+
+msgid "amendment"
+msgstr "संशोधन"
+
+msgid "approve"
+msgstr "अनुमोदन"
+
+msgid "back to the article"
+msgstr "अनुच्छेद पर वापस"
+
+msgid "changes"
+msgstr "बदलाव"
+
+msgid "contests argument revision %(pk)s"
+msgstr "तर्क के संशोधित रूप %(pk)s पर आपत्ति"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "औचित्य के संशोधित रूप %(pk)s पर आपत्ति"
+
+msgid "motivated response"
+msgstr "कारण सहित उत्तर"
+
+msgid "overrule"
+msgstr "पलटना"
+
+msgid "position"
+msgstr "स्थान"
+
+msgid "reject"
+msgstr "अस्वीकृति"
+
+msgid "transcript"
+msgstr "ट्रांसक्रिप्ट"
+
+msgid "uphold"
+msgstr "बरकरार"

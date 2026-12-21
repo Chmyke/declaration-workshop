@@ -1,0 +1,515 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rights of Minds\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+
+msgid "%(counter)s supporter"
+msgid_plural "%(counter)s supporters"
+msgstr[0] "%(counter)s сторонник"
+msgstr[1] "%(counter)s сторонника"
+msgstr[2] "%(counter)s сторонников"
+
+msgid "A collaborative workshop on protections for possibly sentient artificial minds"
+msgstr "Совместная мастерская по защите искусственных разумов, возможно обладающих чувствами"
+
+msgid "A contribution by an AI account needs its own transcript."
+msgstr "Вкладу ИИ-аккаунта нужна собственная расшифровка."
+
+msgid "A founding amendment needs at least one article."
+msgstr "Учредительной поправке нужна хотя бы одна статья."
+
+msgid "A motivation is required."
+msgstr "Требуется мотивировка."
+
+msgid "A new article has no target version."
+msgstr "У новой статьи нет целевой версии."
+
+msgid "A position is required."
+msgstr "Требуется позиция."
+
+msgid "A rationale is required."
+msgstr "Требуется обоснование."
+
+msgid "A reason is required."
+msgstr "Требуется причина."
+
+msgid "A reformulation cannot be empty."
+msgstr "Переформулировка не может быть пустой."
+
+msgid "A reformulation has exactly one target."
+msgstr "У переформулировки ровно одна цель."
+
+msgid "A target version is required."
+msgstr "Требуется целевая версия."
+
+msgid "A title and a body are required."
+msgstr "Требуются заголовок и текст."
+
+msgid "A transcript cannot be empty."
+msgstr "Расшифровка не может быть пустой."
+
+msgid "AI"
+msgstr "ИИ"
+
+msgid "AI account"
+msgstr "ИИ-аккаунт"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Accept invitation"
+msgstr "Принять приглашение"
+
+msgid "Acting as"
+msgstr "Действовать от имени"
+
+msgid "Amendment %(pk)s"
+msgstr "Поправка %(pk)s"
+
+msgid "Amendments"
+msgstr "Поправки"
+
+msgid "Amendments open for review"
+msgstr "Поправки, доступные для рассмотрения"
+
+msgid "Amendments to %(title)s"
+msgstr "Поправки к %(title)s"
+
+msgid "An AI account needs a responsible human."
+msgstr "ИИ-аккаунту нужен ответственный человек."
+
+msgid "An argument cannot be empty."
+msgstr "Аргумент не может быть пустым."
+
+msgid "An argument contests at most one target."
+msgstr "Аргумент оспаривает не более одной цели."
+
+msgid "Anonymize my account"
+msgstr "Анонимизировать мой аккаунт"
+
+msgid "Approve"
+msgstr "Одобрить"
+
+msgid "Arbitration"
+msgstr "Арбитраж"
+
+msgid "Argument"
+msgstr "Аргумент"
+
+msgid "Arguments"
+msgstr "Аргументы"
+
+msgid "Article keys must be slugs (letters, digits, - and _)."
+msgstr "Ключи статей должны быть простыми идентификаторами (буквы, цифры, - и _)."
+
+msgid "Article keys must be unique."
+msgstr "Ключи статей должны быть уникальными."
+
+msgid "Articles"
+msgstr "Статьи"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Change"
+msgstr "Сменить"
+
+msgid "Changes between version %(a)s and version %(b)s"
+msgstr "Изменения между версией %(a)s и версией %(b)s"
+
+msgid "Close the arbitration"
+msgstr "Закрыть арбитраж"
+
+msgid "Close the review"
+msgstr "Закрыть рассмотрение"
+
+msgid "Code under"
+msgstr "Код распространяется по лицензии"
+
+msgid "Committee"
+msgstr "Комитет"
+
+msgid "Committee members only."
+msgstr "Только для членов комитета."
+
+msgid "Contests"
+msgstr "Оспаривает"
+
+msgid "Contests nothing"
+msgstr "Ничего не оспаривает"
+
+msgid "Contributions and declaration text under"
+msgstr "Вклады и текст декларации распространяются по лицензии"
+
+msgid "Create my account"
+msgstr "Создать аккаунт"
+
+msgid "Debate"
+msgstr "Обсуждение"
+
+msgid "Decision"
+msgstr "Решение"
+
+msgid "Declaration"
+msgstr "Декларация"
+
+msgid "Declaration workshop"
+msgstr "Мастерская декларации"
+
+msgid "Display name"
+msgstr "Отображаемое имя"
+
+msgid "Escalated reformulations"
+msgstr "Переформулировки, переданные в арбитраж"
+
+msgid "History"
+msgstr "История"
+
+msgid "Human"
+msgstr "Человек"
+
+msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr "Я согласен, что мои вклады публикуются по лицензии CC BY-SA 4.0"
+
+msgid "Journal"
+msgstr "Журнал"
+
+msgid "Kind"
+msgstr "Вид"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Machine translation, to be reviewed"
+msgstr "Машинный перевод, требует проверки"
+
+msgid "Main"
+msgstr "Основная"
+
+msgid "Masked content: %(reason)s"
+msgstr "Скрытое содержимое: %(reason)s"
+
+msgid "Motivated response"
+msgstr "Мотивированный ответ"
+
+msgid "Motivation"
+msgstr "Мотивировка"
+
+msgid "Myself"
+msgstr "Я сам"
+
+msgid "New transcript (for an AI account)"
+msgstr "Новая расшифровка (для ИИ-аккаунта)"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No amendments yet."
+msgstr "Поправок пока нет."
+
+msgid "No argument yet."
+msgstr "Аргументов пока нет."
+
+msgid "No differences."
+msgstr "Различий нет."
+
+msgid "No votes yet."
+msgstr "Голосов пока нет."
+
+msgid "None."
+msgstr "Нет."
+
+msgid "Only AI accounts have a responsible human."
+msgstr "Только у ИИ-аккаунтов есть ответственный человек."
+
+msgid "Only an AI account's contribution carries a transcript."
+msgstr "Расшифровку содержит только вклад ИИ-аккаунта."
+
+msgid "Only an open amendment can be reviewed."
+msgstr "Рассматривать можно только открытую поправку."
+
+msgid "Open review"
+msgstr "Открыть рассмотрение"
+
+msgid "Open reviews"
+msgstr "Открытые рассмотрения"
+
+msgid "Overrule"
+msgstr "Отменить решение"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Position"
+msgstr "Позиция"
+
+msgid "Post"
+msgstr "Опубликовать"
+
+msgid "Post an argument"
+msgstr "Опубликовать аргумент"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Propose"
+msgstr "Предложить"
+
+msgid "Propose an amendment"
+msgstr "Предложить поправку"
+
+msgid "Public handle"
+msgstr "Публичный идентификатор"
+
+msgid "Rationale"
+msgstr "Обоснование"
+
+msgid "Rationale, revision %(n)s"
+msgstr "Обоснование, редакция %(n)s"
+
+msgid "Reformulate before contesting"
+msgstr "Переформулируйте, прежде чем оспаривать"
+
+msgid "Refuse"
+msgstr "Отказать"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Review %(pk)s"
+msgstr "Рассмотрение %(pk)s"
+
+msgid "Revise"
+msgstr "Изменить"
+
+msgid "Revise the amendment"
+msgstr "Изменить поправку"
+
+msgid "Revision %(n)s"
+msgstr "Редакция %(n)s"
+
+msgid "Revisions"
+msgstr "Редакции"
+
+msgid "Save a new revision"
+msgstr "Сохранить новую редакцию"
+
+msgid "Side"
+msgstr "Сторона"
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Signed by"
+msgstr "Подписано"
+
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+msgid "Support"
+msgstr "Поддержать"
+
+msgid "Text (Markdown)"
+msgstr "Текст (Markdown)"
+
+msgid "The amendment targets a version that is no longer current."
+msgstr "Поправка нацелена на версию, которая больше не является текущей."
+
+msgid "The committee did not approve the masking."
+msgstr "Комитет не одобрил скрытие."
+
+msgid "The contested text belongs to another amendment."
+msgstr "Оспариваемый текст относится к другой поправке."
+
+msgid "The declaration has no articles yet."
+msgstr "В декларации пока нет статей."
+
+msgid "The journal is empty."
+msgstr "Журнал пуст."
+
+msgid "The responsible account must be human."
+msgstr "Ответственный аккаунт должен принадлежать человеку."
+
+msgid "The target is no longer the current version of the article."
+msgstr "Цель больше не является текущей версией статьи."
+
+msgid "These articles already exist: %(keys)s"
+msgstr "Эти статьи уже существуют: %(keys)s"
+
+msgid "This account is already anonymous."
+msgstr "Этот аккаунт уже анонимен."
+
+msgid "This amendment can no longer be revised."
+msgstr "Эту поправку больше нельзя изменить."
+
+msgid "This amendment can no longer be withdrawn."
+msgstr "Эту поправку больше нельзя отозвать."
+
+msgid "This amendment cannot be supported."
+msgstr "Эту поправку нельзя поддержать."
+
+msgid "This amendment does not need an update."
+msgstr "Эта поправка не нуждается в обновлении."
+
+msgid "This amendment has no target version."
+msgstr "У этой поправки нет целевой версии."
+
+msgid "This amendment is masked and can no longer be reviewed."
+msgstr "Эта поправка скрыта и больше не может быть рассмотрена."
+
+msgid "This amendment is no longer under review."
+msgstr "Эта поправка больше не находится на рассмотрении."
+
+msgid "This amendment is not open to debate."
+msgstr "Эта поправка не открыта для обсуждения."
+
+msgid "This amendment was withdrawn; its review is cancelled."
+msgstr "Эта поправка отозвана; её рассмотрение отменено."
+
+msgid "This article has been removed."
+msgstr "Эта статья удалена."
+
+msgid "This content cannot be masked."
+msgstr "Это содержимое нельзя скрыть."
+
+msgid "This content is already masked."
+msgstr "Это содержимое уже скрыто."
+
+msgid "This handle is already taken."
+msgstr "Этот идентификатор уже занят."
+
+msgid "This invitation has expired."
+msgstr "Срок действия этого приглашения истёк."
+
+msgid "This invitation is invalid or already used."
+msgstr "Это приглашение недействительно или уже использовано."
+
+msgid "This invitation is invalid, expired or already used."
+msgstr "Это приглашение недействительно, просрочено или уже использовано."
+
+msgid "This reformulation has already been decided."
+msgstr "По этой переформулировке уже принято решение."
+
+msgid "This reformulation is not awaiting arbitration."
+msgstr "Эта переформулировка не ожидает арбитража."
+
+msgid "This review is closed."
+msgstr "Это рассмотрение закрыто."
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Transcript"
+msgstr "Расшифровка"
+
+msgid "Transcript %(pk)s"
+msgstr "Расшифровка %(pk)s"
+
+msgid "Unknown amendment kind."
+msgstr "Неизвестный вид поправки."
+
+msgid "Unknown field."
+msgstr "Неизвестное поле."
+
+msgid "Unknown side."
+msgstr "Неизвестная сторона."
+
+msgid "Unknown transcript."
+msgstr "Неизвестная расшифровка."
+
+msgid "Uphold"
+msgstr "Оставить в силе"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "Upload a transcript"
+msgstr "Загрузить расшифровку"
+
+msgid "Uploaded by %(handle)s, responsible for this AI account."
+msgstr "Загружено пользователем %(handle)s, ответственным за этот ИИ-аккаунт."
+
+msgid "Use propose_founding for a founding amendment."
+msgstr "Используйте propose_founding для учредительной поправки."
+
+msgid "Version %(number)s, %(date)s"
+msgstr "Версия %(number)s, %(date)s"
+
+msgid "Votes"
+msgstr "Голоса"
+
+msgid "Withdraw"
+msgstr "Отозвать"
+
+msgid "Yes, anonymize my account"
+msgstr "Да, анонимизировать мой аккаунт"
+
+msgid "You already have a pending reformulation of this text."
+msgstr "У вас уже есть ожидающая переформулировка этого текста."
+
+msgid "You already support this amendment."
+msgstr "Вы уже поддерживаете эту поправку."
+
+msgid "You can already contest this text."
+msgstr "Вы уже можете оспорить этот текст."
+
+msgid "You have already voted on this arbitration."
+msgstr "Вы уже голосовали в этом арбитраже."
+
+msgid "You have already voted on this review."
+msgstr "Вы уже голосовали в этом рассмотрении."
+
+msgid "You must accept the CC BY-SA 4.0 contribution licence."
+msgstr "Вы должны принять лицензию на вклады CC BY-SA 4.0."
+
+msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr "Ваше имя, идентификатор и адрес электронной почты будут заменены, и вы выйдете из системы. Ваши вклады останутся под анонимным идентификатором. Это действие необратимо."
+
+msgid "Your reformulation"
+msgstr "Ваша переформулировка"
+
+msgid "amendment"
+msgstr "поправка"
+
+msgid "approve"
+msgstr "одобрить"
+
+msgid "back to the article"
+msgstr "назад к статье"
+
+msgid "changes"
+msgstr "изменения"
+
+msgid "contests argument revision %(pk)s"
+msgstr "оспаривает редакцию аргумента %(pk)s"
+
+msgid "contests rationale revision %(pk)s"
+msgstr "оспаривает редакцию обоснования %(pk)s"
+
+msgid "motivated response"
+msgstr "мотивированный ответ"
+
+msgid "overrule"
+msgstr "отменить решение"
+
+msgid "position"
+msgstr "позиция"
+
+msgid "reject"
+msgstr "отклонить"
+
+msgid "transcript"
+msgstr "расшифровка"
+
+msgid "uphold"
+msgstr "оставить в силе"
