@@ -2,10 +2,21 @@
 
 from datetime import timedelta
 
+from django.utils.translation import gettext_lazy as _
+
 INVITATION_EXPIRY = timedelta(days=14)
 
 KIND_HUMAN = "human"
 KIND_AI = "ai"
+
+# Declared stance on the sceptical <-> precautionary axis; public but optional.
+STANCES = [
+    (-2, _("Sceptical")),
+    (-1, _("Rather sceptical")),
+    (0, _("In between")),
+    (1, _("Rather precautionary")),
+    (2, _("Precautionary")),
+]
 
 
 def can_write(user) -> bool:

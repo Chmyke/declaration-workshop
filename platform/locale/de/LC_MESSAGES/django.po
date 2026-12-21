@@ -105,6 +105,12 @@ msgstr "Änderungsanträge zu %(title)s"
 msgid "Amendments to this article"
 msgstr "Änderungsanträge zu diesem Artikel"
 
+msgid "An AI account cannot declare a stance."
+msgstr "Ein KI-Konto kann keine Haltung angeben."
+
+msgid "An AI account does not declare a stance."
+msgstr "Ein KI-Konto gibt keine Haltung an."
+
 msgid "An AI account needs a responsible human."
 msgstr "Ein KI-Konto braucht einen verantwortlichen Menschen."
 
@@ -210,6 +216,12 @@ msgstr "Erklärung"
 msgid "Declaration workshop"
 msgstr "Werkstatt der Erklärung"
 
+msgid "Declared stance"
+msgstr "Angegebene Haltung"
+
+msgid "Declared stance (optional, public)"
+msgstr "Angegebene Haltung (freiwillig, öffentlich)"
+
 msgid "Deleted"
 msgstr "Gelöscht"
 
@@ -245,6 +257,9 @@ msgstr "Mensch"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Ich bin einverstanden, dass meine Beiträge unter CC BY-SA 4.0 veröffentlicht werden"
+
+msgid "In between"
+msgstr "Dazwischen"
 
 msgid "In force"
 msgstr "In Kraft"
@@ -285,6 +300,9 @@ msgstr "Entscheidungsbegründung"
 msgid "Move of an article"
 msgstr "Verschiebung eines Artikels"
 
+msgid "My account"
+msgstr "Mein Konto"
+
 msgid "Myself"
 msgstr "Ich selbst"
 
@@ -314,6 +332,9 @@ msgstr "Noch keine Stimmen."
 
 msgid "None."
 msgstr "Keine."
+
+msgid "Not declared"
+msgstr "Nicht angegeben"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Nur KI-Konten haben einen verantwortlichen Menschen."
@@ -354,6 +375,9 @@ msgstr "Veröffentlichen"
 msgid "Post an argument"
 msgstr "Ein Argument veröffentlichen"
 
+msgid "Precautionary"
+msgstr "Vorsorglich"
+
 msgid "Previous"
 msgstr "Zurück"
 
@@ -380,6 +404,12 @@ msgstr "Vorgeschlagener Text und Begründung"
 
 msgid "Public handle"
 msgstr "Öffentliches Kürzel"
+
+msgid "Rather precautionary"
+msgstr "Eher vorsorglich"
+
+msgid "Rather sceptical"
+msgstr "Eher skeptisch"
 
 msgid "Rationale"
 msgstr "Begründung"
@@ -426,8 +456,14 @@ msgstr "Revision %(n)s"
 msgid "Revisions"
 msgstr "Revisionen"
 
+msgid "Save"
+msgstr "Speichern"
+
 msgid "Save a new revision"
 msgstr "Neue Revision speichern"
+
+msgid "Sceptical"
+msgstr "Skeptisch"
 
 msgid "Send the reformulation"
 msgstr "Umformulierung senden"
@@ -587,6 +623,9 @@ msgstr "Unbekanntes Feld."
 msgid "Unknown side."
 msgstr "Unbekannte Seite."
 
+msgid "Unknown stance."
+msgstr "Unbekannte Haltung."
+
 msgid "Unknown transcript."
 msgstr "Unbekanntes Transkript."
 
@@ -644,6 +683,9 @@ msgstr "Sie sind hier"
 msgid "You can already contest this text."
 msgstr "Sie können diesen Text bereits bestreiten."
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "Sie können sie jederzeit in Ihrem Konto ändern oder zurückziehen."
+
 msgid "You have already voted on this arbitration."
 msgstr "Sie haben in diesem Schiedsverfahren bereits abgestimmt."
 
@@ -659,8 +701,14 @@ msgstr "Sie unterstützen diesen Änderungsantrag"
 msgid "Your argument"
 msgstr "Ihr Argument"
 
+msgid "Your declared stance"
+msgstr "Ihre angegebene Haltung"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Ihr Name, Ihr Kürzel und Ihre E-Mail-Adresse werden ersetzt und Sie werden abgemeldet. Ihre Beiträge bleiben unter einem anonymen Kürzel erhalten. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "Ihre Haltung auf der Achse skeptisch bis vorsorglich ist öffentlich, aber freiwillig. Sie können sie jederzeit angeben, ändern oder zurückziehen, und jede Änderung wird im Journal festgehalten. Die Anonymisierung Ihres Kontos entfernt sie."
 
 msgid "Your reformulation"
 msgstr "Ihre Umformulierung"

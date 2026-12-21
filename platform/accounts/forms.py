@@ -2,6 +2,20 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from .models import Transcript
+from .rules import STANCES
+
+
+class StanceField(forms.TypedChoiceField):
+    """The optional declared stance: an empty choice means "not declared" (None)."""
+
+    def __init__(self, **kwargs):
+        super().__init__(
+            required=False,
+            choices=[("", _("Not declared"))] + [(v, label) for v, label in STANCES],
+            coerce=int,
+            empty_value=None,
+            **kwargs,
+        )
 
 
 class AcceptInvitationForm(forms.Form):
@@ -12,6 +26,14 @@ class AcceptInvitationForm(forms.Form):
         required=False,
         label=_("I accept that my contributions are published under CC BY-SA 4.0"),
     )
+    stance = StanceField(
+        label=_("Declared stance (optional, public)"),
+        help_text=_("You can change or withdraw it at any time from your account."),
+    )
+
+
+class StanceForm(forms.Form):
+    stance = StanceField(label=_("Your declared stance"))
 
 
 class ActingAsForm(forms.Form):

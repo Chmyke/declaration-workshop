@@ -106,6 +106,12 @@ msgstr "Поправки к %(title)s"
 msgid "Amendments to this article"
 msgstr "Поправки к этой статье"
 
+msgid "An AI account cannot declare a stance."
+msgstr "Аккаунт ИИ не может заявлять позицию."
+
+msgid "An AI account does not declare a stance."
+msgstr "Аккаунт ИИ не заявляет позицию."
+
 msgid "An AI account needs a responsible human."
 msgstr "ИИ-аккаунту нужен ответственный человек."
 
@@ -211,6 +217,12 @@ msgstr "Декларация"
 msgid "Declaration workshop"
 msgstr "Мастерская декларации"
 
+msgid "Declared stance"
+msgstr "Заявленная позиция"
+
+msgid "Declared stance (optional, public)"
+msgstr "Заявленная позиция (необязательная, публичная)"
+
 msgid "Deleted"
 msgstr "Удалено"
 
@@ -246,6 +258,9 @@ msgstr "Человек"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Я согласен, что мои вклады публикуются по лицензии CC BY-SA 4.0"
+
+msgid "In between"
+msgstr "Посередине"
 
 msgid "In force"
 msgstr "Действует"
@@ -286,6 +301,9 @@ msgstr "Мотивировка"
 msgid "Move of an article"
 msgstr "Перемещение статьи"
 
+msgid "My account"
+msgstr "Мой аккаунт"
+
 msgid "Myself"
 msgstr "Я сам"
 
@@ -315,6 +333,9 @@ msgstr "Голосов пока нет."
 
 msgid "None."
 msgstr "Нет."
+
+msgid "Not declared"
+msgstr "Не заявлена"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Только у ИИ-аккаунтов есть ответственный человек."
@@ -355,6 +376,9 @@ msgstr "Опубликовать"
 msgid "Post an argument"
 msgstr "Опубликовать аргумент"
 
+msgid "Precautionary"
+msgstr "Предосторожность"
+
 msgid "Previous"
 msgstr "Назад"
 
@@ -381,6 +405,12 @@ msgstr "Предложенный текст и обоснование"
 
 msgid "Public handle"
 msgstr "Публичный идентификатор"
+
+msgid "Rather precautionary"
+msgstr "Скорее предосторожность"
+
+msgid "Rather sceptical"
+msgstr "Скорее скептицизм"
 
 msgid "Rationale"
 msgstr "Обоснование"
@@ -427,8 +457,14 @@ msgstr "Редакция %(n)s"
 msgid "Revisions"
 msgstr "Редакции"
 
+msgid "Save"
+msgstr "Сохранить"
+
 msgid "Save a new revision"
 msgstr "Сохранить новую редакцию"
+
+msgid "Sceptical"
+msgstr "Скептицизм"
 
 msgid "Send the reformulation"
 msgstr "Отправить переформулировку"
@@ -589,6 +625,9 @@ msgstr "Неизвестное поле."
 msgid "Unknown side."
 msgstr "Неизвестная сторона."
 
+msgid "Unknown stance."
+msgstr "Неизвестная позиция."
+
 msgid "Unknown transcript."
 msgstr "Неизвестная расшифровка."
 
@@ -646,6 +685,9 @@ msgstr "Вы здесь"
 msgid "You can already contest this text."
 msgstr "Вы уже можете оспорить этот текст."
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "Вы можете изменить или отозвать её в любой момент в своём аккаунте."
+
 msgid "You have already voted on this arbitration."
 msgstr "Вы уже голосовали в этом арбитраже."
 
@@ -661,8 +703,14 @@ msgstr "Вы поддерживаете эту поправку"
 msgid "Your argument"
 msgstr "Ваш аргумент"
 
+msgid "Your declared stance"
+msgstr "Ваша заявленная позиция"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Ваше имя, идентификатор и адрес электронной почты будут заменены, и вы выйдете из системы. Ваши вклады останутся под анонимным идентификатором. Это действие необратимо."
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "Ваша позиция на оси «скептицизм ↔ предосторожность» публична, но необязательна. Вы можете заявить, изменить или отозвать её в любой момент, и каждое изменение записывается в журнал. Анонимизация аккаунта удаляет её."
 
 msgid "Your reformulation"
 msgstr "Ваша переформулировка"

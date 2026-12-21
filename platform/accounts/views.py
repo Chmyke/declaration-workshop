@@ -1,10 +1,11 @@
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import AcceptInvitationForm, TranscriptForm
+from .forms import AcceptInvitationForm, StanceForm, TranscriptForm
 from .models import Invitation, Transcript
-from .services import accept_invitation, add_transcript, can_write, resolve_actor
+from .services import accept_invitation, add_transcript, can_write, resolve_actor, set_stance
 
 
 def _add_errors(form, error: ValidationError) -> None:
@@ -52,3 +53,17 @@ def transcript_new(request):
         else:
             return redirect("transcript_detail", pk=transcript.pk)
     return render(request, "accounts/transcript_new.html", {"form": form})
+
+
+@login_required
+def profile(request):
+    """The member's own page: declare, change or withdraw the optional public stance."""
+    form = StanceForm(request.POST or None, initial={"stance": request.user.stance})
+    if request.method == "POST" and form.is_valid():
+        try:
+            set_stance(request.user, form.cleaned_data["stance"])
+        except ValidationError as error:
+            _add_errors(form, error)
+        else:
+            return redirect("profile")
+    return render(request, "accounts/profile.html", {"form": form})

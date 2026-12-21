@@ -105,6 +105,12 @@ msgstr "%(title)s पर संशोधन"
 msgid "Amendments to this article"
 msgstr "इस अनुच्छेद के संशोधन"
 
+msgid "An AI account cannot declare a stance."
+msgstr "AI खाता कोई रुख घोषित नहीं कर सकता।"
+
+msgid "An AI account does not declare a stance."
+msgstr "AI खाता कोई रुख घोषित नहीं करता।"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI खाते के लिए एक ज़िम्मेदार मनुष्य आवश्यक है।"
 
@@ -210,6 +216,12 @@ msgstr "घोषणा"
 msgid "Declaration workshop"
 msgstr "घोषणा कार्यशाला"
 
+msgid "Declared stance"
+msgstr "घोषित रुख"
+
+msgid "Declared stance (optional, public)"
+msgstr "घोषित रुख (वैकल्पिक, सार्वजनिक)"
+
 msgid "Deleted"
 msgstr "हटाया गया"
 
@@ -245,6 +257,9 @@ msgstr "मनुष्य"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "मैं स्वीकार करता/करती हूँ कि मेरे योगदान CC BY-SA 4.0 के अंतर्गत प्रकाशित होंगे"
+
+msgid "In between"
+msgstr "बीच में"
 
 msgid "In force"
 msgstr "लागू"
@@ -285,6 +300,9 @@ msgstr "निर्णय का कारण"
 msgid "Move of an article"
 msgstr "अनुच्छेद का स्थानांतरण"
 
+msgid "My account"
+msgstr "मेरा खाता"
+
 msgid "Myself"
 msgstr "स्वयं"
 
@@ -314,6 +332,9 @@ msgstr "अभी कोई मत नहीं।"
 
 msgid "None."
 msgstr "कोई नहीं।"
+
+msgid "Not declared"
+msgstr "घोषित नहीं"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "केवल AI खातों का ज़िम्मेदार मनुष्य होता है।"
@@ -354,6 +375,9 @@ msgstr "प्रकाशित करें"
 msgid "Post an argument"
 msgstr "तर्क प्रकाशित करें"
 
+msgid "Precautionary"
+msgstr "एहतियात"
+
 msgid "Previous"
 msgstr "पिछला"
 
@@ -380,6 +404,12 @@ msgstr "प्रस्तावित पाठ और औचित्य"
 
 msgid "Public handle"
 msgstr "सार्वजनिक हैंडल"
+
+msgid "Rather precautionary"
+msgstr "कुछ हद तक एहतियात"
+
+msgid "Rather sceptical"
+msgstr "कुछ हद तक संशयवादी"
 
 msgid "Rationale"
 msgstr "औचित्य"
@@ -426,8 +456,14 @@ msgstr "संशोधित रूप %(n)s"
 msgid "Revisions"
 msgstr "संशोधित रूप"
 
+msgid "Save"
+msgstr "सहेजें"
+
 msgid "Save a new revision"
 msgstr "नया संशोधित रूप सहेजें"
+
+msgid "Sceptical"
+msgstr "संशयवादी"
 
 msgid "Send the reformulation"
 msgstr "पुनर्लेखन भेजें"
@@ -587,6 +623,9 @@ msgstr "अज्ञात फ़ील्ड।"
 msgid "Unknown side."
 msgstr "अज्ञात पक्ष।"
 
+msgid "Unknown stance."
+msgstr "अज्ञात रुख।"
+
 msgid "Unknown transcript."
 msgstr "अज्ञात ट्रांसक्रिप्ट।"
 
@@ -644,6 +683,9 @@ msgstr "आप यहाँ हैं"
 msgid "You can already contest this text."
 msgstr "आप इस पाठ पर पहले से आपत्ति कर सकते हैं।"
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "आप इसे अपने खाते से किसी भी समय बदल या वापस ले सकते हैं।"
+
 msgid "You have already voted on this arbitration."
 msgstr "आप इस मध्यस्थता में पहले ही मत दे चुके हैं।"
 
@@ -659,8 +701,14 @@ msgstr "आप इस संशोधन का समर्थन करते 
 msgid "Your argument"
 msgstr "आपका तर्क"
 
+msgid "Your declared stance"
+msgstr "आपका घोषित रुख"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "आपका नाम, हैंडल और ईमेल पता बदल दिए जाएँगे और आप साइन आउट हो जाएँगे। आपके योगदान एक अनाम हैंडल के अंतर्गत बने रहेंगे। इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "संशयवाद से एहतियात तक के पैमाने पर आपका रुख सार्वजनिक है, पर वैकल्पिक। आप इसे किसी भी समय घोषित, बदल या वापस ले सकते हैं, और हर बदलाव जर्नल में दर्ज होता है। खाते की पहचान मिटाने पर यह हट जाता है।"
 
 msgid "Your reformulation"
 msgstr "आपका पुनर्लेखन"

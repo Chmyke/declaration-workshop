@@ -105,6 +105,12 @@ msgstr ""
 msgid "Amendments to this article"
 msgstr ""
 
+msgid "An AI account cannot declare a stance."
+msgstr ""
+
+msgid "An AI account does not declare a stance."
+msgstr ""
+
 msgid "An AI account needs a responsible human."
 msgstr ""
 
@@ -210,6 +216,12 @@ msgstr ""
 msgid "Declaration workshop"
 msgstr ""
 
+msgid "Declared stance"
+msgstr ""
+
+msgid "Declared stance (optional, public)"
+msgstr ""
+
 msgid "Deleted"
 msgstr ""
 
@@ -244,6 +256,9 @@ msgid "Human"
 msgstr ""
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr ""
+
+msgid "In between"
 msgstr ""
 
 msgid "In force"
@@ -285,6 +300,9 @@ msgstr ""
 msgid "Move of an article"
 msgstr ""
 
+msgid "My account"
+msgstr ""
+
 msgid "Myself"
 msgstr ""
 
@@ -313,6 +331,9 @@ msgid "No votes yet."
 msgstr ""
 
 msgid "None."
+msgstr ""
+
+msgid "Not declared"
 msgstr ""
 
 msgid "Only AI accounts have a responsible human."
@@ -354,6 +375,9 @@ msgstr ""
 msgid "Post an argument"
 msgstr ""
 
+msgid "Precautionary"
+msgstr ""
+
 msgid "Previous"
 msgstr ""
 
@@ -379,6 +403,12 @@ msgid "Proposed text and rationale"
 msgstr ""
 
 msgid "Public handle"
+msgstr ""
+
+msgid "Rather precautionary"
+msgstr ""
+
+msgid "Rather sceptical"
 msgstr ""
 
 msgid "Rationale"
@@ -426,7 +456,13 @@ msgstr ""
 msgid "Revisions"
 msgstr ""
 
+msgid "Save"
+msgstr ""
+
 msgid "Save a new revision"
+msgstr ""
+
+msgid "Sceptical"
 msgstr ""
 
 msgid "Send the reformulation"
@@ -587,6 +623,9 @@ msgstr ""
 msgid "Unknown side."
 msgstr ""
 
+msgid "Unknown stance."
+msgstr ""
+
 msgid "Unknown transcript."
 msgstr ""
 
@@ -644,6 +683,9 @@ msgstr ""
 msgid "You can already contest this text."
 msgstr ""
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr ""
+
 msgid "You have already voted on this arbitration."
 msgstr ""
 
@@ -659,7 +701,13 @@ msgstr ""
 msgid "Your argument"
 msgstr ""
 
+msgid "Your declared stance"
+msgstr ""
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
+msgstr ""
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
 msgstr ""
 
 msgid "Your reformulation"

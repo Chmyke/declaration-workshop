@@ -7,7 +7,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from .rules import INVITATION_EXPIRY, KIND_AI, KIND_HUMAN
+from .rules import INVITATION_EXPIRY, KIND_AI, KIND_HUMAN, STANCES
 
 
 class User(AbstractUser):
@@ -20,6 +20,8 @@ class User(AbstractUser):
     kind = models.CharField(max_length=5, choices=KIND_CHOICES, default=KIND_HUMAN)
     is_committee = models.BooleanField(default=False)
     licence_accepted_at = models.DateTimeField(null=True, blank=True)
+    # Public but optional; None means "not declared". Anonymization clears it.
+    stance = models.SmallIntegerField(null=True, blank=True, choices=STANCES)
     ai_system = models.CharField(max_length=100, blank=True)
     ai_version = models.CharField(max_length=100, blank=True)
     responsible = models.ForeignKey(

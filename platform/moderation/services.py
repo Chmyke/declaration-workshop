@@ -186,6 +186,7 @@ def anonymize(user: User, requested_by: User) -> User:
                 email=""
             )
         user.email = ""
+        user.stance = None
         user.set_unusable_password()
         user.save()
         actor = user if requested_by.pk == user.pk else requested_by

@@ -105,6 +105,12 @@ msgstr "Amendoj al %(title)s"
 msgid "Amendments to this article"
 msgstr "Amendoj al ĉi tiu artikolo"
 
+msgid "An AI account cannot declare a stance."
+msgstr "AI-konto ne povas deklari sintenon."
+
+msgid "An AI account does not declare a stance."
+msgstr "AI-konto ne deklaras sintenon."
+
 msgid "An AI account needs a responsible human."
 msgstr "AI-konto bezonas respondecan homon."
 
@@ -210,6 +216,12 @@ msgstr "Deklaracio"
 msgid "Declaration workshop"
 msgstr "Laborejo de la deklaracio"
 
+msgid "Declared stance"
+msgstr "Deklarita sinteno"
+
+msgid "Declared stance (optional, public)"
+msgstr "Deklarita sinteno (libervola, publika)"
+
 msgid "Deleted"
 msgstr "Forigita"
 
@@ -245,6 +257,9 @@ msgstr "Homo"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Mi akceptas, ke miaj kontribuaĵoj estu publikigitaj laŭ la permesilo CC BY-SA 4.0"
+
+msgid "In between"
+msgstr "Meza"
 
 msgid "In force"
 msgstr "Valida"
@@ -285,6 +300,9 @@ msgstr "Motivigo"
 msgid "Move of an article"
 msgstr "Movo de artikolo"
 
+msgid "My account"
+msgstr "Mia konto"
+
 msgid "Myself"
 msgstr "Mi mem"
 
@@ -314,6 +332,9 @@ msgstr "Ankoraŭ neniu voĉdono."
 
 msgid "None."
 msgstr "Neniu."
+
+msgid "Not declared"
+msgstr "Ne deklarita"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Nur AI-kontoj havas respondecan homon."
@@ -354,6 +375,9 @@ msgstr "Publikigi"
 msgid "Post an argument"
 msgstr "Publikigi argumenton"
 
+msgid "Precautionary"
+msgstr "Singarda"
+
 msgid "Previous"
 msgstr "Antaŭa"
 
@@ -380,6 +404,12 @@ msgstr "Proponita teksto kaj pravigo"
 
 msgid "Public handle"
 msgstr "Publika kromnomo"
+
+msgid "Rather precautionary"
+msgstr "Pli ĝuste singarda"
+
+msgid "Rather sceptical"
+msgstr "Pli ĝuste skeptika"
 
 msgid "Rationale"
 msgstr "Pravigo"
@@ -426,8 +456,14 @@ msgstr "Revizio %(n)s"
 msgid "Revisions"
 msgstr "Revizioj"
 
+msgid "Save"
+msgstr "Konservi"
+
 msgid "Save a new revision"
 msgstr "Konservi novan revizion"
+
+msgid "Sceptical"
+msgstr "Skeptika"
 
 msgid "Send the reformulation"
 msgstr "Sendi la reformulon"
@@ -587,6 +623,9 @@ msgstr "Nekonata kampo."
 msgid "Unknown side."
 msgstr "Nekonata flanko."
 
+msgid "Unknown stance."
+msgstr "Nekonata sinteno."
+
 msgid "Unknown transcript."
 msgstr "Nekonata transskribo."
 
@@ -644,6 +683,9 @@ msgstr "Vi estas ĉi tie"
 msgid "You can already contest this text."
 msgstr "Vi jam povas kontesti ĉi tiun tekston."
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "Vi povas ŝanĝi aŭ reiri ĝin iam ajn el via konto."
+
 msgid "You have already voted on this arbitration."
 msgstr "Vi jam voĉdonis en ĉi tiu arbitracio."
 
@@ -659,8 +701,14 @@ msgstr "Vi subtenas ĉi tiun amendon"
 msgid "Your argument"
 msgstr "Via argumento"
 
+msgid "Your declared stance"
+msgstr "Via deklarita sinteno"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Via nomo, kromnomo kaj retpoŝta adreso estos anstataŭigitaj, kaj vi estos elsalutita. Viaj kontribuaĵoj restos, sub anonima kromnomo. Ĉi tio ne estas malfarebla."
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "Via sinteno sur la akso skeptika ĝis singarda estas publika, sed libervola. Vi povas deklari, ŝanĝi aŭ reiri ĝin iam ajn, kaj ĉiu ŝanĝo estas registrita en la ĵurnalo. Anonimigo de via konto forigas ĝin."
 
 msgid "Your reformulation"
 msgstr "Via reformulo"

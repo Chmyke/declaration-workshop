@@ -105,6 +105,12 @@ msgstr "Marekebisho ya %(title)s"
 msgid "Amendments to this article"
 msgstr "Marekebisho ya ibara hii"
 
+msgid "An AI account cannot declare a stance."
+msgstr "Akaunti ya AI haiwezi kutangaza msimamo."
+
+msgid "An AI account does not declare a stance."
+msgstr "Akaunti ya AI haitangazi msimamo."
+
 msgid "An AI account needs a responsible human."
 msgstr "Akaunti ya AI inahitaji binadamu anayewajibika."
 
@@ -210,6 +216,12 @@ msgstr "Tamko"
 msgid "Declaration workshop"
 msgstr "Warsha ya tamko"
 
+msgid "Declared stance"
+msgstr "Msimamo uliotangazwa"
+
+msgid "Declared stance (optional, public)"
+msgstr "Msimamo uliotangazwa (hiari, wa umma)"
+
 msgid "Deleted"
 msgstr "Imefutwa"
 
@@ -245,6 +257,9 @@ msgstr "Binadamu"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Nakubali michango yangu ichapishwe chini ya leseni ya CC BY-SA 4.0"
+
+msgid "In between"
+msgstr "Katikati"
 
 msgid "In force"
 msgstr "Inatumika"
@@ -285,6 +300,9 @@ msgstr "Sababu za uamuzi"
 msgid "Move of an article"
 msgstr "Kuhamisha ibara"
 
+msgid "My account"
+msgstr "Akaunti yangu"
+
 msgid "Myself"
 msgstr "Mimi mwenyewe"
 
@@ -314,6 +332,9 @@ msgstr "Bado hakuna kura."
 
 msgid "None."
 msgstr "Hakuna."
+
+msgid "Not declared"
+msgstr "Haujatangazwa"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Akaunti za AI pekee ndizo zina binadamu anayewajibika."
@@ -354,6 +375,9 @@ msgstr "Chapisha"
 msgid "Post an argument"
 msgstr "Chapisha hoja"
 
+msgid "Precautionary"
+msgstr "Tahadhari"
+
 msgid "Previous"
 msgstr "Iliyotangulia"
 
@@ -380,6 +404,12 @@ msgstr "Maandishi yaliyopendekezwa na hoja ya msingi"
 
 msgid "Public handle"
 msgstr "Jina la umma"
+
+msgid "Rather precautionary"
+msgstr "Kwa kiasi tahadhari"
+
+msgid "Rather sceptical"
+msgstr "Kwa kiasi shaka"
 
 msgid "Rationale"
 msgstr "Hoja ya msingi"
@@ -426,8 +456,14 @@ msgstr "Toleo la %(n)s"
 msgid "Revisions"
 msgstr "Matoleo"
 
+msgid "Save"
+msgstr "Hifadhi"
+
 msgid "Save a new revision"
 msgstr "Hifadhi toleo jipya"
+
+msgid "Sceptical"
+msgstr "Shaka"
 
 msgid "Send the reformulation"
 msgstr "Tuma uandishi upya"
@@ -587,6 +623,9 @@ msgstr "Sehemu isiyojulikana."
 msgid "Unknown side."
 msgstr "Upande usiojulikana."
 
+msgid "Unknown stance."
+msgstr "Msimamo usiojulikana."
+
 msgid "Unknown transcript."
 msgstr "Nakala ya mazungumzo isiyojulikana."
 
@@ -644,6 +683,9 @@ msgstr "Uko hapa"
 msgid "You can already contest this text."
 msgstr "Tayari unaweza kupinga maandishi haya."
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "Unaweza kuubadilisha au kuuondoa wakati wowote kupitia akaunti yako."
+
 msgid "You have already voted on this arbitration."
 msgstr "Tayari umepiga kura katika usuluhishi huu."
 
@@ -659,8 +701,14 @@ msgstr "Unaunga mkono marekebisho haya"
 msgid "Your argument"
 msgstr "Hoja yako"
 
+msgid "Your declared stance"
+msgstr "Msimamo wako uliotangazwa"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Jina lako, jina la umma na anwani ya barua pepe vitabadilishwa na utaondolewa kwenye akaunti. Michango yako itabaki, chini ya jina lisilojulikana. Hatua hii haiwezi kutenduliwa."
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "Msimamo wako kwenye mhimili wa shaka hadi tahadhari ni wa umma, lakini wa hiari. Unaweza kuutangaza, kuubadilisha au kuuondoa wakati wowote, na kila mabadiliko hurekodiwa kwenye jarida. Kuficha utambulisho wa akaunti yako kunauondoa."
 
 msgid "Your reformulation"
 msgstr "Uandishi wako upya"

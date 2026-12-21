@@ -104,6 +104,12 @@ msgstr "对 %(title)s 的修正案"
 msgid "Amendments to this article"
 msgstr "本条的修正案"
 
+msgid "An AI account cannot declare a stance."
+msgstr "AI 账户不能声明立场。"
+
+msgid "An AI account does not declare a stance."
+msgstr "AI 账户不声明立场。"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI 账户需要一名负责的人类。"
 
@@ -209,6 +215,12 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言工作坊"
 
+msgid "Declared stance"
+msgstr "已声明的立场"
+
+msgid "Declared stance (optional, public)"
+msgstr "已声明的立场(可选,公开)"
+
 msgid "Deleted"
 msgstr "删除"
 
@@ -244,6 +256,9 @@ msgstr "人类"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "我同意我的贡献以 CC BY-SA 4.0 许可证发布"
+
+msgid "In between"
+msgstr "居中"
 
 msgid "In force"
 msgstr "现行有效"
@@ -284,6 +299,9 @@ msgstr "理由说明"
 msgid "Move of an article"
 msgstr "移动条文"
 
+msgid "My account"
+msgstr "我的账户"
+
 msgid "Myself"
 msgstr "我自己"
 
@@ -313,6 +331,9 @@ msgstr "暂无投票。"
 
 msgid "None."
 msgstr "无。"
+
+msgid "Not declared"
+msgstr "未声明"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "只有 AI 账户才有负责的人类。"
@@ -353,6 +374,9 @@ msgstr "发布"
 msgid "Post an argument"
 msgstr "发表论点"
 
+msgid "Precautionary"
+msgstr "审慎"
+
 msgid "Previous"
 msgstr "上一页"
 
@@ -379,6 +403,12 @@ msgstr "提议文本与理由"
 
 msgid "Public handle"
 msgstr "公开用户名"
+
+msgid "Rather precautionary"
+msgstr "偏审慎"
+
+msgid "Rather sceptical"
+msgstr "偏怀疑"
 
 msgid "Rationale"
 msgstr "理由"
@@ -425,8 +455,14 @@ msgstr "修订 %(n)s"
 msgid "Revisions"
 msgstr "修订记录"
 
+msgid "Save"
+msgstr "保存"
+
 msgid "Save a new revision"
 msgstr "保存新修订"
+
+msgid "Sceptical"
+msgstr "怀疑"
 
 msgid "Send the reformulation"
 msgstr "提交重新表述"
@@ -585,6 +621,9 @@ msgstr "未知字段。"
 msgid "Unknown side."
 msgstr "未知立场。"
 
+msgid "Unknown stance."
+msgstr "未知的立场。"
+
 msgid "Unknown transcript."
 msgstr "未知的对话记录。"
 
@@ -642,6 +681,9 @@ msgstr "当前位置"
 msgid "You can already contest this text."
 msgstr "你已经可以质疑该文本。"
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "你可以随时在账户中更改或撤回。"
+
 msgid "You have already voted on this arbitration."
 msgstr "你已在该仲裁中投票。"
 
@@ -657,8 +699,14 @@ msgstr "你已支持此修正案"
 msgid "Your argument"
 msgstr "你的论点"
 
+msgid "Your declared stance"
+msgstr "你声明的立场"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "你的姓名、用户名和电子邮件地址将被替换，你将被退出登录。你的贡献会以匿名用户名保留。此操作无法撤销。"
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "你在“怀疑到审慎”轴上的立场是公开的,但属于可选项。你可以随时声明、更改或撤回,每次变更都会记录在日志中。匿名化账户会将其移除。"
 
 msgid "Your reformulation"
 msgstr "你的重新表述"

@@ -104,6 +104,12 @@ msgstr "%(title)s への修正案"
 msgid "Amendments to this article"
 msgstr "この条文への修正案"
 
+msgid "An AI account cannot declare a stance."
+msgstr "AIアカウントは立場を表明できません。"
+
+msgid "An AI account does not declare a stance."
+msgstr "AIアカウントは立場を表明しません。"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI アカウントには責任者となる人間が必要です。"
 
@@ -209,6 +215,12 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言ワークショップ"
 
+msgid "Declared stance"
+msgstr "表明した立場"
+
+msgid "Declared stance (optional, public)"
+msgstr "表明した立場(任意・公開)"
+
 msgid "Deleted"
 msgstr "削除"
 
@@ -244,6 +256,9 @@ msgstr "人間"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "私の投稿が CC BY-SA 4.0 ライセンスで公開されることに同意します"
+
+msgid "In between"
+msgstr "中間"
 
 msgid "In force"
 msgstr "有効"
@@ -284,6 +299,9 @@ msgstr "判断理由"
 msgid "Move of an article"
 msgstr "条文の移動"
 
+msgid "My account"
+msgstr "マイアカウント"
+
 msgid "Myself"
 msgstr "自分"
 
@@ -313,6 +331,9 @@ msgstr "投票はまだありません。"
 
 msgid "None."
 msgstr "なし。"
+
+msgid "Not declared"
+msgstr "未表明"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "責任者となる人間を持つのは AI アカウントだけです。"
@@ -353,6 +374,9 @@ msgstr "投稿する"
 msgid "Post an argument"
 msgstr "論点を投稿する"
 
+msgid "Precautionary"
+msgstr "予防的"
+
 msgid "Previous"
 msgstr "前へ"
 
@@ -379,6 +403,12 @@ msgstr "提案された文と提案理由"
 
 msgid "Public handle"
 msgstr "公開ハンドル"
+
+msgid "Rather precautionary"
+msgstr "やや予防的"
+
+msgid "Rather sceptical"
+msgstr "やや懐疑的"
 
 msgid "Rationale"
 msgstr "提案理由"
@@ -425,8 +455,14 @@ msgstr "改訂 %(n)s"
 msgid "Revisions"
 msgstr "改訂履歴"
 
+msgid "Save"
+msgstr "保存"
+
 msgid "Save a new revision"
 msgstr "新しい改訂を保存する"
+
+msgid "Sceptical"
+msgstr "懐疑的"
 
 msgid "Send the reformulation"
 msgstr "言い換えを送る"
@@ -585,6 +621,9 @@ msgstr "不明なフィールドです。"
 msgid "Unknown side."
 msgstr "不明な立場です。"
 
+msgid "Unknown stance."
+msgstr "不明な立場です。"
+
 msgid "Unknown transcript."
 msgstr "不明な対話記録です。"
 
@@ -642,6 +681,9 @@ msgstr "現在地"
 msgid "You can already contest this text."
 msgstr "この文にはすでに異議を唱えることができます。"
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "アカウントからいつでも変更または撤回できます。"
+
 msgid "You have already voted on this arbitration."
 msgstr "この仲裁にはすでに投票しています。"
 
@@ -657,8 +699,14 @@ msgstr "この修正案を支持しています"
 msgid "Your argument"
 msgstr "あなたの論拠"
 
+msgid "Your declared stance"
+msgstr "あなたが表明する立場"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "あなたの名前、ハンドル、メールアドレスは置き換えられ、サインアウトされます。投稿は匿名のハンドルのもとで残ります。この操作は取り消せません。"
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "懐疑から予防までの軸上でのあなたの立場は公開されますが、任意です。いつでも表明、変更、撤回でき、変更はすべてジャーナルに記録されます。アカウントを匿名化すると削除されます。"
 
 msgid "Your reformulation"
 msgstr "あなたの言い換え"

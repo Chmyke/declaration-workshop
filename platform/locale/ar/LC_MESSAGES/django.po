@@ -109,6 +109,12 @@ msgstr "التعديلات على %(title)s"
 msgid "Amendments to this article"
 msgstr "تعديلات هذه المادة"
 
+msgid "An AI account cannot declare a stance."
+msgstr "لا يمكن لحساب ذكاء اصطناعي أن يعلن موقفًا."
+
+msgid "An AI account does not declare a stance."
+msgstr "حساب الذكاء الاصطناعي لا يعلن موقفًا."
+
 msgid "An AI account needs a responsible human."
 msgstr "يحتاج حساب الذكاء الاصطناعي إلى إنسان مسؤول."
 
@@ -214,6 +220,12 @@ msgstr "الإعلان"
 msgid "Declaration workshop"
 msgstr "ورشة الإعلان"
 
+msgid "Declared stance"
+msgstr "الموقف المعلن"
+
+msgid "Declared stance (optional, public)"
+msgstr "الموقف المعلن (اختياري، علني)"
+
 msgid "Deleted"
 msgstr "محذوف"
 
@@ -249,6 +261,9 @@ msgstr "إنسان"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "أوافق على نشر مساهماتي بموجب ترخيص CC BY-SA 4.0"
+
+msgid "In between"
+msgstr "بين بين"
 
 msgid "In force"
 msgstr "سارية"
@@ -289,6 +304,9 @@ msgstr "التعليل"
 msgid "Move of an article"
 msgstr "نقل مادة"
 
+msgid "My account"
+msgstr "حسابي"
+
 msgid "Myself"
 msgstr "نفسي"
 
@@ -318,6 +336,9 @@ msgstr "لا توجد أصوات بعد."
 
 msgid "None."
 msgstr "لا شيء."
+
+msgid "Not declared"
+msgstr "غير معلن"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "حسابات الذكاء الاصطناعي وحدها لها إنسان مسؤول."
@@ -358,6 +379,9 @@ msgstr "نشر"
 msgid "Post an argument"
 msgstr "نشر حجة"
 
+msgid "Precautionary"
+msgstr "الاحتياط"
+
 msgid "Previous"
 msgstr "السابق"
 
@@ -384,6 +408,12 @@ msgstr "النص المقترح والمبرر"
 
 msgid "Public handle"
 msgstr "المعرّف العام"
+
+msgid "Rather precautionary"
+msgstr "أقرب إلى الاحتياط"
+
+msgid "Rather sceptical"
+msgstr "أقرب إلى الشك"
 
 msgid "Rationale"
 msgstr "المبرر"
@@ -430,8 +460,14 @@ msgstr "النسخة المنقحة %(n)s"
 msgid "Revisions"
 msgstr "النسخ المنقحة"
 
+msgid "Save"
+msgstr "حفظ"
+
 msgid "Save a new revision"
 msgstr "حفظ نسخة منقحة جديدة"
+
+msgid "Sceptical"
+msgstr "الشك"
 
 msgid "Send the reformulation"
 msgstr "إرسال إعادة الصياغة"
@@ -595,6 +631,9 @@ msgstr "حقل غير معروف."
 msgid "Unknown side."
 msgstr "جانب غير معروف."
 
+msgid "Unknown stance."
+msgstr "موقف غير معروف."
+
 msgid "Unknown transcript."
 msgstr "نص محادثة غير معروف."
 
@@ -652,6 +691,9 @@ msgstr "أنت هنا"
 msgid "You can already contest this text."
 msgstr "يمكنك بالفعل الاعتراض على هذا النص."
 
+msgid "You can change or withdraw it at any time from your account."
+msgstr "يمكنك تغييره أو سحبه في أي وقت من حسابك."
+
 msgid "You have already voted on this arbitration."
 msgstr "لقد صوّتّ بالفعل في هذا التحكيم."
 
@@ -667,8 +709,14 @@ msgstr "أنت تدعم هذا التعديل"
 msgid "Your argument"
 msgstr "حجتك"
 
+msgid "Your declared stance"
+msgstr "موقفك المعلن"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "سيُستبدل اسمك ومعرّفك وعنوان بريدك الإلكتروني وسيُسجَّل خروجك. تبقى مساهماتك تحت معرّف مجهول. لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgstr "موقفك على محور الشك إلى الاحتياط علني لكنه اختياري. يمكنك إعلانه أو تغييره أو سحبه في أي وقت، ويُسجَّل كل تغيير في السجل. إخفاء هوية حسابك يزيله."
 
 msgid "Your reformulation"
 msgstr "إعادة صياغتك"

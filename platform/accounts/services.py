@@ -13,6 +13,7 @@ from .models import Anonymization, Invitation, Transcript, User
 from .rules import (  # noqa: F401
     KIND_AI,
     KIND_HUMAN,
+    STANCES,
     can_vote_or_support,
     can_write,
     party_pk,
@@ -55,6 +56,7 @@ def accept_invitation(
     display_name: str,
     password: str,
     accept_licence: bool,
+    stance: int | None = None,
 ) -> User:
     invitation = Invitation.objects.select_for_update().filter(token=token).first()
     if invitation is None or invitation.accepted_at is not None:
@@ -83,7 +85,30 @@ def accept_invitation(
         raise ValidationError({"public_handle": _("This handle is already taken.")}) from None
     invitation.accepted_at = now
     invitation.save(update_fields=["accepted_at"])
+    if stance is not None:
+        user = set_stance(user, stance)
     return user
+
+
+@transaction.atomic
+def set_stance(user: User, stance: int | None) -> User:
+    """Declare, change or withdraw (None) the public stance of a human account.
+
+    Journaled only when the value really changes. The row is locked before the journal is
+    written, like every other service that records an event."""
+    if user.kind != KIND_HUMAN:
+        raise ValidationError(_("An AI account cannot declare a stance."))
+    if stance is not None and (
+        isinstance(stance, bool) or stance not in {value for value, _label in STANCES}
+    ):
+        raise ValidationError({"stance": _("Unknown stance.")})
+    locked = User.objects.select_for_update().get(pk=user.pk)
+    old = locked.stance
+    if old != stance:
+        locked.stance = stance
+        locked.save(update_fields=["stance"])
+        record("account.stance_changed", locked, {"user": locked.pk, "old": old, "new": stance})
+    return locked
 
 
 @transaction.atomic
