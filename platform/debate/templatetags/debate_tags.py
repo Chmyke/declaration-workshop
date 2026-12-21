@@ -173,27 +173,27 @@ def bridge_path(contester: int, author: int) -> str:
 
 
 @register.inclusion_tag("debate/position_map.html")
-def position_map(positions):
+def position_map(amendment_map):
     """The position map of an amendment (a `debate.positions.PositionMap`)."""
     labels = dict(STANCES)
-    limit = positions.max_names
+    limit = amendment_map.max_names
     columns = [
         {
             "label": labels[stance],
             "shown": people[:limit],
             "more": max(0, len(people) - limit),
         }
-        for stance, people in positions.columns.items()
+        for stance, people in amendment_map.columns.items()
     ]
     rows = [
         (placed, labels[stance])
-        for stance, people in positions.columns.items()
+        for stance, people in amendment_map.columns.items()
         for placed in people
     ]
     return {
-        "positions": positions,
+        "positions": amendment_map,
         "columns": columns,
-        "ticks": [_column_centre(stance) for stance in positions.columns],
-        "bridges": sorted({bridge_path(*pair) for pair in positions.bridges}),
+        "ticks": [_column_centre(stance) for stance in amendment_map.columns],
+        "bridges": sorted({bridge_path(*pair) for pair in amendment_map.bridges}),
         "everyone": rows,
     }

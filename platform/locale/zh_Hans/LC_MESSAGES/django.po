@@ -80,9 +80,6 @@ msgstr "接受"
 msgid "Accept invitation"
 msgstr "接受邀请"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "连接两个已声明立场的已接受重述：%(n)s。"
-
 msgid "Account"
 msgstr "账户"
 
@@ -446,6 +443,9 @@ msgstr "理由"
 msgid "Rationale, revision %(n)s"
 msgstr "理由，修订 %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "连接两个已声明立场的已认可重述：%(n)s。"
+
 msgid "Reformulate before contesting"
 msgstr "质疑前请先重新表述"
 
@@ -756,9 +756,6 @@ msgstr "你对这段文本的重新表述"
 msgid "accepted"
 msgstr "已接受"
 
-msgid "accepted reformulation between two positions"
-msgstr "两个立场之间已接受的重述"
-
 msgid "amendment"
 msgstr "修正案"
 
@@ -806,6 +803,9 @@ msgstr "被委员会驳回"
 
 msgid "pending"
 msgstr "待处理"
+
+msgid "recognised reformulation between two positions"
+msgstr "两个立场之间已认可的重述"
 
 msgid "refused"
 msgstr "已拒绝"

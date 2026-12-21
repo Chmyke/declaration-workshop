@@ -5,13 +5,14 @@ import re
 import pytest
 from amendments import services as amendments
 from amendments.tests.factories import make_amendment
+from committee import services as committee
 from debate import services
 from debate.positions import Placed, build_map
 from debate.templatetags.debate_tags import bridge_path
 from debate.tests.conftest import make_human
 from debate.tests.factories import make_argument
 from declaration.tests.factories import make_version
-from django.utils import translation
+from django.utils import timezone, translation
 from moderation.services import anonymize
 
 pytestmark = pytest.mark.django_db
@@ -179,3 +180,23 @@ def test_bridge_paths_follow_the_columns():
     assert bridge_path(2, -2) == bridge_path(-2, 2) == "M 100 64 C 100 0, 900 0, 900 64"
     # Two people of the same stance: a small loop over their column, never a flat line.
     assert bridge_path(0, 0).startswith("M 460 64") and bridge_path(0, 0).endswith("540 64")
+
+
+def _escalated(contester, target, author):
+    """Three refusals by `author`, then the real escalation sweep."""
+    for attempt in range(3):
+        refused = services.reformulate(contester, target, f"Try {attempt}")
+        services.decide_reformulation(refused, author, False)
+    (escalated,) = services.escalate_due(timezone.now())
+    return escalated
+
+
+@pytest.mark.parametrize(("upheld", "bridges"), [(True, [(1, -1)]), (False, [])])
+def test_committee_ruling_on_an_escalated_reformulation(member, other, upheld, bridges, amendment):
+    declared(member, -1)
+    declared(other, 1)
+    escalated = _escalated(other, amendment.latest_revision, member)
+    assert build_map(amendment).bridges == []
+    board = [make_human(f"c{i}", committee=True) for i in range(3)]
+    committee.arbitrate(escalated, {m: upheld for m in board}, "Ruling.")
+    assert build_map(amendment).bridges == bridges

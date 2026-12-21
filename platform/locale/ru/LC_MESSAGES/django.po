@@ -82,9 +82,6 @@ msgstr "Принять"
 msgid "Accept invitation"
 msgstr "Принять приглашение"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "Принятые переформулировки, связывающие две заявленные позиции: %(n)s."
-
 msgid "Account"
 msgstr "Учётная запись"
 
@@ -448,6 +445,9 @@ msgstr "Обоснование"
 msgid "Rationale, revision %(n)s"
 msgstr "Обоснование, редакция %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "Признанные переформулировки, связывающие две заявленные позиции: %(n)s."
+
 msgid "Reformulate before contesting"
 msgstr "Переформулируйте, прежде чем оспаривать"
 
@@ -760,9 +760,6 @@ msgstr "Ваш пересказ этого текста"
 msgid "accepted"
 msgstr "принята"
 
-msgid "accepted reformulation between two positions"
-msgstr "принятая переформулировка между двумя позициями"
-
 msgid "amendment"
 msgstr "поправка"
 
@@ -810,6 +807,9 @@ msgstr "отменена комитетом"
 
 msgid "pending"
 msgstr "ожидает ответа"
+
+msgid "recognised reformulation between two positions"
+msgstr "признанная переформулировка между двумя позициями"
 
 msgid "refused"
 msgstr "отклонена"

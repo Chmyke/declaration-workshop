@@ -81,9 +81,6 @@ msgstr ""
 msgid "Accept invitation"
 msgstr ""
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr ""
-
 msgid "Account"
 msgstr ""
 
@@ -447,6 +444,9 @@ msgstr ""
 msgid "Rationale, revision %(n)s"
 msgstr ""
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr ""
+
 msgid "Reformulate before contesting"
 msgstr ""
 
@@ -758,9 +758,6 @@ msgstr ""
 msgid "accepted"
 msgstr ""
 
-msgid "accepted reformulation between two positions"
-msgstr ""
-
 msgid "amendment"
 msgstr ""
 
@@ -807,6 +804,9 @@ msgid "overruled by the committee"
 msgstr ""
 
 msgid "pending"
+msgstr ""
+
+msgid "recognised reformulation between two positions"
 msgstr ""
 
 msgid "refused"

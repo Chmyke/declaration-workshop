@@ -80,9 +80,6 @@ msgstr "受け入れる"
 msgid "Accept invitation"
 msgstr "招待を受ける"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "表明された二つの立場を結ぶ承認済みの言い換え：%(n)s 件。"
-
 msgid "Account"
 msgstr "アカウント"
 
@@ -446,6 +443,9 @@ msgstr "提案理由"
 msgid "Rationale, revision %(n)s"
 msgstr "提案理由、改訂 %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "表明された二つの立場を結ぶ認められた言い換え：%(n)s 件。"
+
 msgid "Reformulate before contesting"
 msgstr "異議を唱える前に言い換える"
 
@@ -756,9 +756,6 @@ msgstr "この文章のあなたによる言い換え"
 msgid "accepted"
 msgstr "承認済み"
 
-msgid "accepted reformulation between two positions"
-msgstr "二つの立場の間で承認された言い換え"
-
 msgid "amendment"
 msgstr "修正案"
 
@@ -806,6 +803,9 @@ msgstr "委員会により覆された"
 
 msgid "pending"
 msgstr "保留中"
+
+msgid "recognised reformulation between two positions"
+msgstr "二つの立場の間で認められた言い換え"
 
 msgid "refused"
 msgstr "拒否"

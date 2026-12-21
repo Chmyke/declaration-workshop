@@ -85,9 +85,6 @@ msgstr "قبول"
 msgid "Accept invitation"
 msgstr "قبول الدعوة"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "إعادات الصياغة المقبولة التي تربط بين موقفين معلنين: %(n)s."
-
 msgid "Account"
 msgstr "الحساب"
 
@@ -451,6 +448,9 @@ msgstr "المبرر"
 msgid "Rationale, revision %(n)s"
 msgstr "المبرر، المراجعة %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "إعادات الصياغة المعترف بها التي تربط بين موقفين معلنين: %(n)s."
+
 msgid "Reformulate before contesting"
 msgstr "أعد الصياغة قبل الاعتراض"
 
@@ -766,9 +766,6 @@ msgstr "إعادة صياغتك لهذا النص"
 msgid "accepted"
 msgstr "مقبولة"
 
-msgid "accepted reformulation between two positions"
-msgstr "إعادة صياغة مقبولة بين موقفين"
-
 msgid "amendment"
 msgstr "التعديل"
 
@@ -816,6 +813,9 @@ msgstr "نقضتها اللجنة"
 
 msgid "pending"
 msgstr "قيد الانتظار"
+
+msgid "recognised reformulation between two positions"
+msgstr "إعادة صياغة معترف بها بين موقفين"
 
 msgid "refused"
 msgstr "مرفوضة"

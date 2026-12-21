@@ -81,9 +81,6 @@ msgstr "Kubali"
 msgid "Accept invitation"
 msgstr "Kubali mwaliko"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "Marejeleo yaliyokubaliwa yanayounganisha misimamo miwili iliyotangazwa: %(n)s."
-
 msgid "Account"
 msgstr "Akaunti"
 
@@ -447,6 +444,9 @@ msgstr "Hoja ya msingi"
 msgid "Rationale, revision %(n)s"
 msgstr "Hoja ya msingi, toleo la %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "Marejeleo yaliyotambuliwa yanayounganisha misimamo miwili iliyotangazwa: %(n)s."
+
 msgid "Reformulate before contesting"
 msgstr "Andika upya kabla ya kupinga"
 
@@ -758,9 +758,6 @@ msgstr "Uandishi wako upya wa maandishi haya"
 msgid "accepted"
 msgstr "imekubaliwa"
 
-msgid "accepted reformulation between two positions"
-msgstr "urejeleaji uliokubaliwa kati ya misimamo miwili"
-
 msgid "amendment"
 msgstr "marekebisho"
 
@@ -808,6 +805,9 @@ msgstr "imebatilishwa na kamati"
 
 msgid "pending"
 msgstr "inasubiri"
+
+msgid "recognised reformulation between two positions"
+msgstr "urejeleaji uliotambuliwa kati ya misimamo miwili"
 
 msgid "refused"
 msgstr "imekataliwa"

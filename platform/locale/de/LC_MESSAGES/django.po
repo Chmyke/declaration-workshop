@@ -81,9 +81,6 @@ msgstr "Annehmen"
 msgid "Accept invitation"
 msgstr "Einladung annehmen"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "Angenommene Umformulierungen, die zwei erklärte Positionen verbinden: %(n)s."
-
 msgid "Account"
 msgstr "Konto"
 
@@ -447,6 +444,9 @@ msgstr "Begründung"
 msgid "Rationale, revision %(n)s"
 msgstr "Begründung, Revision %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "Anerkannte Umformulierungen, die zwei erklärte Positionen verbinden: %(n)s."
+
 msgid "Reformulate before contesting"
 msgstr "Vor dem Bestreiten umformulieren"
 
@@ -758,9 +758,6 @@ msgstr "Ihre Umformulierung dieses Textes"
 msgid "accepted"
 msgstr "angenommen"
 
-msgid "accepted reformulation between two positions"
-msgstr "angenommene Umformulierung zwischen zwei Positionen"
-
 msgid "amendment"
 msgstr "Änderungsantrag"
 
@@ -808,6 +805,9 @@ msgstr "vom Komitee aufgehoben"
 
 msgid "pending"
 msgstr "ausstehend"
+
+msgid "recognised reformulation between two positions"
+msgstr "anerkannte Umformulierung zwischen zwei Positionen"
 
 msgid "refused"
 msgstr "abgelehnt"

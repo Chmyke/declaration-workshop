@@ -1,5 +1,6 @@
 """Position map of an amendment: who took part, where each person declared themselves on the
-sceptical <-> precautionary axis, and which accepted reformulations bridge two positions.
+sceptical <-> precautionary axis, and which recognised reformulations (accepted by the author
+or upheld by the committee) bridge two positions.
 
 Pure reading: nothing here writes, and no deliberation rule depends on it."""
 
@@ -11,7 +12,7 @@ from django.db.models import Q
 from moderation.services import displayed_handle, handle_map
 
 from .models import Reformulation
-from .services import target_author
+from .services import UNLOCKING, target_author
 
 AUTHOR = "author"
 SUPPORTER = "supporter"
@@ -31,7 +32,7 @@ class PositionMap:
     columns: dict[int, list[Placed]]  # keys -2..2, always all five
     undeclared: list[Placed]  # humans without a declared stance
     ai: list[Placed]  # AI accounts, never on the axis
-    bridges: list[tuple[int, int]]  # (contester stance, author stance), accepted, both declared
+    bridges: list[tuple[int, int]]  # (contester, author) stances; recognised, both declared
     max_names: int = 4  # names shown per column before a counter replaces the rest
 
     @property
@@ -64,9 +65,9 @@ def _participants(amendment: Amendment):
 
 
 def _bridges(amendment: Amendment) -> list[tuple[int, int]]:
-    accepted = (
+    recognised = (
         _reformulations(amendment)
-        .filter(state=Reformulation.ACCEPTED)
+        .filter(state__in=UNLOCKING)
         .select_related(
             "contester",
             "target_argument_revision__argument__author",
@@ -74,7 +75,7 @@ def _bridges(amendment: Amendment) -> list[tuple[int, int]]:
         )
     )
     bridges = []
-    for reformulation in accepted:
+    for reformulation in recognised:
         ends = (_stance(reformulation.contester), _stance(target_author(reformulation.target)))
         if None not in ends:
             bridges.append(ends)

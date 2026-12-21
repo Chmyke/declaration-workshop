@@ -7,7 +7,7 @@
   {# The axis and its arcs; mirrored in right-to-left pages by CSS. #}
   <svg class="position-map__axis" viewBox="0 0 1000 72" preserveAspectRatio="none" role="img" aria-labelledby="position-map-svg-title position-map-svg-desc">
     <title id="position-map-svg-title">{% trans "Axis from sceptical to precautionary" %}</title>
-    <desc id="position-map-svg-desc">{% blocktrans with n=bridges|length %}Accepted reformulations linking two declared positions: {{ n }}.{% endblocktrans %} {% trans "The full list of participants follows the map." %}</desc>
+    <desc id="position-map-svg-desc">{% blocktrans with n=bridges|length %}Recognised reformulations linking two declared positions: {{ n }}.{% endblocktrans %} {% trans "The full list of participants follows the map." %}</desc>
     {% for path in bridges %}<path class="position-map__bridge" vector-effect="non-scaling-stroke" d="{{ path }}"/>{% endfor %}
     <line class="position-map__line" vector-effect="non-scaling-stroke" x1="0" y1="64" x2="1000" y2="64"/>
     {% for x in ticks %}<line class="position-map__tick" vector-effect="non-scaling-stroke" x1="{{ x }}" y1="58" x2="{{ x }}" y2="70"/>{% endfor %}
@@ -50,7 +50,7 @@
     <li><i class="position-map__mark position-map__mark--supporter" aria-hidden="true"></i>{% trans "supports the amendment" %}</li>
     <li><i class="position-map__mark position-map__mark--contributor" aria-hidden="true"></i>{% trans "took part in the debate" %}</li>
     <li><i class="position-map__mark position-map__mark--ai" aria-hidden="true"></i>{% trans "AI account, no position" %}</li>
-    <li><i class="position-map__arc" aria-hidden="true"></i>{% trans "accepted reformulation between two positions" %}</li>
+    <li><i class="position-map__arc" aria-hidden="true"></i>{% trans "recognised reformulation between two positions" %}</li>
   </ul>
   <details class="disclosure position-map__all" id="position-map-all">
     <summary>{% blocktrans with n=positions.participant_count %}Everyone who took part ({{ n }}){% endblocktrans %}</summary>

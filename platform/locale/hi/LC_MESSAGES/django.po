@@ -81,9 +81,6 @@ msgstr "स्वीकार करें"
 msgid "Accept invitation"
 msgstr "निमंत्रण स्वीकार करें"
 
-msgid "Accepted reformulations linking two declared positions: %(n)s."
-msgstr "दो घोषित स्थितियों को जोड़ने वाले स्वीकृत पुनर्कथन: %(n)s।"
-
 msgid "Account"
 msgstr "खाता"
 
@@ -447,6 +444,9 @@ msgstr "औचित्य"
 msgid "Rationale, revision %(n)s"
 msgstr "औचित्य, संशोधित रूप %(n)s"
 
+msgid "Recognised reformulations linking two declared positions: %(n)s."
+msgstr "दो घोषित स्थितियों को जोड़ने वाले मान्य पुनर्कथन: %(n)s।"
+
 msgid "Reformulate before contesting"
 msgstr "आपत्ति से पहले पुनर्लेखन करें"
 
@@ -758,9 +758,6 @@ msgstr "इस पाठ का आपका पुनर्लेखन"
 msgid "accepted"
 msgstr "स्वीकृत"
 
-msgid "accepted reformulation between two positions"
-msgstr "दो स्थितियों के बीच स्वीकृत पुनर्कथन"
-
 msgid "amendment"
 msgstr "संशोधन"
 
@@ -808,6 +805,9 @@ msgstr "समिति द्वारा रद्द"
 
 msgid "pending"
 msgstr "लंबित"
+
+msgid "recognised reformulation between two positions"
+msgstr "दो स्थितियों के बीच मान्य पुनर्कथन"
 
 msgid "refused"
 msgstr "अस्वीकार"
