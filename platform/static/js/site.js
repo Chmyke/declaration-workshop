@@ -1,0 +1,72 @@
+// Rights of Minds: event animations, no dependency.
+// Each helper toggles a class whose animation lives in site.css (durations in tokens.css),
+// so reduced motion is handled in CSS alone. Exposed as window.rom for templates and htmx.
+(function () {
+  "use strict";
+
+  // Run `done` when the animation of the element (or of its `pseudo` element) ends,
+  // or at once if there is none to wait for.
+  function afterAnimation(el, pseudo, done) {
+    var style = window.getComputedStyle(el, pseudo);
+    if (style.animationName === "none" || window.getComputedStyle(el).display === "none") {
+      done();
+      return;
+    }
+    el.addEventListener("animationend", function onEnd(event) {
+      if (event.target !== el) {
+        return;
+      }
+      el.removeEventListener("animationend", onEnd);
+      done();
+    });
+  }
+
+  // Replay a one-shot animation class on an element. A newer call on the same element
+  // supersedes an older one, whose completion is then ignored.
+  function play(el, className, done, pseudo) {
+    var run = (el.romRun = (el.romRun || 0) + 1);
+    el.classList.remove(className);
+    void el.offsetWidth; // restart the animation if it was already running
+    el.classList.add(className);
+    afterAnimation(el, pseudo || null, function () {
+      if (el.romRun !== run) {
+        return;
+      }
+      el.classList.remove(className);
+      if (done) {
+        done();
+      }
+    });
+  }
+
+  // A new element appears: a contribution, a version, an entry of the journal.
+  function arrive(el) {
+    if (el) {
+      play(el, "is-arriving");
+    }
+  }
+
+  // A counter changes: the old value leaves upward, the new one comes in.
+  function roll(el, to) {
+    if (!el) {
+      return;
+    }
+    var next = String(to);
+    if (el.textContent === next) {
+      return;
+    }
+    play(el, "is-rolling-out", function () {
+      el.textContent = next;
+      play(el, "is-rolling-in");
+    });
+  }
+
+  // Draw the eye to something that just changed in place, then fade back.
+  function flash(el) {
+    if (el) {
+      play(el, "is-flashing", null, "::after");
+    }
+  }
+
+  window.rom = { arrive: arrive, roll: roll, flash: flash };
+})();

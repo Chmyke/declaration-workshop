@@ -1,0 +1,614 @@
+/* Rights of Minds: components of the platform.
+   Every colour, duration and curve comes from tokens.css.
+   Layout uses logical properties only, so right-to-left languages mirror on their own.
+   Only transform, opacity and filter are animated (state colours change at once); reduced motion keeps opacity fades only. */
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--txt);
+  font: 400 var(--fs-ui) / var(--lh-ui) var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: var(--s5) 0 var(--s3);
+  color: var(--accent);
+  font-family: var(--font-prose);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+
+h2 {
+  font-size: var(--fs-xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+p,
+ul,
+ol,
+dl {
+  margin-block: 0 var(--s3);
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  margin-block: var(--s5);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+th,
+td {
+  padding: var(--s2) var(--s3);
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  color: var(--dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ---------- Links: rest, hover, pressed, focus, disabled ---------- */
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+a:active {
+  color: var(--accent-hover);
+}
+
+a[aria-disabled="true"] {
+  color: var(--dim);
+  text-decoration: none;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--s3);
+  inset-block-start: var(--s2);
+  z-index: 10;
+  padding: var(--s2) var(--s3);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  opacity: 0;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn,
+button,
+input[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  padding: 10px var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--accent);
+  font: 600 var(--fs-ui) / 1 var(--font-ui);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.btn:active,
+button:active,
+input[type="submit"]:active {
+  background: var(--card2);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"],
+button:disabled,
+input[type="submit"]:disabled {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--dim);
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--primary:active {
+  background: var(--accent);
+}
+
+.btn--small {
+  padding: 5px var(--s3);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Form fields ---------- */
+
+input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]),
+select,
+textarea {
+  max-inline-size: 100%;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--txt);
+  font: inherit;
+}
+
+input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--dim);
+}
+
+input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]):active,
+select:active,
+textarea:active {
+  border-color: var(--accent);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--card);
+  color: var(--dim);
+  cursor: not-allowed;
+}
+
+textarea {
+  inline-size: 100%;
+  min-block-size: 8em;
+  font-family: var(--font-prose);
+  font-size: var(--fs-md);
+  line-height: var(--lh-prose);
+}
+
+label {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+/* ---------- Header: utility bar, then identity and navigation ---------- */
+
+.wrap {
+  inline-size: 100%;
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--s7);
+}
+
+.util {
+  background: var(--card);
+  border-block-end: 1px solid var(--line);
+  color: var(--dim);
+  font-size: var(--fs-sm);
+}
+
+.util .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  min-block-size: 34px;
+  padding-block: var(--s1);
+}
+
+.util__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-inline-start: auto;
+}
+
+.util__tools form {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+}
+
+.util label {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.util select {
+  padding: 3px var(--s2);
+  font-size: var(--fs-sm);
+}
+
+.top {
+  border-block-end: 1px solid var(--line);
+}
+
+.top .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  min-block-size: 68px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.brand__name {
+  color: var(--accent);
+  font: 600 var(--fs-lg) / 1.1 var(--font-prose);
+}
+
+.brand__motto {
+  color: var(--dim);
+  font: 500 var(--fs-xs) / 1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-inline-start: auto;
+}
+
+.nav a {
+  padding: 10px 14px;
+  border-radius: 0;
+  color: var(--txt);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--card);
+}
+
+.nav a:active {
+  background: var(--card2);
+}
+
+.nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* ---------- Page layout ---------- */
+
+.page {
+  flex: 1;
+  padding-block: var(--s5) var(--s7);
+}
+
+.page > main {
+  min-inline-size: 0;
+}
+
+.page > main > :first-child {
+  margin-block-start: 0;
+}
+
+.page--detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: var(--s6);
+  align-items: start;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.aside > section,
+.panel {
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+
+.aside h2,
+.panel h2,
+.caps {
+  margin: 0 0 var(--s3);
+  color: var(--dim);
+  font: 600 var(--fs-xs) / 1.3 var(--font-ui);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+/* ---------- Content components ---------- */
+
+.card {
+  position: relative;
+  padding: var(--s3) var(--s4) var(--s4);
+  background: var(--card);
+  border-block-start: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+
+.card + .card {
+  margin-block-start: var(--s3);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--dim);
+  font: 600 var(--fs-xs) / 1.6 var(--font-ui);
+  white-space: nowrap;
+}
+
+.badge--ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.badge--contested {
+  background: var(--contest-soft);
+  color: var(--contest);
+}
+
+.badge--ai {
+  background: var(--ai-soft);
+  color: var(--ai);
+}
+
+.meta {
+  color: var(--dim);
+  font-size: var(--fs-sm);
+}
+
+.prose {
+  max-inline-size: var(--prose-max);
+  font: 400 var(--fs-body) / var(--lh-prose) var(--font-prose);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-block: 0 var(--s4);
+}
+
+.hash {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
+.diff-ins,
+ins {
+  padding-inline: 2px;
+  background: var(--accent-soft);
+  border-block-end: 1px solid var(--accent);
+  color: var(--txt);
+  text-decoration: none;
+}
+
+.diff-del,
+del {
+  color: var(--dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--dim);
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  border-block-start: 1px solid var(--line);
+  background: var(--card);
+  color: var(--dim);
+  font-size: var(--fs-sm);
+}
+
+.foot .wrap {
+  padding-block: var(--s4);
+}
+
+.foot p {
+  margin: 0;
+}
+
+/* ---------- Event animations (driven by site.js) ---------- */
+
+@keyframes rom-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--arrive-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rom-roll-out {
+  to {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+@keyframes rom-roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rom-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rom-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rom-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.is-arriving {
+  animation: rom-arrive var(--dur-arrive) var(--ease-out) both;
+}
+
+.is-rolling-out,
+.is-rolling-in {
+  display: inline-block;
+}
+
+.is-rolling-out {
+  animation: rom-roll-out var(--dur-micro) var(--ease-out) both;
+}
+
+.is-rolling-in {
+  animation: rom-roll-in var(--dur-arrive) var(--ease-out) both;
+}
+
+:where(.is-flashing) {
+  position: relative;
+  isolation: isolate;
+}
+
+.is-flashing::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--s1));
+  z-index: -1;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  animation: rom-flash var(--dur-flash) var(--ease-out) both;
+  pointer-events: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 900px) {
+  .wrap {
+    padding-inline: var(--s4);
+  }
+
+  .page--detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- Reduced motion: opacity fades only ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .is-arriving,
+  .is-rolling-in {
+    animation-name: rom-fade-in;
+  }
+
+  .is-rolling-out {
+    animation-name: rom-fade-out;
+  }
+}

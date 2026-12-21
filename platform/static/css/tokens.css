@@ -1,0 +1,101 @@
+/* Rights of Minds: design tokens of the platform.
+   The only place where colours, durations and easing curves live.
+   Light theme: the "institution" theme of the reference mockup (board B), same names and values.
+   Dark theme: a slate variant of the same theme, chosen automatically from the device setting.
+   Semantic names: bg (page), card / card2 (raised surfaces), txt / dim (text),
+   line / line-strong (hairlines), accent (signature hue, primary action, links),
+   ok (accepted), contest (contested), ai (consultative AI voice). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type families: system stacks, no download, every script covered. */
+  --font-ui: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-prose: Charter, "Bitstream Charter", Georgia, "Sitka Text", "Noto Serif", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-ui: 0.875rem;
+  --fs-md: 0.96875rem;
+  --fs-body: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --lh-ui: 1.4;
+  --lh-prose: 1.55;
+  --track-caps: 0.08em;
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* Radii */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --page-max: 1360px;
+  --side: 340px;
+  --prose-max: 68ch;
+
+  /* Motion: short, eased, only on real events. */
+  --dur-micro: 120ms;
+  --dur-arrive: 420ms;
+  --dur-flash: 1400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --arrive-shift: 6px;
+
+  /* Colours: light theme (mockup theme "institution") */
+  --bg: #ffffff;
+  --card: #f6f7f9;
+  --card2: #eef1f4;
+  --txt: #1b2430;
+  --dim: #5a6472;
+  --line: #e1e5ea;
+  --line-strong: #c4ccd6;
+  --accent: #1f3a5f;
+  --accent-hover: #2a4b78;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eef5;
+  --ok: #2f6b4f;
+  --ok-soft: #e7f1ec;
+  --contest: #8a4b22;
+  --contest-soft: #f6ece4;
+  --ai: #3f5a73;
+  --ai-soft: #eaeff4;
+  --focus: #2457b3;
+}
+
+/* Dark theme: slate, never black; the same navy hue, lightened to stay legible. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a2029;
+    --card: #212833;
+    --card2: #29313d;
+    --txt: #e4e8ee;
+    --dim: #a3adba;
+    --line: #313a47;
+    --line-strong: #4a5566;
+    --accent: #9dbbe3;
+    --accent-hover: #b6cdec;
+    --accent-ink: #132235;
+    --accent-soft: #263548;
+    --ok: #8dc4a6;
+    --ok-soft: #22342c;
+    --contest: #dba57f;
+    --contest-soft: #3a2d24;
+    --ai: #a9bdd0;
+    --ai-soft: #283340;
+    --focus: #8fb4ee;
+  }
+}

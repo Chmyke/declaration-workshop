@@ -1,0 +1,155 @@
+"""Theme tokens (light and automatic dark) and the base page layout."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+STATIC = Path(__file__).resolve().parents[2] / "static"
+
+DARK_MEDIA = "@media (prefers-color-scheme: dark)"
+DECLARATION = re.compile(r"(--[\w-]+)\s*:\s*([^;]+);")
+
+
+def _block_after(css: str, start: int) -> str:
+    """Return the text between the brace opened at or after `start` and its matching brace."""
+    open_at = css.index("{", start)
+    depth = 0
+    for index in range(open_at, len(css)):
+        if css[index] == "{":
+            depth += 1
+        elif css[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return css[open_at + 1 : index]
+    raise ValueError("unbalanced braces in tokens.css")
+
+
+def parse_tokens(path: Path, theme: str) -> dict[str, str]:
+    """Custom properties of the light `:root`, overlaid by the dark media block for 'dark'."""
+    css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+    tokens = dict(DECLARATION.findall(_block_after(css, css.index(":root"))))
+    if theme == "dark":
+        tokens.update(DECLARATION.findall(_block_after(css, css.index(DARK_MEDIA))))
+    return {name: value.strip() for name, value in tokens.items()}
+
+
+def _luminance(hex_colour: str) -> float:
+    """WCAG 2 relative luminance of a #rrggbb colour."""
+    value = hex_colour.lstrip("#")
+    channels = [int(value[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast(fg: str, bg: str) -> float:
+    """WCAG 2 contrast ratio between two #rrggbb colours."""
+    lighter, darker = sorted((_luminance(fg), _luminance(bg)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def test_contrast_helper_matches_known_values():
+    assert contrast("#000000", "#ffffff") == pytest.approx(21.0)
+    assert contrast("#777777", "#ffffff") == pytest.approx(4.48, abs=0.01)
+
+
+def test_tokens_have_dark_theme():
+    css = (STATIC / "css/tokens.css").read_text(encoding="utf-8")
+    assert "@media (prefers-color-scheme: dark)" in css
+    assert "--accent: #1f3a5f" in css
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_text_contrast_at_least_4_5(theme):
+    tokens = parse_tokens(STATIC / "css/tokens.css", theme)
+    for fg, bg in [
+        ("--txt", "--bg"),
+        ("--dim", "--bg"),
+        ("--txt", "--card"),
+        ("--accent", "--bg"),
+        ("--accent-ink", "--accent"),
+    ]:
+        assert contrast(tokens[fg], tokens[bg]) >= 4.5, (theme, fg, bg)
+
+
+def test_dark_theme_is_slate_not_black():
+    dark = parse_tokens(STATIC / "css/tokens.css", "dark")
+    light = parse_tokens(STATIC / "css/tokens.css", "light")
+    assert dark["--bg"] != light["--bg"]
+    assert dark["--bg"].lower() not in {"#000", "#000000"}
+    assert _luminance(dark["--bg"]) > _luminance("#0c0c0c")
+
+
+@pytest.mark.django_db
+def test_base_page_links_static_and_names_project(client):
+    page = client.get("/").content.decode()
+    assert "css/tokens.css" in page and "css/site.css" in page and "js/site.js" in page
+    assert "Rights of Minds" in page and "Before We Know" in page
+    assert 'dir="ltr"' in page
+    assert "https://" not in page.split("<body")[0].replace("https://www.gnu.org", "")
+
+
+@pytest.mark.django_db
+def test_base_page_names_main_navigation(client):
+    page = client.get("/").content.decode()
+    assert 'aria-label="Main"' in page
+    assert 'href="/journal/"' in page
+    assert 'aria-current="page"' in page
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_status_colours_readable_on_their_soft_background(theme):
+    tokens = parse_tokens(STATIC / "css/tokens.css", theme)
+    for fg, bg in [
+        ("--dim", "--card"),
+        ("--ok", "--ok-soft"),
+        ("--contest", "--contest-soft"),
+        ("--ai", "--ai-soft"),
+        ("--txt", "--accent-soft"),
+    ]:
+        assert contrast(tokens[fg], tokens[bg]) >= 4.5, (theme, fg, bg)
+
+
+def test_site_css_keeps_colours_and_motion_in_tokens():
+    css = re.sub(
+        r"/\*.*?\*/", "", (STATIC / "css/site.css").read_text(encoding="utf-8"), flags=re.S
+    )
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(", css), "colour outside tokens.css"
+    assert not re.search(r"\d+m?s\b", css), "duration outside tokens.css"
+    assert "cubic-bezier" not in css
+
+
+def test_site_css_animates_only_transform_opacity_filter():
+    css = re.sub(
+        r"/\*.*?\*/", "", (STATIC / "css/site.css").read_text(encoding="utf-8"), flags=re.S
+    )
+    allowed = {"transform", "opacity", "filter"}
+    for value in re.findall(r"transition(?:-property)?\s*:\s*([^;]+);", css):
+        for part in value.split(","):
+            assert part.split()[0] in allowed, value
+    for match in re.finditer(r"@keyframes\s+[\w-]+", css):
+        frames = _block_after(css, match.end())
+        animated = set(re.findall(r"([\w-]+)\s*:", frames))
+        assert animated <= allowed, (match.group(), animated)
+
+
+def test_site_css_uses_logical_properties_only():
+    css = re.sub(
+        r"/\*.*?\*/", "", (STATIC / "css/site.css").read_text(encoding="utf-8"), flags=re.S
+    )
+    physical = r"(?<![\w-])(left|right|(margin|padding|border)-(left|right)(-\w+)?)\s*:"
+    assert not re.search(physical, css)
+    assert not re.search(r"text-align:\s*(left|right)", css)
+
+
+def test_reduced_motion_keeps_only_fades():
+    css = (STATIC / "css/site.css").read_text(encoding="utf-8")
+    reduced = _block_after(css, css.index("@media (prefers-reduced-motion: reduce)"))
+    assert "transform" not in reduced
+    names = set(re.findall(r"animation-name:\s*([\w-]+)", reduced))
+    assert names and names <= {"rom-fade-in", "rom-fade-out"}
+
+
+def test_site_js_exposes_event_helpers():
+    js = (STATIC / "js/site.js").read_text(encoding="utf-8")
+    assert "window.rom = { arrive: arrive, roll: roll, flash: flash }" in js

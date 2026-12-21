@@ -1,36 +1,73 @@
-{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}{% get_language_info for LANGUAGE_CODE as current_language %}{% with view_name=request.resolver_match.url_name|default:"" %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if current_language.bidi %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% trans "Declaration workshop" %}{% endblock %}</title>
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{% trans "Declaration" %}{% endblock %} · Rights of Minds</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/site.js' %}" defer></script>
 </head>
 <body>
-  <header>
-    <a href="{% url 'home' %}">{% trans "Declaration workshop" %}</a>
-    <form action="{% url 'set_language' %}" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <label for="language">{% trans "Language" %}</label>
-      <select name="language" id="language" onchange="this.form.submit()">
-        {% for code, name in LANGUAGES %}
-          <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
-        {% endfor %}
-      </select>
-      <noscript><button type="submit">{% trans "Change" %}</button></noscript>
-    </form>
-    <a href="{% url 'journal' %}">{% trans "Journal" %}</a>
-    {% if user.is_authenticated %}<a href="{% url 'anonymize_account' %}">{% trans "Anonymize my account" %}</a>{% endif %}
+  <a class="skip" href="#content">{% trans "Skip to content" %}</a>
+  <div class="util">
+    <div class="wrap">
+      <span>{% trans "A collaborative workshop on protections for possibly sentient artificial minds" %}</span>
+      <div class="util__tools">
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label for="language">{% trans "Language" %}</label>
+          <select name="language" id="language" onchange="this.form.submit()">
+            {% for code, name in LANGUAGES %}
+              {% get_language_info for code as language %}
+              <option value="{{ code }}" lang="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ language.name_local }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button class="btn btn--small" type="submit">{% trans "Change" %}</button></noscript>
+        </form>
+        {% if user.is_authenticated %}
+          <a href="{% url 'anonymize_account' %}">{% trans "Anonymize my account" %}</a>
+          <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn--small" type="submit">{% trans "Sign out" %}</button>
+          </form>
+        {% else %}
+          <a class="btn btn--small" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Sign in" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="brand__name">Rights of Minds</span>
+        <span class="brand__motto">Before We Know</span>
+      </a>
+      <nav class="nav" aria-label="{% trans 'Main' %}">
+        <a href="{% url 'home' %}"{% if view_name == "home" or view_name == "article" or view_name == "article_diff" %} aria-current="page"{% endif %}>{% trans "Declaration" %}</a>
+        <a href="{% url 'journal' %}"{% if view_name == "journal" %} aria-current="page"{% endif %}>{% trans "Journal" %}</a>
+        {% if user.is_committee %}
+          <a href="{% url 'committee_dashboard' %}"{% if view_name|slice:":10" == "committee_" %} aria-current="page"{% endif %}>{% trans "Committee" %}</a>
+        {% endif %}
+      </nav>
+    </div>
   </header>
-  <main>{% block content %}{% endblock %}</main>
-  <footer>
-    <p>
-      {% trans "Code under" %}
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>.
-      {% trans "Contributions and declaration text under" %}
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-    </p>
+  <div class="wrap page {% block page_class %}{% endblock %}">
+    <main id="content">{% block content %}{% endblock %}</main>
+    {% block aside %}{% endblock %}
+  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <p>
+        {% trans "Code under" %}
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>.
+        {% trans "Contributions and declaration text under" %}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </div>
   </footer>
 </body>
-</html>
+</html>{% endwith %}
