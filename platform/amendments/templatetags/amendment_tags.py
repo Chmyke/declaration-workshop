@@ -53,6 +53,7 @@ def state_badge(state: str) -> str:
 
 
 @register.simple_tag
-def state_why(amendment) -> str | None:
-    """Why a listed amendment is masked, rejected, withdrawn or to update (see `why`)."""
-    return explain_state(amendment)
+def state_why(amendment, words=None) -> str | None:
+    """Why a listed amendment is masked, rejected, withdrawn or to update (see `why`); `words`
+    shortens the free text only, never the original-language mention."""
+    return explain_state(amendment, words)

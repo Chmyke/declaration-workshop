@@ -186,10 +186,27 @@ def test_masking_reason_is_marked_as_original_language_outside_english():
         assert "(dans la langue d'origine)" in sentence(entry, {})
 
 
-def test_journal_at_opens_the_page_holding_the_entry(client, settings):
+def test_journal_at_opens_the_page_holding_the_entry(client):
     for index in range(105):
         record("amendment.supported", None, {"amendment": index})
     last = JournalEntry.objects.order_by("-seq").first()
     html = client.get(f"/journal/?at={last.seq}").content.decode()
     assert f'id="entry-{last.seq}"' in html
     assert 'id="entry-1"' not in html
+
+
+@pytest.mark.parametrize(
+    ("event", "payload", "expected"),
+    [
+        ("moderation.masked", {"content_type": "debate.argument"}, "masked argument 3"),
+        ("moderation.masked", {"content_type": "debate.reformulation"}, "masked reformulation 3"),
+        ("moderation.masked", {"content_type": "accounts.transcript"}, "masked transcript 3"),
+        ("moderation.masked", {"content_type": "amendments.amendment"}, "masked amendment 3"),
+        ("debate.escalated", {"reason": "refusals"}, "after repeated refusals"),
+    ],
+)
+def test_variants_read_their_own_sentence(event, payload, expected):
+    common = {"id": 3, "reason": "Spam.", "approvals": 3, "votes": 3, "reformulation": 3}
+    entry = record(event, None, {**common, **payload})
+    assert sentence_key(entry) == f"{event}:{next(iter(payload.values()))}"
+    assert expected in sentence(entry, {})

@@ -2,6 +2,7 @@
 states of an amendment (rejected, withdrawn, to update, masked)."""
 
 import re
+from html import unescape
 
 import pytest
 from accounts.models import User
@@ -244,3 +245,11 @@ def test_detail_and_list_pages_show_the_state_why(client, proposal):
     assert 'data-why="withdrawn"' in detail and "Its author withdrew" in detail
     listing = client.get("/articles/dignity/amendments/").content.decode()
     assert "Its author withdrew" in listing
+
+
+def test_list_row_keeps_the_original_language_mention_of_a_long_motivation(client, proposal, board):
+    decide(proposal, board[:3], [False, False, True], " ".join(["word"] * 80) + " END")
+    html = client.get("/articles/dignity/amendments/", HTTP_ACCEPT_LANGUAGE="fr").content.decode()
+    row = unescape(re.search(r'<p class="amendment-row__why">(.*?)</p>', html, re.S).group(1))
+    assert "END" not in row and "…" in row
+    assert row.rstrip().endswith("(dans la langue d'origine)")
