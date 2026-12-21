@@ -163,6 +163,13 @@ input[type="submit"]:hover {
   border-color: var(--accent);
 }
 
+.btn:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .btn:active,
 button:active,
 input[type="submit"]:active {

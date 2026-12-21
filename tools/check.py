@@ -3,11 +3,33 @@
 Runs lint, format check, the missing-migrations check and tests, stopping at the first failure.
 """
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def powershell() -> str:
+    """PowerShell executable for the interface detector; a missing one fails the check."""
+    found = shutil.which("pwsh") or shutil.which("powershell")
+    if found is None:
+        sys.exit("check: PowerShell (pwsh or powershell) is required for the interface detector")
+    return found
+
+
+def interface_commands() -> list[list[str]]:
+    """The interface detector over static files and templates (it also reads HTML)."""
+    base = [
+        powershell(),
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/check-interface.ps1",
+    ]
+    return [[*base, "-Root", "platform", "-TokensName", "tokens.css", "-Mode", "strict"]]
 
 
 def steps() -> list[list[str]]:
@@ -24,8 +46,9 @@ def steps() -> list[list[str]]:
             "--dry-run",
             "--settings=workshop.settings_test",
         ],
-        [py, "-m", "pytest", "platform"],
+        [py, "-m", "pytest", "platform", "tools/tests"],
     ]
+    commands.extend(interface_commands())
     if (ROOT / "bridging").is_dir():
         commands.append([py, "-m", "pytest", "bridging"])
     return commands
