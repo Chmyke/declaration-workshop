@@ -153,3 +153,30 @@ def test_reduced_motion_keeps_only_fades():
 def test_site_js_exposes_event_helpers():
     js = (STATIC / "js/site.js").read_text(encoding="utf-8")
     assert "window.rom = { arrive: arrive, roll: roll, flash: flash }" in js
+
+
+def _rules(css: str) -> list[tuple[list[str], str]]:
+    """Top-level-ish (selectors, body) pairs of a stylesheet without nested blocks."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return [
+        ([sel.strip() for sel in selectors.split(",")], body)
+        for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+    ]
+
+
+def test_pressed_buttons_keep_their_own_text_colour():
+    """A link styled as a button must not take the link's pressed colour (unreadable on accent)."""
+    rules = _rules((STATIC / "css/site.css").read_text(encoding="utf-8"))
+    selectors = [sel for group, _ in rules for sel in group]
+    assert "a:active" not in selectors, "bare a:active outranks .btn--primary"
+
+    def colour_of(selector):
+        return [
+            re.search(r"(?<![\w-])color:\s*([^;]+);", body).group(1).strip()
+            for group, body in rules
+            if selector in group and re.search(r"(?<![\w-])color:", body)
+        ]
+
+    assert colour_of(".btn--primary:active") == ["var(--accent-ink)"]
+    assert colour_of(".btn--primary:hover") == ["var(--accent-ink)"]
+    assert colour_of(".btn:active") == ["var(--accent)"]

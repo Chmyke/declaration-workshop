@@ -47,17 +47,22 @@
   }
 
   // A counter changes: the old value leaves upward, the new one comes in.
+  // `el.romTo` holds the target of a roll in flight, so a newer call compares against it.
   function roll(el, to) {
     if (!el) {
       return;
     }
     var next = String(to);
-    if (el.textContent === next) {
+    var shown = el.romTo !== undefined ? el.romTo : el.textContent;
+    if (shown === next) {
       return;
     }
+    el.romTo = next;
     play(el, "is-rolling-out", function () {
-      el.textContent = next;
-      play(el, "is-rolling-in");
+      el.textContent = el.romTo;
+      play(el, "is-rolling-in", function () {
+        el.romTo = undefined;
+      });
     });
   }
 
