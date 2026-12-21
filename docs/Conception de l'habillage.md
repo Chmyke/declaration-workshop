@@ -40,7 +40,34 @@ communication : tout ce qui s'est passé doit être lisible, clairement et élé
    reformulation acceptée, un soutien ajouté (le compteur roule), une version qui remplace la
    précédente (les différences apparaissent), les nouveautés depuis la dernière visite. Le
    mouvement réduit ne garde que des fondus.
-6. **Toute l'interface traduite** en français et en anglais (le texte officiel reste en anglais).
+6. **Le plus de langues possible.** Demande de Mickaël : le projet a « vraiment un but
+   universel », donc il doit être traduit « dans un maximum de langues », « en espéranto s'il le
+   faut ». Voir la section « Langues ».
+
+## Langues
+
+- **Premier ensemble, douze langues** : anglais (langue officielle du texte), français,
+  espagnol, arabe, chinois simplifié, russe (les six langues de l'ONU, plus le français déjà
+  là), portugais, allemand, hindi, japonais, swahili et **espéranto**. La liste vit dans un seul
+  réglage : ajouter une langue ne demande que son fichier de traduction.
+- **L'interface** est traduite dans toutes ces langues. Les traductions sont produites par l'IA,
+  marquées « traduction automatique, à relire » tant qu'un locuteur ne les a pas validées, et
+  corrigeables par la communauté sur GitHub (fichiers `.po`).
+- **Le texte de la déclaration** est publié en traductions **non officielles** dans les mêmes
+  langues, produites par l'IA à chaque adoption, signalées comme telles, avec un lien vers la
+  version anglaise qui seule fait foi. Une traduction relue par un locuteur le dit.
+- **Les contributions** (arguments, motivations) s'affichent dans leur langue d'origine, marquées
+  comme telles. Leur traduction à la demande viendra plus tard : elle demanderait un service
+  extérieur au moment de l'affichage, ce que la conception exclut.
+- **Écritures de droite à gauche** (arabe, et plus tard hébreu, persan, ourdou) : toute la mise
+  en page utilise les propriétés CSS logiques (début et fin plutôt que gauche et droite), la
+  page porte `dir="rtl"` quand il le faut, et la carte des positions garde son sens
+  (« sceptique » au début de la ligne).
+- **Polices** : les polices libres auto-hébergées couvrent l'alphabet latin et le cyrillique ;
+  pour l'arabe, le chinois, le japonais et le devanagari, repli sur les polices du système,
+  qui les couvrent toutes sur les appareils courants.
+- Sans préférence du navigateur, l'anglais reste la langue par défaut ; le sélecteur de langue
+  existant liste les douze langues dans leur propre nom (« Español », « العربية », « Esperanto »).
 
 ## Non-objectifs
 
@@ -103,6 +130,8 @@ anglais quand le français est choisi.
 
 ## Vérification
 
+- Tests : chaque langue listée a son fichier de traduction complet ; une page en arabe porte
+  `dir="rtl"` ; la traduction non officielle d'un article renvoie à la version anglaise.
 - Tests : position déclarée (valeurs, journal, IA exclue), dernière visite, page « Ce qui a
   changé », bloc « pourquoi » présent sur chaque version adoptée, rejetée, retirée, masquée ou
   à actualiser, traductions complètes (aucune chaîne non traduite).
