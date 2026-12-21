@@ -3,6 +3,7 @@ from features.services import require_module
 
 from . import services
 from .models import Article
+from .why import explain_version
 
 
 @require_module("declaration")
@@ -14,7 +15,11 @@ def text(request):
 def article(request, key):
     article = get_object_or_404(Article, key=key)
     versions = list(article.versions.order_by("number"))
-    history = list(zip(versions, [None, *versions], strict=False))
+    # (version, previous version, why): every version says why it exists.
+    history = [
+        (version, previous, explain_version(version))
+        for version, previous in zip(versions, [None, *versions], strict=False)
+    ]
     return render(
         request,
         "declaration/article.html",
@@ -43,5 +48,7 @@ def diff(request, key, a, b):
             "title_diff": title_diff,
             "body_diff": body_diff,
             "unchanged": all(kind == "eq" for kind, _ in title_diff + body_diff),
+            # The why of the newer version, when the two are consecutive.
+            "why": explain_version(version_b) if b == a + 1 else None,
         },
     )

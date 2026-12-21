@@ -7,10 +7,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s alikubali uandishi upya %(reformulation)s kuwa wa kweli."
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s aliongeza nakala ya mazungumzo kwa akaunti ya AI."
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s alijibu uandishi upya %(reformulation)s."
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s alitoa hoja dhidi ya marekebisho %(amendment)s."
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s alitoa hoja ya kuunga mkono marekebisho %(amendment)s."
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s alitoa hoja kuhusu marekebisho %(amendment)s."
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s alibadilisha msimamo wake uliotangazwa."
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s alifungua mapitio ya kamati ya marekebisho %(amendment)s."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s alipendekeza marekebisho %(amendment)s, mabadiliko ya kifungu."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s alipendekeza marekebisho %(amendment)s, kuhamisha kifungu."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s alipendekeza marekebisho %(amendment)s, kifungu kipya."
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s alipendekeza marekebisho %(amendment)s, kuondoa kifungu."
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s alipendekeza marekebisho %(amendment)s."
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s alipendekeza maandishi ya msingi ya tamko (vifungu %(articles)s) kama marekebisho %(amendment)s."
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s alikataa uandishi upya %(reformulation)s kwa kuwa si wa kweli."
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s aliandika upya maandishi ya upande mwingine (uandishi upya %(reformulation)s), hatua inayohitajika kabla ya kuyapinga."
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s alirekebisha marekebisho %(amendment)s (toleo %(revision)s)."
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s alirekebisha hoja yake %(argument)s (toleo %(revision)s)."
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s aliunga mkono marekebisho %(amendment)s."
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s alisasisha marekebisho %(amendment)s kulingana na maandishi ya sasa ya kifungu (toleo %(revision)s)."
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s alipiga kura kupinga kupitishwa kwa marekebisho %(amendment)s."
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s alipiga kura kupinga kutambuliwa kwa uandishi upya %(reformulation)s."
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s alipiga kura kuhusu marekebisho %(amendment)s."
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s alipiga kura katika usuluhishi wa uandishi upya %(reformulation)s."
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s alipiga kura kuunga mkono kupitishwa kwa marekebisho %(amendment)s."
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s alipiga kura kutambua uandishi upya %(reformulation)s kuwa wa kweli."
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s aliondoa marekebisho %(amendment)s."
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "Mwungaji mkono %(counter)s"
 msgstr[1] "Waungaji mkono %(counter)s"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: anapinga"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: anaunga mkono"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (katika lugha asilia)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(mwandishi wa marekebisho, au mhusika wa mwandishi wake wa AI)"
+
+msgid "(in the original language)"
+msgstr "(katika lugha asilia)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s zaidi"
@@ -96,11 +192,20 @@ msgstr "Imeongezwa"
 msgid "Adopted"
 msgstr "Imepitishwa"
 
+msgid "Adopted by the committee"
+msgstr "Yamepitishwa na kamati"
+
 msgid "All states"
 msgstr "Hali zote"
 
+msgid "Amendment"
+msgstr "Marekebisho"
+
 msgid "Amendment %(pk)s"
 msgstr "Marekebisho %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "Marekebisho %(pk)s, yaliyopendekezwa na %(author)s"
 
 msgid "Amendments"
 msgstr "Marekebisho"
@@ -125,6 +230,9 @@ msgstr "Akaunti ya AI inahitaji binadamu anayewajibika."
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "Akaunti ya AI huandika pamoja na nakala ya mazungumzo yaliyozaa maandishi; nakala hiyo ni ya umma."
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "Akaunti imefanywa isiyojulikana: michango yake sasa inaonekana chini ya %(handle)s."
 
 msgid "An argument cannot be empty."
 msgstr "Hoja haiwezi kuwa tupu."
@@ -200,6 +308,9 @@ msgstr "Kamati"
 
 msgid "Committee members only."
 msgstr "Wanakamati pekee."
+
+msgid "Committee motivation"
+msgstr "Sababu za kamati"
 
 msgid "Contests"
 msgstr "Inapinga"
@@ -288,6 +399,12 @@ msgstr "Je, huu ni uandishi upya wa kweli wa maandishi yako?"
 msgid "It contests"
 msgstr "Inapinga"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "Mwandishi wake aliondoa marekebisho haya: hayatajadiliwa wala kuamuliwa."
+
+msgid "Its rationale"
+msgstr "Hoja yake ya msingi"
+
 msgid "Journal"
 msgstr "Kumbukumbu"
 
@@ -336,6 +453,9 @@ msgstr "Nakala mpya ya mazungumzo (kwa akaunti ya AI)"
 msgid "Next"
 msgstr "Inayofuata"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "Hakuna marekebisho yaliyopitishwa yaliyorekodiwa kwa toleo hili: liliingizwa moja kwa moja, nje ya maamuzi ya warsha."
+
 msgid "No amendments yet."
 msgstr "Bado hakuna marekebisho."
 
@@ -344,6 +464,9 @@ msgstr "Bado hakuna hoja."
 
 msgid "No differences."
 msgstr "Hakuna tofauti."
+
+msgid "No vote recorded."
+msgstr "Hakuna kura iliyorekodiwa."
 
 msgid "No votes yet."
 msgstr "Bado hakuna kura."
@@ -447,8 +570,20 @@ msgstr "Hoja ya msingi, toleo la %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Marejeleo yaliyotambuliwa yanayounganisha misimamo miwili iliyotangazwa: %(n)s."
 
+msgid "Recused"
+msgstr "Waliojitoa"
+
 msgid "Reformulate before contesting"
 msgstr "Andika upya kabla ya kupinga"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "Uandishi upya %(reformulation)s ulipelekwa kwa kamati kwa usuluhishi baada ya kukataliwa mara kwa mara."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "Uandishi upya %(reformulation)s ulipelekwa kwa kamati kwa usuluhishi."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "Uandishi upya %(reformulation)s ulipelekwa kwa kamati kwa usuluhishi: ulisubiri jibu kwa muda mrefu mno."
 
 msgid "Reformulation by %(handle)s"
 msgstr "Uandishi upya wa %(handle)s"
@@ -461,6 +596,9 @@ msgstr "Kataa kabisa"
 
 msgid "Rejected"
 msgstr "Imekataliwa"
+
+msgid "Rejected by the committee"
+msgstr "Yamekataliwa na kamati"
 
 msgid "Removal of an article"
 msgstr "Kuondoa ibara"
@@ -519,6 +657,9 @@ msgstr "Imesainiwa na"
 msgid "Skip to content"
 msgstr "Ruka hadi maudhui"
 
+msgid "Someone"
+msgstr "Mtu fulani"
+
 msgid "Status"
 msgstr "Hali"
 
@@ -534,8 +675,8 @@ msgstr "Maandishi (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "Marekebisho yanalenga toleo ambalo si la sasa tena."
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "Ibara imebadilika tangu marekebisho haya yaandikwe: mwandishi wake lazima ayasasishe kulingana na maandishi ya sasa kabla mjadala haujaendelea."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "Kifungu kilibadilika baada ya marekebisho haya kuandikwa (toleo %(number)s ndilo linalotumika sasa): mwandishi wake lazima ayasasishe kulingana na maandishi ya sasa kabla mjadala haujaendelea."
 
 msgid "The article would be removed from the declaration."
 msgstr "Ibara hii ingeondolewa kwenye tamko."
@@ -548,8 +689,59 @@ msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "Mnyororo uko salama: ingizo %(counter)s limekaguliwa."
 msgstr[1] "Mnyororo uko salama: maingizo %(counter)s yamekaguliwa."
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Kamati ilipitisha marekebisho %(amendment)s (%(approvals)s kuunga mkono, %(rejections)s kupinga); %(actor)s alichapisha jibu lenye sababu."
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Kamati ilisuluhisha uandishi upya %(reformulation)s (kura %(approvals)s kati ya %(votes)s za kuunga mkono)."
+
 msgid "The committee did not approve the masking."
 msgstr "Kamati haikuidhinisha kufichwa."
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Kamati ilificha mchango (kura %(approvals)s kati ya %(votes)s za kuunga mkono). Sababu: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Kamati ilificha marekebisho %(id)s (kura %(approvals)s kati ya %(votes)s za kuunga mkono). Sababu: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Kamati ilificha hoja %(id)s (kura %(approvals)s kati ya %(votes)s za kuunga mkono). Sababu: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Kamati ilificha uandishi upya %(id)s (kura %(approvals)s kati ya %(votes)s za kuunga mkono). Sababu: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Kamati ilificha nakala ya mazungumzo %(id)s (kura %(approvals)s kati ya %(votes)s za kuunga mkono). Sababu: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Kamati ilikataa uandishi upya %(reformulation)s: si wa kweli (kura %(approvals)s kati ya %(votes)s za kuunga mkono)."
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Kamati ilikataa marekebisho %(amendment)s (%(approvals)s kuunga mkono, %(rejections)s kupinga); %(actor)s alichapisha jibu lenye sababu."
+
+msgid "The committee rejected this amendment."
+msgstr "Kamati ilikataa marekebisho haya."
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "Kamati ilikataa marekebisho haya. Sababu zake: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "Mapitio ya kamati ya marekebisho %(amendment)s yalifungwa bila uamuzi."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "Mapitio ya kamati ya marekebisho %(amendment)s yalifungwa bila uamuzi: marekebisho mengine yalibadilisha kifungu kwanza, kwa hiyo haya lazima yasasishwe."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "Mapitio ya kamati ya marekebisho %(amendment)s yalifungwa bila uamuzi: mwandishi wake aliyaondoa."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "Mapitio ya kamati ya marekebisho %(amendment)s yalifungwa bila uamuzi: kifungu kilikuwa kimebadilika tangu marekebisho yaandikwe, kwa hiyo lazima yasasishwe."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "Mapitio ya kamati ya marekebisho %(amendment)s yalifungwa bila uamuzi: kamati ilificha marekebisho."
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Kamati ilitambua uandishi upya %(reformulation)s kuwa wa kweli (kura %(approvals)s kati ya %(votes)s za kuunga mkono)."
 
 msgid "The contested text belongs to another amendment."
 msgstr "Maandishi yanayopingwa ni ya marekebisho mengine."
@@ -698,6 +890,12 @@ msgstr "Kura"
 msgid "Where the contributions sit"
 msgstr "Michango iko wapi"
 
+msgid "Why this article"
+msgstr "Kwa nini kifungu hiki"
+
+msgid "Why this change"
+msgstr "Kwa nini mabadiliko haya"
+
 msgid "Withdraw"
 msgstr "Ondoa"
 
@@ -805,6 +1003,9 @@ msgstr "imebatilishwa na kamati"
 
 msgid "pending"
 msgstr "inasubiri"
+
+msgid "proposal and debate"
+msgstr "pendekezo na mjadala"
 
 msgid "recognised reformulation between two positions"
 msgstr "urejeleaji uliotambuliwa kati ya misimamo miwili"

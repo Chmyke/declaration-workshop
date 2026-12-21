@@ -7,10 +7,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s को सही पुनर्लेखन के रूप में स्वीकार किया।"
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s ने एक AI खाते के लिए बातचीत का ट्रांसक्रिप्ट जोड़ा।"
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s का उत्तर दिया।"
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s के विरुद्ध तर्क दिया।"
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s के पक्ष में तर्क दिया।"
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s पर तर्क दिया।"
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s ने अपनी घोषित स्थिति बदली।"
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s की समिति समीक्षा शुरू की।"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s ने संशोधन %(amendment)s प्रस्तावित किया: एक अनुच्छेद में बदलाव।"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s ने संशोधन %(amendment)s प्रस्तावित किया: एक अनुच्छेद का स्थान बदलना।"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s ने संशोधन %(amendment)s प्रस्तावित किया: एक नया अनुच्छेद।"
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s ने संशोधन %(amendment)s प्रस्तावित किया: एक अनुच्छेद को हटाना।"
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s प्रस्तावित किया।"
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s ने घोषणा का संस्थापक पाठ (%(articles)s अनुच्छेद) संशोधन %(amendment)s के रूप में प्रस्तावित किया।"
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s को सही न मानकर अस्वीकार किया।"
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s ने दूसरे पक्ष के पाठ का पुनर्लेखन किया (पुनर्लेखन %(reformulation)s), जो उस पर आपत्ति करने से पहले आवश्यक कदम है।"
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s ने संशोधन %(amendment)s को संशोधित किया (संस्करण %(revision)s)।"
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s ने अपना तर्क %(argument)s संशोधित किया (संस्करण %(revision)s)।"
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s का समर्थन किया।"
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s ने संशोधन %(amendment)s को अनुच्छेद के वर्तमान पाठ के अनुसार अद्यतन किया (संस्करण %(revision)s)।"
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s को स्वीकार करने के विरुद्ध मत दिया।"
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s को मान्यता देने के विरुद्ध मत दिया।"
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s पर मत दिया।"
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s की मध्यस्थता में मत दिया।"
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s को स्वीकार करने के पक्ष में मत दिया।"
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s ने पुनर्लेखन %(reformulation)s को सही पुनर्लेखन के रूप में मान्यता देने के पक्ष में मत दिया।"
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s ने संशोधन %(amendment)s वापस लिया।"
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s समर्थक"
 msgstr[1] "%(counter)s समर्थक"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: विपक्ष"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: पक्ष"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (मूल भाषा में)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(संशोधन के लेखक, या उसके AI लेखक के ज़िम्मेदार व्यक्ति)"
+
+msgid "(in the original language)"
+msgstr "(मूल भाषा में)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s और"
@@ -96,11 +192,20 @@ msgstr "जोड़ा गया"
 msgid "Adopted"
 msgstr "स्वीकृत"
 
+msgid "Adopted by the committee"
+msgstr "समिति द्वारा स्वीकृत"
+
 msgid "All states"
 msgstr "सभी स्थितियाँ"
 
+msgid "Amendment"
+msgstr "संशोधन"
+
 msgid "Amendment %(pk)s"
 msgstr "संशोधन %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "संशोधन %(pk)s, %(author)s द्वारा प्रस्तावित"
 
 msgid "Amendments"
 msgstr "संशोधन"
@@ -125,6 +230,9 @@ msgstr "AI खाते के लिए एक ज़िम्मेदार �
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "AI खाता उस बातचीत के ट्रांसक्रिप्ट के साथ लिखता है जिससे पाठ बना; ट्रांसक्रिप्ट सार्वजनिक होता है।"
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "एक खाते को अनाम किया गया: उसके योगदान अब %(handle)s नाम से दिखते हैं।"
 
 msgid "An argument cannot be empty."
 msgstr "तर्क खाली नहीं हो सकता।"
@@ -200,6 +308,9 @@ msgstr "समिति"
 
 msgid "Committee members only."
 msgstr "केवल समिति सदस्यों के लिए।"
+
+msgid "Committee motivation"
+msgstr "समिति का कारण"
 
 msgid "Contests"
 msgstr "आपत्ति"
@@ -288,6 +399,12 @@ msgstr "क्या यह आपके पाठ का सही पुनर
 msgid "It contests"
 msgstr "यह आपत्ति करता है"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "इसके लेखक ने यह संशोधन वापस ले लिया: इस पर न बहस होगी, न निर्णय।"
+
+msgid "Its rationale"
+msgstr "इसका औचित्य"
+
 msgid "Journal"
 msgstr "लॉग"
 
@@ -336,6 +453,9 @@ msgstr "नया ट्रांसक्रिप्ट (AI खाते क�
 msgid "Next"
 msgstr "अगला"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "इस संस्करण के लिए कोई स्वीकृत संशोधन दर्ज नहीं है: इसे सीधे दर्ज किया गया था, कार्यशाला के निर्णयों से बाहर।"
+
 msgid "No amendments yet."
 msgstr "अभी कोई संशोधन नहीं।"
 
@@ -344,6 +464,9 @@ msgstr "अभी कोई तर्क नहीं।"
 
 msgid "No differences."
 msgstr "कोई अंतर नहीं।"
+
+msgid "No vote recorded."
+msgstr "कोई मत दर्ज नहीं।"
 
 msgid "No votes yet."
 msgstr "अभी कोई मत नहीं।"
@@ -447,8 +570,20 @@ msgstr "औचित्य, संशोधित रूप %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "दो घोषित स्थितियों को जोड़ने वाले मान्य पुनर्कथन: %(n)s।"
 
+msgid "Recused"
+msgstr "अलग रहे सदस्य"
+
 msgid "Reformulate before contesting"
 msgstr "आपत्ति से पहले पुनर्लेखन करें"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "पुनर्लेखन %(reformulation)s बार-बार अस्वीकार होने के बाद मध्यस्थता के लिए समिति के पास गया।"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "पुनर्लेखन %(reformulation)s मध्यस्थता के लिए समिति के पास गया।"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "पुनर्लेखन %(reformulation)s मध्यस्थता के लिए समिति के पास गया: इसने उत्तर की बहुत लंबी प्रतीक्षा की।"
 
 msgid "Reformulation by %(handle)s"
 msgstr "%(handle)s द्वारा पुनर्लेखन"
@@ -461,6 +596,9 @@ msgstr "ख़ारिज करें"
 
 msgid "Rejected"
 msgstr "अस्वीकृत"
+
+msgid "Rejected by the committee"
+msgstr "समिति द्वारा अस्वीकृत"
 
 msgid "Removal of an article"
 msgstr "अनुच्छेद हटाना"
@@ -519,6 +657,9 @@ msgstr "हस्ताक्षरकर्ता"
 msgid "Skip to content"
 msgstr "सामग्री पर जाएँ"
 
+msgid "Someone"
+msgstr "कोई"
+
 msgid "Status"
 msgstr "स्थिति"
 
@@ -534,8 +675,8 @@ msgstr "पाठ (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "संशोधन एक ऐसे संस्करण को लक्षित करता है जो अब वर्तमान नहीं है।"
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "यह संशोधन लिखे जाने के बाद अनुच्छेद बदल गया है: बहस आगे बढ़ने से पहले इसके लेखक को इसे वर्तमान पाठ के अनुसार अद्यतन करना होगा।"
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "यह संशोधन लिखे जाने के बाद अनुच्छेद बदल गया (अब संस्करण %(number)s लागू है): बहस आगे बढ़ने से पहले इसके लेखक को इसे वर्तमान पाठ के अनुसार अद्यतन करना होगा।"
 
 msgid "The article would be removed from the declaration."
 msgstr "यह अनुच्छेद घोषणा से हटा दिया जाएगा।"
@@ -548,8 +689,59 @@ msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "श्रृंखला सुरक्षित है: %(counter)s प्रविष्टि जाँची गई।"
 msgstr[1] "श्रृंखला सुरक्षित है: %(counter)s प्रविष्टियाँ जाँची गईं।"
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "समिति ने संशोधन %(amendment)s स्वीकार किया (%(approvals)s पक्ष में, %(rejections)s विपक्ष में); %(actor)s ने कारण सहित उत्तर प्रकाशित किया।"
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "समिति ने पुनर्लेखन %(reformulation)s पर मध्यस्थता की (%(votes)s में से %(approvals)s मत पक्ष में)।"
+
 msgid "The committee did not approve the masking."
 msgstr "समिति ने छिपाने को अनुमोदित नहीं किया।"
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "समिति ने एक योगदान छिपाया (%(votes)s में से %(approvals)s मत पक्ष में)। कारण: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "समिति ने संशोधन %(id)s छिपाया (%(votes)s में से %(approvals)s मत पक्ष में)। कारण: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "समिति ने तर्क %(id)s छिपाया (%(votes)s में से %(approvals)s मत पक्ष में)। कारण: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "समिति ने पुनर्लेखन %(id)s छिपाया (%(votes)s में से %(approvals)s मत पक्ष में)। कारण: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "समिति ने ट्रांसक्रिप्ट %(id)s छिपाया (%(votes)s में से %(approvals)s मत पक्ष में)। कारण: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "समिति ने पुनर्लेखन %(reformulation)s को खारिज किया: यह सही पुनर्लेखन नहीं है (%(votes)s में से %(approvals)s मत पक्ष में)।"
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "समिति ने संशोधन %(amendment)s अस्वीकार किया (%(approvals)s पक्ष में, %(rejections)s विपक्ष में); %(actor)s ने कारण सहित उत्तर प्रकाशित किया।"
+
+msgid "The committee rejected this amendment."
+msgstr "समिति ने यह संशोधन अस्वीकार किया।"
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "समिति ने यह संशोधन अस्वीकार किया। उसका कारण: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "संशोधन %(amendment)s की समिति समीक्षा बिना निर्णय के बंद हुई।"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "संशोधन %(amendment)s की समिति समीक्षा बिना निर्णय के बंद हुई: किसी दूसरे संशोधन ने पहले अनुच्छेद बदल दिया, इसलिए इसे अद्यतन करना होगा।"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "संशोधन %(amendment)s की समिति समीक्षा बिना निर्णय के बंद हुई: इसके लेखक ने इसे वापस ले लिया।"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "संशोधन %(amendment)s की समिति समीक्षा बिना निर्णय के बंद हुई: संशोधन लिखे जाने के बाद अनुच्छेद बदल चुका था, इसलिए इसे अद्यतन करना होगा।"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "संशोधन %(amendment)s की समिति समीक्षा बिना निर्णय के बंद हुई: समिति ने संशोधन को छिपा दिया।"
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "समिति ने पुनर्लेखन %(reformulation)s को सही पुनर्लेखन के रूप में मान्यता दी (%(votes)s में से %(approvals)s मत पक्ष में)।"
 
 msgid "The contested text belongs to another amendment."
 msgstr "आपत्ति वाला पाठ किसी दूसरे संशोधन का है।"
@@ -698,6 +890,12 @@ msgstr "मत"
 msgid "Where the contributions sit"
 msgstr "योगदान कहाँ स्थित हैं"
 
+msgid "Why this article"
+msgstr "यह अनुच्छेद क्यों"
+
+msgid "Why this change"
+msgstr "यह बदलाव क्यों"
+
 msgid "Withdraw"
 msgstr "वापस लें"
 
@@ -805,6 +1003,9 @@ msgstr "समिति द्वारा रद्द"
 
 msgid "pending"
 msgstr "लंबित"
+
+msgid "proposal and debate"
+msgstr "प्रस्ताव और बहस"
 
 msgid "recognised reformulation between two positions"
 msgstr "दो स्थितियों के बीच मान्य पुनर्कथन"

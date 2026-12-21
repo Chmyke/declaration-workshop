@@ -5,6 +5,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from ..models import Amendment
+from ..why import explain_state
 
 register = template.Library()
 
@@ -49,3 +50,9 @@ def state_badge(state: str) -> str:
     tone = STATE_TONES.get(state)
     css = f"badge {tone}" if tone else "badge"
     return format_html('<span class="{}" data-state="{}">{}</span>', css, state, state_label(state))
+
+
+@register.simple_tag
+def state_why(amendment) -> str | None:
+    """Why a listed amendment is masked, rejected, withdrawn or to update (see `why`)."""
+    return explain_state(amendment)

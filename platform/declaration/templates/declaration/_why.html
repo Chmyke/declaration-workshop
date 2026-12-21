@@ -1,0 +1,26 @@
+{% load i18n features %}<div class="why">
+  {% if why.known %}
+    <dl class="facts">
+      <dt>{% trans "Amendment" %}</dt>
+      <dd>{% blocktrans with pk=why.amendment_id author=why.author %}Amendment {{ pk }}, proposed by {{ author }}{% endblocktrans %}{% if_module "amendments" %} · <a href="{% url 'amendment_detail' why.amendment_id %}">{% trans "proposal and debate" %}</a>{% endif_module %}</dd>
+      <dt>{% trans "Its rationale" %}</dt>
+      <dd>{{ why.rationale|linebreaksbr }}{% include "original_language.html" %}</dd>
+      <dt>{% trans "Decision" %}</dt>
+      <dd>{% if why.decision == "adopted" %}{% trans "Adopted by the committee" %}{% else %}{% trans "Rejected by the committee" %}{% endif %}{% if_module "committee" %} · <a href="{% url 'committee_review' why.review_id %}">{% trans "motivated response" %}</a>{% endif_module %}</dd>
+      <dt>{% trans "Committee motivation" %}</dt>
+      <dd>{{ why.motivation|linebreaksbr }}{% include "original_language.html" %}</dd>
+      <dt>{% trans "Votes" %}</dt>
+      <dd>{% for vote in why.votes %}<span class="why__vote">{% if vote.approve %}{% blocktrans with handle=vote.handle %}{{ handle }}: for{% endblocktrans %}{% else %}{% blocktrans with handle=vote.handle %}{{ handle }}: against{% endblocktrans %}{% endif %}</span>{% if not forloop.last %}, {% endif %}{% empty %}{% trans "No vote recorded." %}{% endfor %}</dd>
+      {% if why.recused %}
+        <dt>{% trans "Recused" %}</dt>
+        <dd>{{ why.recused|join:", " }} <span class="meta">{% trans "(author of the amendment, or responsible for its AI author)" %}</span></dd>
+      {% endif %}
+      {% if why.journal_seqs %}
+        <dt>{% trans "Journal" %}</dt>
+        <dd>{% for seq in why.journal_seqs %}<a class="hash" href="{% url 'journal' %}?at={{ seq }}#entry-{{ seq }}">#{{ seq }}</a>{% if not forloop.last %} {% endif %}{% endfor %}</dd>
+      {% endif %}
+    </dl>
+  {% else %}
+    <p class="meta">{% trans "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions." %}</p>
+  {% endif %}
+</div>

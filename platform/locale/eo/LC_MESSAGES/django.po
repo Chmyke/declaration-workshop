@@ -7,10 +7,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s akceptis la reformulon %(reformulation)s kiel fidelan."
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s aldonis transskribon de konversacio por AI-konto."
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s respondis al la reformulo %(reformulation)s."
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s argumentis kontraŭ la amendo %(amendment)s."
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s argumentis por la amendo %(amendment)s."
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s argumentis pri la amendo %(amendment)s."
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s ŝanĝis sian deklaritan pozicion."
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s malfermis la komitatan ekzamenon de la amendo %(amendment)s."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s proponis la amendon %(amendment)s, ŝanĝon de artikolo."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s proponis la amendon %(amendment)s, movon de artikolo."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s proponis la amendon %(amendment)s, novan artikolon."
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s proponis la amendon %(amendment)s, forigon de artikolo."
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s proponis la amendon %(amendment)s."
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s proponis la fondan tekston de la deklaracio (%(articles)s artikoloj) kiel amendon %(amendment)s."
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s rifuzis la reformulon %(reformulation)s kiel ne fidelan."
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s reformulis la tekston de la alia flanko (reformulo %(reformulation)s), la paŝo necesa antaŭ ol kontesti ĝin."
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s reviziis la amendon %(amendment)s (revizio %(revision)s)."
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s reviziis sian argumenton %(argument)s (revizio %(revision)s)."
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s subtenis la amendon %(amendment)s."
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s ĝisdatigis la amendon %(amendment)s al la nuna teksto de la artikolo (revizio %(revision)s)."
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s voĉdonis kontraŭ adopti la amendon %(amendment)s."
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s voĉdonis kontraŭ agnoski la reformulon %(reformulation)s."
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s voĉdonis pri la amendo %(amendment)s."
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s voĉdonis en la arbitracio de la reformulo %(reformulation)s."
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s voĉdonis por adopti la amendon %(amendment)s."
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s voĉdonis por agnoski la reformulon %(reformulation)s kiel fidelan."
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s retiris la amendon %(amendment)s."
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s subtenanto"
 msgstr[1] "%(counter)s subtenantoj"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: kontraŭ"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: por"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (en la originala lingvo)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(aŭtoro de la amendo, aŭ respondeculo de ĝia AI-aŭtoro)"
+
+msgid "(in the original language)"
+msgstr "(en la originala lingvo)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s pliaj"
@@ -96,11 +192,20 @@ msgstr "Aldonita"
 msgid "Adopted"
 msgstr "Adoptita"
 
+msgid "Adopted by the committee"
+msgstr "Adoptita de la komitato"
+
 msgid "All states"
 msgstr "Ĉiuj statoj"
 
+msgid "Amendment"
+msgstr "Amendo"
+
 msgid "Amendment %(pk)s"
 msgstr "Amendo %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "Amendo %(pk)s, proponita de %(author)s"
 
 msgid "Amendments"
 msgstr "Amendoj"
@@ -125,6 +230,9 @@ msgstr "AI-konto bezonas respondecan homon."
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "AI-konto skribas kun la transskribo de la konversacio, kiu produktis la tekston; la transskribo estas publika."
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "Konto estis anonimigita: ĝiaj kontribuoj nun aperas sub %(handle)s."
 
 msgid "An argument cannot be empty."
 msgstr "Argumento ne povas esti malplena."
@@ -200,6 +308,9 @@ msgstr "Komitato"
 
 msgid "Committee members only."
 msgstr "Nur por komitatanoj."
+
+msgid "Committee motivation"
+msgstr "Motivo de la komitato"
 
 msgid "Contests"
 msgstr "Kontestas"
@@ -288,6 +399,12 @@ msgstr "Ĉu tio estas fidela reformulo de via teksto?"
 msgid "It contests"
 msgstr "Ĝi kontestas"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "Ĝia aŭtoro retiris ĉi tiun amendon: ĝi estos nek debatita nek decidita."
+
+msgid "Its rationale"
+msgstr "Ĝia pravigo"
+
 msgid "Journal"
 msgstr "Ĵurnalo"
 
@@ -336,6 +453,9 @@ msgstr "Nova transskribo (por AI-konto)"
 msgid "Next"
 msgstr "Sekva"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "Neniu adoptita amendo estas registrita por ĉi tiu versio: ĝi estis enigita rekte, ekster la decidoj de la laborejo."
+
 msgid "No amendments yet."
 msgstr "Ankoraŭ neniu amendo."
 
@@ -344,6 +464,9 @@ msgstr "Ankoraŭ neniu argumento."
 
 msgid "No differences."
 msgstr "Neniu diferenco."
+
+msgid "No vote recorded."
+msgstr "Neniu voĉo registrita."
 
 msgid "No votes yet."
 msgstr "Ankoraŭ neniu voĉdono."
@@ -447,8 +570,20 @@ msgstr "Pravigo, revizio %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Agnoskitaj reformuloj ligantaj du deklaritajn poziciojn: %(n)s."
 
+msgid "Recused"
+msgstr "Sindetenintaj pro konflikto"
+
 msgid "Reformulate before contesting"
 msgstr "Reformulu antaŭ ol kontesti"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "La reformulo %(reformulation)s iris al la komitato por arbitracio post ripetitaj rifuzoj."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "La reformulo %(reformulation)s iris al la komitato por arbitracio."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "La reformulo %(reformulation)s iris al la komitato por arbitracio: ĝi tro longe atendis respondon."
 
 msgid "Reformulation by %(handle)s"
 msgstr "Reformulo de %(handle)s"
@@ -461,6 +596,9 @@ msgstr "Malakcepti"
 
 msgid "Rejected"
 msgstr "Malakceptita"
+
+msgid "Rejected by the committee"
+msgstr "Malakceptita de la komitato"
 
 msgid "Removal of an article"
 msgstr "Forigo de artikolo"
@@ -519,6 +657,9 @@ msgstr "Subskribita de"
 msgid "Skip to content"
 msgstr "Salti al la enhavo"
 
+msgid "Someone"
+msgstr "Iu"
+
 msgid "Status"
 msgstr "Stato"
 
@@ -534,8 +675,8 @@ msgstr "Teksto (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "La amendo celas version, kiu ne plu estas la aktuala."
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "La artikolo ŝanĝiĝis post la verkado de ĉi tiu amendo: ĝia aŭtoro devas ĝisdatigi ĝin laŭ la nuna teksto antaŭ ol la debato daŭros."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "La artikolo ŝanĝiĝis post la verkado de ĉi tiu amendo (la versio %(number)s nun validas): ĝia aŭtoro devas ĝisdatigi ĝin al la nuna teksto antaŭ ol la debato daŭros."
 
 msgid "The article would be removed from the declaration."
 msgstr "La artikolo estus forigita el la deklaro."
@@ -548,8 +689,59 @@ msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "La ĉeno estas sendifekta: %(counter)s ero kontrolita."
 msgstr[1] "La ĉeno estas sendifekta: %(counter)s eroj kontrolitaj."
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "La komitato adoptis la amendon %(amendment)s (%(approvals)s por, %(rejections)s kontraŭ); %(actor)s publikigis la motivitan respondon."
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "La komitato arbitraciis la reformulon %(reformulation)s (%(approvals)s el %(votes)s voĉoj por)."
+
 msgid "The committee did not approve the masking."
 msgstr "La komitato ne aprobis la kaŝon."
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "La komitato kaŝis kontribuon (%(approvals)s el %(votes)s voĉoj por). Kialo: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "La komitato kaŝis la amendon %(id)s (%(approvals)s el %(votes)s voĉoj por). Kialo: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "La komitato kaŝis la argumenton %(id)s (%(approvals)s el %(votes)s voĉoj por). Kialo: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "La komitato kaŝis la reformulon %(id)s (%(approvals)s el %(votes)s voĉoj por). Kialo: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "La komitato kaŝis la transskribon %(id)s (%(approvals)s el %(votes)s voĉoj por). Kialo: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "La komitato malakceptis la reformulon %(reformulation)s: ĝi ne estas fidela (%(approvals)s el %(votes)s voĉoj por)."
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "La komitato malakceptis la amendon %(amendment)s (%(approvals)s por, %(rejections)s kontraŭ); %(actor)s publikigis la motivitan respondon."
+
+msgid "The committee rejected this amendment."
+msgstr "La komitato malakceptis ĉi tiun amendon."
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "La komitato malakceptis ĉi tiun amendon. Ĝia motivo: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "La komitata ekzameno de la amendo %(amendment)s fermiĝis sen decido."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "La komitata ekzameno de la amendo %(amendment)s fermiĝis sen decido: alia amendo ŝanĝis la artikolon unue, do ĉi tiu devas esti ĝisdatigita."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "La komitata ekzameno de la amendo %(amendment)s fermiĝis sen decido: ĝia aŭtoro retiris ĝin."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "La komitata ekzameno de la amendo %(amendment)s fermiĝis sen decido: la artikolo ŝanĝiĝis post la verkado de la amendo, do ĝi devas esti ĝisdatigita."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "La komitata ekzameno de la amendo %(amendment)s fermiĝis sen decido: la komitato kaŝis la amendon."
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "La komitato agnoskis la reformulon %(reformulation)s kiel fidelan (%(approvals)s el %(votes)s voĉoj por)."
 
 msgid "The contested text belongs to another amendment."
 msgstr "La kontestata teksto apartenas al alia amendo."
@@ -698,6 +890,12 @@ msgstr "Voĉdonoj"
 msgid "Where the contributions sit"
 msgstr "Kie troviĝas la kontribuoj"
 
+msgid "Why this article"
+msgstr "Kial ĉi tiu artikolo"
+
+msgid "Why this change"
+msgstr "Kial ĉi tiu ŝanĝo"
+
 msgid "Withdraw"
 msgstr "Retiri"
 
@@ -805,6 +1003,9 @@ msgstr "nuligita de la komitato"
 
 msgid "pending"
 msgstr "atendata"
+
+msgid "proposal and debate"
+msgstr "propono kaj debato"
 
 msgid "recognised reformulation between two positions"
 msgstr "agnoskita reformulo inter du pozicioj"

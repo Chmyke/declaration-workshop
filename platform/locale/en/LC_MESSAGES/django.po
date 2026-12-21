@@ -7,10 +7,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr ""
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr ""
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr ""
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s changed their declared position."
+msgstr ""
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr ""
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr ""
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr ""
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr ""
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr ""
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr ""
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr ""
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr ""
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr ""
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr ""
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr ""
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr ""
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr ""
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr ""
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "%(handle)s: against"
+msgstr ""
+
+msgid "%(handle)s: for"
+msgstr ""
+
+msgid "%(text)s (in the original language)"
+msgstr ""
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr ""
+
+msgid "(in the original language)"
+msgstr ""
 
 msgid "+%(n)s more"
 msgstr ""
@@ -96,10 +192,19 @@ msgstr ""
 msgid "Adopted"
 msgstr ""
 
+msgid "Adopted by the committee"
+msgstr ""
+
 msgid "All states"
 msgstr ""
 
+msgid "Amendment"
+msgstr ""
+
 msgid "Amendment %(pk)s"
+msgstr ""
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
 msgstr ""
 
 msgid "Amendments"
@@ -124,6 +229,9 @@ msgid "An AI account needs a responsible human."
 msgstr ""
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr ""
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
 msgstr ""
 
 msgid "An argument cannot be empty."
@@ -199,6 +307,9 @@ msgid "Committee"
 msgstr ""
 
 msgid "Committee members only."
+msgstr ""
+
+msgid "Committee motivation"
 msgstr ""
 
 msgid "Contests"
@@ -288,6 +399,12 @@ msgstr ""
 msgid "It contests"
 msgstr ""
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr ""
+
+msgid "Its rationale"
+msgstr ""
+
 msgid "Journal"
 msgstr ""
 
@@ -336,6 +453,9 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr ""
+
 msgid "No amendments yet."
 msgstr ""
 
@@ -343,6 +463,9 @@ msgid "No argument yet."
 msgstr ""
 
 msgid "No differences."
+msgstr ""
+
+msgid "No vote recorded."
 msgstr ""
 
 msgid "No votes yet."
@@ -447,7 +570,19 @@ msgstr ""
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr ""
 
+msgid "Recused"
+msgstr ""
+
 msgid "Reformulate before contesting"
+msgstr ""
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr ""
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr ""
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
 msgstr ""
 
 msgid "Reformulation by %(handle)s"
@@ -460,6 +595,9 @@ msgid "Reject"
 msgstr ""
 
 msgid "Rejected"
+msgstr ""
+
+msgid "Rejected by the committee"
 msgstr ""
 
 msgid "Removal of an article"
@@ -519,6 +657,9 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid "Someone"
+msgstr ""
+
 msgid "Status"
 msgstr ""
 
@@ -534,7 +675,7 @@ msgstr ""
 msgid "The amendment targets a version that is no longer current."
 msgstr ""
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
 msgstr ""
 
 msgid "The article would be removed from the declaration."
@@ -548,7 +689,58 @@ msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr ""
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr ""
+
 msgid "The committee did not approve the masking."
+msgstr ""
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr ""
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr ""
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr ""
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr ""
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr ""
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr ""
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr ""
+
+msgid "The committee rejected this amendment."
+msgstr ""
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr ""
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr ""
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr ""
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr ""
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr ""
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr ""
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
 msgstr ""
 
 msgid "The contested text belongs to another amendment."
@@ -698,6 +890,12 @@ msgstr ""
 msgid "Where the contributions sit"
 msgstr ""
 
+msgid "Why this article"
+msgstr ""
+
+msgid "Why this change"
+msgstr ""
+
 msgid "Withdraw"
 msgstr ""
 
@@ -804,6 +1002,9 @@ msgid "overruled by the committee"
 msgstr ""
 
 msgid "pending"
+msgstr ""
+
+msgid "proposal and debate"
 msgstr ""
 
 msgid "recognised reformulation between two positions"

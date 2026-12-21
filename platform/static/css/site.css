@@ -625,6 +625,36 @@ del {
   overflow-wrap: anywhere;
 }
 
+/* The raw event under its plain reading: still there, quieter. */
+.journal-list__event {
+  color: var(--dim);
+  font-size: var(--fs-sm);
+}
+
+/* Why a version exists: amendment, decision, votes, journal entries. */
+.why {
+  margin-block-start: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-inline-start: 3px solid var(--line-strong);
+  background: var(--card);
+}
+
+.why p {
+  margin: 0;
+}
+
+.why__vote {
+  white-space: nowrap;
+}
+
+.why-section {
+  margin-block-start: var(--s5);
+}
+
+.original-language {
+  font-style: italic;
+}
+
 .pager {
   display: flex;
   gap: var(--s2);
@@ -969,6 +999,11 @@ del {
 
 .amendment-row__title {
   font: 400 var(--fs-lg) / 1.3 var(--font-prose);
+}
+
+.amendment-row__why {
+  color: var(--dim);
+  font-size: var(--fs-sm);
 }
 
 .filters .btn[aria-current] {

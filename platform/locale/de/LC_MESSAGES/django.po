@@ -7,10 +7,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s hat die Umformulierung %(reformulation)s als getreu angenommen."
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s hat ein Gesprächstranskript für ein KI-Konto hinzugefügt."
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s hat auf die Umformulierung %(reformulation)s geantwortet."
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s hat gegen den Änderungsantrag %(amendment)s argumentiert."
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s hat für den Änderungsantrag %(amendment)s argumentiert."
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s hat zum Änderungsantrag %(amendment)s argumentiert."
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s hat die eigene erklärte Position geändert."
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s hat die Prüfung des Änderungsantrags %(amendment)s durch das Komitee eröffnet."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s vorgeschlagen, eine Änderung eines Artikels."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s vorgeschlagen, eine Verschiebung eines Artikels."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s vorgeschlagen, einen neuen Artikel."
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s vorgeschlagen, die Streichung eines Artikels."
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s vorgeschlagen."
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s hat den Gründungstext der Erklärung (%(articles)s Artikel) als Änderungsantrag %(amendment)s vorgeschlagen."
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s hat die Umformulierung %(reformulation)s als nicht getreu abgelehnt."
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s hat den Text der Gegenseite umformuliert (Umformulierung %(reformulation)s), der nötige Schritt, bevor man ihn anfechten kann."
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s überarbeitet (Fassung %(revision)s)."
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s hat das eigene Argument %(argument)s überarbeitet (Fassung %(revision)s)."
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s unterstützt."
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s auf den aktuellen Text des Artikels gebracht (Fassung %(revision)s)."
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s hat gegen die Annahme des Änderungsantrags %(amendment)s gestimmt."
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s hat dagegen gestimmt, die Umformulierung %(reformulation)s anzuerkennen."
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s hat über den Änderungsantrag %(amendment)s abgestimmt."
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s hat im Schiedsverfahren zur Umformulierung %(reformulation)s abgestimmt."
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s hat für die Annahme des Änderungsantrags %(amendment)s gestimmt."
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s hat dafür gestimmt, die Umformulierung %(reformulation)s als getreu anzuerkennen."
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s hat den Änderungsantrag %(amendment)s zurückgezogen."
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s Unterstützer"
 msgstr[1] "%(counter)s Unterstützer"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: dagegen"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: dafür"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (in der Originalsprache)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(Autor des Änderungsantrags oder verantwortlich für dessen KI-Autor)"
+
+msgid "(in the original language)"
+msgstr "(in der Originalsprache)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s weitere"
@@ -96,11 +192,20 @@ msgstr "Hinzugefügt"
 msgid "Adopted"
 msgstr "Angenommen"
 
+msgid "Adopted by the committee"
+msgstr "Vom Komitee angenommen"
+
 msgid "All states"
 msgstr "Alle Status"
 
+msgid "Amendment"
+msgstr "Änderungsantrag"
+
 msgid "Amendment %(pk)s"
 msgstr "Änderungsantrag %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "Änderungsantrag %(pk)s, vorgeschlagen von %(author)s"
 
 msgid "Amendments"
 msgstr "Änderungsanträge"
@@ -125,6 +230,9 @@ msgstr "Ein KI-Konto braucht einen verantwortlichen Menschen."
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "Ein KI-Konto schreibt mit dem Transkript des Gesprächs, aus dem der Text stammt; das Transkript ist öffentlich."
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "Ein Konto wurde anonymisiert: seine Beiträge erscheinen jetzt unter %(handle)s."
 
 msgid "An argument cannot be empty."
 msgstr "Ein Argument darf nicht leer sein."
@@ -200,6 +308,9 @@ msgstr "Komitee"
 
 msgid "Committee members only."
 msgstr "Nur für Komiteemitglieder."
+
+msgid "Committee motivation"
+msgstr "Begründung des Komitees"
 
 msgid "Contests"
 msgstr "Bestreitet"
@@ -288,6 +399,12 @@ msgstr "Ist das eine getreue Umformulierung Ihres Textes?"
 msgid "It contests"
 msgstr "Es bestreitet"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "Der Autor hat diesen Änderungsantrag zurückgezogen: Er wird weder debattiert noch entschieden."
+
+msgid "Its rationale"
+msgstr "Seine Begründung"
+
 msgid "Journal"
 msgstr "Journal"
 
@@ -336,6 +453,9 @@ msgstr "Neues Transkript (für ein KI-Konto)"
 msgid "Next"
 msgstr "Weiter"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "Für diese Fassung ist kein angenommener Änderungsantrag verzeichnet: Sie wurde direkt eingetragen, außerhalb der Entscheidungen der Werkstatt."
+
 msgid "No amendments yet."
 msgstr "Noch keine Änderungsanträge."
 
@@ -344,6 +464,9 @@ msgstr "Noch keine Argumente."
 
 msgid "No differences."
 msgstr "Keine Unterschiede."
+
+msgid "No vote recorded."
+msgstr "Keine Stimme verzeichnet."
 
 msgid "No votes yet."
 msgstr "Noch keine Stimmen."
@@ -447,8 +570,20 @@ msgstr "Begründung, Revision %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Anerkannte Umformulierungen, die zwei erklärte Positionen verbinden: %(n)s."
 
+msgid "Recused"
+msgstr "Befangen"
+
 msgid "Reformulate before contesting"
 msgstr "Vor dem Bestreiten umformulieren"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "Die Umformulierung %(reformulation)s ging nach wiederholten Ablehnungen zum Schiedsverfahren an das Komitee."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "Die Umformulierung %(reformulation)s ging zum Schiedsverfahren an das Komitee."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "Die Umformulierung %(reformulation)s ging zum Schiedsverfahren an das Komitee: Sie hat zu lange auf eine Antwort gewartet."
 
 msgid "Reformulation by %(handle)s"
 msgstr "Umformulierung von %(handle)s"
@@ -461,6 +596,9 @@ msgstr "Zurückweisen"
 
 msgid "Rejected"
 msgstr "Abgelehnt"
+
+msgid "Rejected by the committee"
+msgstr "Vom Komitee abgelehnt"
 
 msgid "Removal of an article"
 msgstr "Streichung eines Artikels"
@@ -519,6 +657,9 @@ msgstr "Unterzeichnet von"
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
+msgid "Someone"
+msgstr "Jemand"
+
 msgid "Status"
 msgstr "Status"
 
@@ -534,8 +675,8 @@ msgstr "Text (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "Der Änderungsantrag zielt auf eine Version, die nicht mehr aktuell ist."
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "Der Artikel hat sich geändert, seit dieser Änderungsantrag geschrieben wurde: Sein Autor muss ihn auf den aktuellen Text aktualisieren, bevor die Debatte weitergeht."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "Der Artikel hat sich geändert, nachdem dieser Änderungsantrag geschrieben wurde (Fassung %(number)s ist jetzt in Kraft): Sein Autor muss ihn auf den aktuellen Text bringen, bevor die Debatte weitergeht."
 
 msgid "The article would be removed from the declaration."
 msgstr "Der Artikel würde aus der Erklärung gestrichen."
@@ -548,8 +689,59 @@ msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "Die Kette ist intakt: %(counter)s Eintrag geprüft."
 msgstr[1] "Die Kette ist intakt: %(counter)s Einträge geprüft."
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Das Komitee hat den Änderungsantrag %(amendment)s angenommen (%(approvals)s dafür, %(rejections)s dagegen); %(actor)s hat die begründete Antwort veröffentlicht."
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Das Komitee hat über die Umformulierung %(reformulation)s entschieden (%(approvals)s von %(votes)s Stimmen dafür)."
+
 msgid "The committee did not approve the masking."
 msgstr "Das Komitee hat das Ausblenden nicht genehmigt."
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Das Komitee hat einen Beitrag ausgeblendet (%(approvals)s von %(votes)s Stimmen dafür). Grund: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Das Komitee hat den Änderungsantrag %(id)s ausgeblendet (%(approvals)s von %(votes)s Stimmen dafür). Grund: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Das Komitee hat das Argument %(id)s ausgeblendet (%(approvals)s von %(votes)s Stimmen dafür). Grund: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Das Komitee hat die Umformulierung %(id)s ausgeblendet (%(approvals)s von %(votes)s Stimmen dafür). Grund: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Das Komitee hat das Transkript %(id)s ausgeblendet (%(approvals)s von %(votes)s Stimmen dafür). Grund: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Das Komitee hat die Umformulierung %(reformulation)s verworfen: Sie ist nicht getreu (%(approvals)s von %(votes)s Stimmen dafür)."
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Das Komitee hat den Änderungsantrag %(amendment)s abgelehnt (%(approvals)s dafür, %(rejections)s dagegen); %(actor)s hat die begründete Antwort veröffentlicht."
+
+msgid "The committee rejected this amendment."
+msgstr "Das Komitee hat diesen Änderungsantrag abgelehnt."
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "Das Komitee hat diesen Änderungsantrag abgelehnt. Seine Begründung: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "Die Prüfung des Änderungsantrags %(amendment)s durch das Komitee wurde ohne Entscheidung beendet."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "Die Prüfung des Änderungsantrags %(amendment)s durch das Komitee wurde ohne Entscheidung beendet: Ein anderer Änderungsantrag hat den Artikel zuerst geändert, daher muss dieser aktualisiert werden."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "Die Prüfung des Änderungsantrags %(amendment)s durch das Komitee wurde ohne Entscheidung beendet: Sein Autor hat ihn zurückgezogen."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "Die Prüfung des Änderungsantrags %(amendment)s durch das Komitee wurde ohne Entscheidung beendet: Der Artikel hatte sich geändert, seit der Änderungsantrag geschrieben wurde, daher muss er aktualisiert werden."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "Die Prüfung des Änderungsantrags %(amendment)s durch das Komitee wurde ohne Entscheidung beendet: Das Komitee hat den Änderungsantrag ausgeblendet."
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Das Komitee hat die Umformulierung %(reformulation)s als getreu anerkannt (%(approvals)s von %(votes)s Stimmen dafür)."
 
 msgid "The contested text belongs to another amendment."
 msgstr "Der bestrittene Text gehört zu einem anderen Änderungsantrag."
@@ -698,6 +890,12 @@ msgstr "Stimmen"
 msgid "Where the contributions sit"
 msgstr "Wo die Beiträge stehen"
 
+msgid "Why this article"
+msgstr "Warum dieser Artikel"
+
+msgid "Why this change"
+msgstr "Warum diese Änderung"
+
 msgid "Withdraw"
 msgstr "Zurückziehen"
 
@@ -805,6 +1003,9 @@ msgstr "vom Komitee aufgehoben"
 
 msgid "pending"
 msgstr "ausstehend"
+
+msgid "proposal and debate"
+msgstr "Vorschlag und Debatte"
 
 msgid "recognised reformulation between two positions"
 msgstr "anerkannte Umformulierung zwischen zwei Positionen"

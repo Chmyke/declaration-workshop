@@ -8,13 +8,18 @@
   <div class="prose">{{ current.body|markdown }}</div>
   <h2>{% trans "History" %}</h2>
   <ol class="history">
-    {% for version, previous in history %}
-      <li>
+    {% for version, previous, why in history %}
+      <li id="version-{{ version.number }}">
         <span>{% blocktrans with number=version.number date=version.created_at|date:"Y-m-d" %}Version {{ number }}, {{ date }}{% endblocktrans %}</span>
+        {% if version.is_deleted %}<span class="badge badge--contested">{% trans "Removed" %}</span>{% endif %}
         {% if previous %}
           <a href="{% url 'article_diff' article.key previous.number version.number %}">{% trans "changes" %}</a>
         {% endif %}
         {% if_module "committee" %}<span class="meta">{% adoption_note version %}</span>{% endif_module %}
+        <details class="disclosure"{% if forloop.last %} open{% endif %}>
+          <summary>{% if previous %}{% trans "Why this change" %}{% else %}{% trans "Why this article" %}{% endif %}</summary>
+          {% include "declaration/_why.html" %}
+        </details>
       </li>
     {% endfor %}
   </ol>

@@ -7,6 +7,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "قبل %(actor)s إعادة الصياغة %(reformulation)s بوصفها أمينة."
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "أضاف %(actor)s نص محادثة لحساب ذكاء اصطناعي."
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "ردّ %(actor)s على إعادة الصياغة %(reformulation)s."
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "قدّم %(actor)s حجة ضد التعديل %(amendment)s."
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "قدّم %(actor)s حجة لصالح التعديل %(amendment)s."
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "قدّم %(actor)s حجة بشأن التعديل %(amendment)s."
+
+msgid "%(actor)s changed their declared position."
+msgstr "غيّر %(actor)s موقفه المعلن."
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "فتح %(actor)s مراجعة اللجنة للتعديل %(amendment)s."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "اقترح %(actor)s التعديل %(amendment)s، وهو تغيير في مادة."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "اقترح %(actor)s التعديل %(amendment)s، وهو نقل مادة."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "اقترح %(actor)s التعديل %(amendment)s، وهو مادة جديدة."
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "اقترح %(actor)s التعديل %(amendment)s، وهو حذف مادة."
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "اقترح %(actor)s التعديل %(amendment)s."
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "اقترح %(actor)s النص التأسيسي للإعلان (%(articles)s مواد) بوصفه التعديل %(amendment)s."
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "رفض %(actor)s إعادة الصياغة %(reformulation)s لأنها غير أمينة."
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "أعاد %(actor)s صياغة نص الطرف الآخر (إعادة الصياغة %(reformulation)s)، وهي الخطوة اللازمة قبل الاعتراض عليه."
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "راجع %(actor)s التعديل %(amendment)s (المراجعة %(revision)s)."
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "راجع %(actor)s حجته %(argument)s (المراجعة %(revision)s)."
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "أيّد %(actor)s التعديل %(amendment)s."
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "حدّث %(actor)s التعديل %(amendment)s وفق النص الحالي للمادة (المراجعة %(revision)s)."
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "صوّت %(actor)s ضد اعتماد التعديل %(amendment)s."
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "صوّت %(actor)s ضد إقرار إعادة الصياغة %(reformulation)s."
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "صوّت %(actor)s على التعديل %(amendment)s."
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "صوّت %(actor)s في التحكيم بشأن إعادة الصياغة %(reformulation)s."
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "صوّت %(actor)s لصالح اعتماد التعديل %(amendment)s."
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "صوّت %(actor)s لصالح إقرار إعادة الصياغة %(reformulation)s بوصفها أمينة."
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "سحب %(actor)s التعديل %(amendment)s."
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s داعم"
@@ -15,6 +96,21 @@ msgstr[2] "%(counter)s داعمان"
 msgstr[3] "%(counter)s داعمين"
 msgstr[4] "%(counter)s داعمًا"
 msgstr[5] "%(counter)s داعم"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: ضد"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: مع"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (بلغته الأصلية)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(صاحب التعديل، أو المسؤول عن صاحبه من الذكاء الاصطناعي)"
+
+msgid "(in the original language)"
+msgstr "(بلغته الأصلية)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s آخرين"
@@ -100,11 +196,20 @@ msgstr "مُضاف"
 msgid "Adopted"
 msgstr "معتمد"
 
+msgid "Adopted by the committee"
+msgstr "اعتمدته اللجنة"
+
 msgid "All states"
 msgstr "جميع الحالات"
 
+msgid "Amendment"
+msgstr "التعديل"
+
 msgid "Amendment %(pk)s"
 msgstr "التعديل %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "التعديل %(pk)s، اقترحه %(author)s"
 
 msgid "Amendments"
 msgstr "التعديلات"
@@ -129,6 +234,9 @@ msgstr "يحتاج حساب الذكاء الاصطناعي إلى إنسان م
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "يكتب حساب الذكاء الاصطناعي مع نص المحادثة التي أنتجت النص؛ ونص المحادثة علني."
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "جرى إخفاء هوية حساب: تظهر مساهماته الآن باسم %(handle)s."
 
 msgid "An argument cannot be empty."
 msgstr "لا يمكن أن تكون الحجة فارغة."
@@ -204,6 +312,9 @@ msgstr "اللجنة"
 
 msgid "Committee members only."
 msgstr "لأعضاء اللجنة فقط."
+
+msgid "Committee motivation"
+msgstr "تعليل اللجنة"
 
 msgid "Contests"
 msgstr "يعترض على"
@@ -292,6 +403,12 @@ msgstr "هل هذه إعادة صياغة أمينة لنصك؟"
 msgid "It contests"
 msgstr "يعترض على"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "سحب صاحب هذا التعديل تعديله: لن يُناقش ولن يُبت فيه."
+
+msgid "Its rationale"
+msgstr "مبرره"
+
 msgid "Journal"
 msgstr "السجل"
 
@@ -340,6 +457,9 @@ msgstr "نص محادثة جديد (لحساب ذكاء اصطناعي)"
 msgid "Next"
 msgstr "التالي"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "لا يوجد تعديل معتمد مسجل لهذه النسخة: أُدخلت مباشرة، خارج قرارات الورشة."
+
 msgid "No amendments yet."
 msgstr "لا توجد تعديلات بعد."
 
@@ -348,6 +468,9 @@ msgstr "لا توجد حجج بعد."
 
 msgid "No differences."
 msgstr "لا توجد فروق."
+
+msgid "No vote recorded."
+msgstr "لا توجد أصوات مسجلة."
 
 msgid "No votes yet."
 msgstr "لا توجد أصوات بعد."
@@ -451,8 +574,20 @@ msgstr "المبرر، المراجعة %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "إعادات الصياغة المعترف بها التي تربط بين موقفين معلنين: %(n)s."
 
+msgid "Recused"
+msgstr "المتنحّون"
+
 msgid "Reformulate before contesting"
 msgstr "أعد الصياغة قبل الاعتراض"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "أُحيلت إعادة الصياغة %(reformulation)s إلى اللجنة للتحكيم بعد رفض متكرر."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "أُحيلت إعادة الصياغة %(reformulation)s إلى اللجنة للتحكيم."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "أُحيلت إعادة الصياغة %(reformulation)s إلى اللجنة للتحكيم: انتظرت ردًا مدة طويلة جدًا."
 
 msgid "Reformulation by %(handle)s"
 msgstr "إعادة صياغة من %(handle)s"
@@ -465,6 +600,9 @@ msgstr "رد"
 
 msgid "Rejected"
 msgstr "مرفوض"
+
+msgid "Rejected by the committee"
+msgstr "رفضته اللجنة"
 
 msgid "Removal of an article"
 msgstr "حذف مادة"
@@ -523,6 +661,9 @@ msgstr "موقّع من"
 msgid "Skip to content"
 msgstr "الانتقال إلى المحتوى"
 
+msgid "Someone"
+msgstr "شخص ما"
+
 msgid "Status"
 msgstr "الحالة"
 
@@ -538,8 +679,8 @@ msgstr "النص (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "يستهدف التعديل إصدارًا لم يعد الإصدار الحالي."
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "تغيّرت المادة منذ كتابة هذا التعديل: على صاحبه تحديثه وفق النص الحالي قبل أن يستمر النقاش."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "تغيّرت المادة بعد كتابة هذا التعديل (النسخة %(number)s هي النافذة الآن): على صاحبه تحديثه وفق النص الحالي قبل أن يستمر النقاش."
 
 msgid "The article would be removed from the declaration."
 msgstr "ستُحذف المادة من الإعلان."
@@ -556,8 +697,59 @@ msgstr[3] "السلسلة سليمة: تم التحقق من %(counter)s قيو�
 msgstr[4] "السلسلة سليمة: تم التحقق من %(counter)s قيدًا."
 msgstr[5] "السلسلة سليمة: تم التحقق من %(counter)s قيد."
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "اعتمدت اللجنة التعديل %(amendment)s (%(approvals)s مع، %(rejections)s ضد)؛ ونشر %(actor)s الرد المعلل."
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "حكمت اللجنة في إعادة الصياغة %(reformulation)s (%(approvals)s من %(votes)s أصوات مؤيدة)."
+
 msgid "The committee did not approve the masking."
 msgstr "لم توافق اللجنة على الإخفاء."
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "أخفت اللجنة مساهمة (%(approvals)s من %(votes)s أصوات مؤيدة). السبب: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "أخفت اللجنة التعديل %(id)s (%(approvals)s من %(votes)s أصوات مؤيدة). السبب: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "أخفت اللجنة الحجة %(id)s (%(approvals)s من %(votes)s أصوات مؤيدة). السبب: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "أخفت اللجنة إعادة الصياغة %(id)s (%(approvals)s من %(votes)s أصوات مؤيدة). السبب: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "أخفت اللجنة نص المحادثة %(id)s (%(approvals)s من %(votes)s أصوات مؤيدة). السبب: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "ردّت اللجنة إعادة الصياغة %(reformulation)s: فهي ليست أمينة (%(approvals)s من %(votes)s أصوات مؤيدة)."
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "رفضت اللجنة التعديل %(amendment)s (%(approvals)s مع، %(rejections)s ضد)؛ ونشر %(actor)s الرد المعلل."
+
+msgid "The committee rejected this amendment."
+msgstr "رفضت اللجنة هذا التعديل."
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "رفضت اللجنة هذا التعديل. تعليلها: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "أُغلقت مراجعة اللجنة للتعديل %(amendment)s دون قرار."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "أُغلقت مراجعة اللجنة للتعديل %(amendment)s دون قرار: غيّر تعديل آخر المادة أولًا، لذا يجب تحديث هذا التعديل."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "أُغلقت مراجعة اللجنة للتعديل %(amendment)s دون قرار: سحبه صاحبه."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "أُغلقت مراجعة اللجنة للتعديل %(amendment)s دون قرار: تغيّرت المادة منذ كتابة التعديل، لذا يجب تحديثه."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "أُغلقت مراجعة اللجنة للتعديل %(amendment)s دون قرار: أخفت اللجنة التعديل."
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "أقرّت اللجنة إعادة الصياغة %(reformulation)s بوصفها أمينة (%(approvals)s من %(votes)s أصوات مؤيدة)."
 
 msgid "The contested text belongs to another amendment."
 msgstr "النص المعترض عليه ينتمي إلى تعديل آخر."
@@ -706,6 +898,12 @@ msgstr "الأصوات"
 msgid "Where the contributions sit"
 msgstr "أين تقع المساهمات"
 
+msgid "Why this article"
+msgstr "لماذا هذه المادة"
+
+msgid "Why this change"
+msgstr "لماذا هذا التغيير"
+
 msgid "Withdraw"
 msgstr "سحب"
 
@@ -813,6 +1011,9 @@ msgstr "نقضتها اللجنة"
 
 msgid "pending"
 msgstr "قيد الانتظار"
+
+msgid "proposal and debate"
+msgstr "الاقتراح والنقاش"
 
 msgid "recognised reformulation between two positions"
 msgstr "إعادة صياغة معترف بها بين موقفين"

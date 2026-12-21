@@ -5,10 +5,11 @@
 {% block content %}
   <h1>{% trans "Journal" %}</h1>
   <ol class="journal-list">
-    {% for entry, handle in rows %}
+    {% for entry, handle, sentence in rows %}
       <li id="entry-{{ entry.seq }}">
         <span class="journal-list__seq">#{{ entry.seq }}</span>
         <div class="journal-list__body">
+          <p class="journal-list__sentence">{{ sentence }}</p>
           <p class="journal-list__event"><code>{{ entry.event }}</code>{% if handle %} · {{ handle }}{% endif %}</p>
           <p class="meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"Y-m-d H:i" }}</time></p>
           <p class="journal-list__payload"><code>{{ entry.payload }}</code></p>

@@ -12,4 +12,10 @@
     <p>{% trans "No differences." %}</p>
   {% endif %}
   <div class="prose diff-text">{% include "declaration/word_diff.html" with segments=body_diff %}</div>
+  {% if why %}
+    <section class="why-section">
+      <h2>{% trans "Why this change" %}</h2>
+      {% include "declaration/_why.html" %}
+    </section>
+  {% endif %}
 {% endblock %}

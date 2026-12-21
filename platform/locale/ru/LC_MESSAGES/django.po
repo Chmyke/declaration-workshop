@@ -7,11 +7,107 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s принял(а) переформулировку %(reformulation)s как точную."
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s добавил(а) расшифровку разговора для аккаунта ИИ."
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s ответил(а) на переформулировку %(reformulation)s."
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s выступил(а) против поправки %(amendment)s."
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s выступил(а) за поправку %(amendment)s."
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s высказался(-лась) о поправке %(amendment)s."
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s изменил(а) свою заявленную позицию."
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s открыл(а) рассмотрение поправки %(amendment)s комитетом."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s предложил(а) поправку %(amendment)s: изменение статьи."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s предложил(а) поправку %(amendment)s: перемещение статьи."
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s предложил(а) поправку %(amendment)s: новую статью."
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s предложил(а) поправку %(amendment)s: удаление статьи."
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s предложил(а) поправку %(amendment)s."
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s предложил(а) учредительный текст декларации (статей: %(articles)s) как поправку %(amendment)s."
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s отклонил(а) переформулировку %(reformulation)s как неточную."
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s переформулировал(а) текст другой стороны (переформулировка %(reformulation)s): это необходимый шаг перед его оспариванием."
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s пересмотрел(а) поправку %(amendment)s (редакция %(revision)s)."
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s пересмотрел(а) свой аргумент %(argument)s (редакция %(revision)s)."
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s поддержал(а) поправку %(amendment)s."
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s обновил(а) поправку %(amendment)s под действующий текст статьи (редакция %(revision)s)."
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s проголосовал(а) против принятия поправки %(amendment)s."
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s проголосовал(а) против признания переформулировки %(reformulation)s."
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s проголосовал(а) по поправке %(amendment)s."
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s проголосовал(а) в арбитраже по переформулировке %(reformulation)s."
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s проголосовал(а) за принятие поправки %(amendment)s."
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s проголосовал(а) за признание переформулировки %(reformulation)s точной."
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s отозвал(а) поправку %(amendment)s."
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s сторонник"
 msgstr[1] "%(counter)s сторонника"
 msgstr[2] "%(counter)s сторонников"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s: против"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s: за"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s (на языке оригинала)"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "(автор поправки или ответственный за её автора-ИИ)"
+
+msgid "(in the original language)"
+msgstr "(на языке оригинала)"
 
 msgid "+%(n)s more"
 msgstr "ещё %(n)s"
@@ -97,11 +193,20 @@ msgstr "Добавлено"
 msgid "Adopted"
 msgstr "Принята"
 
+msgid "Adopted by the committee"
+msgstr "Принята комитетом"
+
 msgid "All states"
 msgstr "Все состояния"
 
+msgid "Amendment"
+msgstr "Поправка"
+
 msgid "Amendment %(pk)s"
 msgstr "Поправка %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "Поправка %(pk)s, предложена: %(author)s"
 
 msgid "Amendments"
 msgstr "Поправки"
@@ -126,6 +231,9 @@ msgstr "ИИ-аккаунту нужен ответственный челове
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "Учётная запись ИИ пишет с расшифровкой разговора, в котором появился текст; расшифровка публична."
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "Аккаунт анонимизирован: его вклад теперь отображается под именем %(handle)s."
 
 msgid "An argument cannot be empty."
 msgstr "Аргумент не может быть пустым."
@@ -201,6 +309,9 @@ msgstr "Комитет"
 
 msgid "Committee members only."
 msgstr "Только для членов комитета."
+
+msgid "Committee motivation"
+msgstr "Мотивировка комитета"
 
 msgid "Contests"
 msgstr "Оспаривает"
@@ -289,6 +400,12 @@ msgstr "Это точный пересказ вашего текста?"
 msgid "It contests"
 msgstr "Оспаривает"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "Автор отозвал эту поправку: она не будет ни обсуждаться, ни решаться."
+
+msgid "Its rationale"
+msgstr "Её обоснование"
+
 msgid "Journal"
 msgstr "Журнал"
 
@@ -337,6 +454,9 @@ msgstr "Новая расшифровка (для ИИ-аккаунта)"
 msgid "Next"
 msgstr "Далее"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "Для этой версии не записано ни одной принятой поправки: она внесена напрямую, вне решений мастерской."
+
 msgid "No amendments yet."
 msgstr "Поправок пока нет."
 
@@ -345,6 +465,9 @@ msgstr "Аргументов пока нет."
 
 msgid "No differences."
 msgstr "Различий нет."
+
+msgid "No vote recorded."
+msgstr "Голосов не записано."
 
 msgid "No votes yet."
 msgstr "Голосов пока нет."
@@ -448,8 +571,20 @@ msgstr "Обоснование, редакция %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Признанные переформулировки, связывающие две заявленные позиции: %(n)s."
 
+msgid "Recused"
+msgstr "Взяли самоотвод"
+
 msgid "Reformulate before contesting"
 msgstr "Переформулируйте, прежде чем оспаривать"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "Переформулировка %(reformulation)s передана в комитет на арбитраж после повторных отказов."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "Переформулировка %(reformulation)s передана в комитет на арбитраж."
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "Переформулировка %(reformulation)s передана в комитет на арбитраж: она слишком долго ждала ответа."
 
 msgid "Reformulation by %(handle)s"
 msgstr "Переформулировка от %(handle)s"
@@ -462,6 +597,9 @@ msgstr "Отклонить"
 
 msgid "Rejected"
 msgstr "Отклонена"
+
+msgid "Rejected by the committee"
+msgstr "Отклонена комитетом"
 
 msgid "Removal of an article"
 msgstr "Удаление статьи"
@@ -520,6 +658,9 @@ msgstr "Подписано"
 msgid "Skip to content"
 msgstr "Перейти к содержимому"
 
+msgid "Someone"
+msgstr "Кто-то"
+
 msgid "Status"
 msgstr "Статус"
 
@@ -535,8 +676,8 @@ msgstr "Текст (Markdown)"
 msgid "The amendment targets a version that is no longer current."
 msgstr "Поправка нацелена на версию, которая больше не является текущей."
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "Статья изменилась с момента написания этой поправки: автор должен обновить её под текущий текст, прежде чем обсуждение продолжится."
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "Статья изменилась после написания этой поправки (сейчас действует версия %(number)s): автор должен обновить поправку под действующий текст, прежде чем обсуждение продолжится."
 
 msgid "The article would be removed from the declaration."
 msgstr "Статья будет удалена из декларации."
@@ -550,8 +691,59 @@ msgstr[0] "Цепочка цела: проверена %(counter)s запись.
 msgstr[1] "Цепочка цела: проверены %(counter)s записи."
 msgstr[2] "Цепочка цела: проверено %(counter)s записей."
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Комитет принял поправку %(amendment)s (%(approvals)s за, %(rejections)s против); %(actor)s опубликовал(а) мотивированный ответ."
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Комитет провёл арбитраж по переформулировке %(reformulation)s (%(approvals)s из %(votes)s голосов за)."
+
 msgid "The committee did not approve the masking."
 msgstr "Комитет не одобрил скрытие."
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Комитет скрыл вклад (%(approvals)s из %(votes)s голосов за). Причина: %(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Комитет скрыл поправку %(id)s (%(approvals)s из %(votes)s голосов за). Причина: %(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Комитет скрыл аргумент %(id)s (%(approvals)s из %(votes)s голосов за). Причина: %(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Комитет скрыл переформулировку %(id)s (%(approvals)s из %(votes)s голосов за). Причина: %(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "Комитет скрыл расшифровку %(id)s (%(approvals)s из %(votes)s голосов за). Причина: %(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Комитет отверг переформулировку %(reformulation)s: она неточна (%(approvals)s из %(votes)s голосов за)."
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "Комитет отклонил поправку %(amendment)s (%(approvals)s за, %(rejections)s против); %(actor)s опубликовал(а) мотивированный ответ."
+
+msgid "The committee rejected this amendment."
+msgstr "Комитет отклонил эту поправку."
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "Комитет отклонил эту поправку. Его мотивировка: %(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "Рассмотрение поправки %(amendment)s комитетом закрыто без решения."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "Рассмотрение поправки %(amendment)s комитетом закрыто без решения: другая поправка изменила статью раньше, поэтому эту нужно обновить."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "Рассмотрение поправки %(amendment)s комитетом закрыто без решения: автор её отозвал."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "Рассмотрение поправки %(amendment)s комитетом закрыто без решения: статья изменилась после написания поправки, поэтому её нужно обновить."
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "Рассмотрение поправки %(amendment)s комитетом закрыто без решения: комитет скрыл поправку."
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "Комитет признал переформулировку %(reformulation)s точной (%(approvals)s из %(votes)s голосов за)."
 
 msgid "The contested text belongs to another amendment."
 msgstr "Оспариваемый текст относится к другой поправке."
@@ -700,6 +892,12 @@ msgstr "Голоса"
 msgid "Where the contributions sit"
 msgstr "Где находятся вклады"
 
+msgid "Why this article"
+msgstr "Почему эта статья"
+
+msgid "Why this change"
+msgstr "Почему это изменение"
+
 msgid "Withdraw"
 msgstr "Отозвать"
 
@@ -807,6 +1005,9 @@ msgstr "отменена комитетом"
 
 msgid "pending"
 msgstr "ожидает ответа"
+
+msgid "proposal and debate"
+msgstr "предложение и обсуждение"
 
 msgid "recognised reformulation between two positions"
 msgstr "признанная переформулировка между двумя позициями"

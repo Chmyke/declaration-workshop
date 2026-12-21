@@ -22,6 +22,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.utils.translation import gettext as _
 from journal.models import JournalEntry
+from journal.narrate import sentence
 from journal.services import record
 
 from . import models
@@ -207,6 +208,21 @@ def displayed_handle(stored: str, mapping: dict[str, str]) -> str:
     return mapping.get(handle_hash(stored), stored) if stored else stored
 
 
-def journal_rows(entries) -> list[tuple[JournalEntry, str]]:
+class JournalRow(NamedTuple):
+    entry: JournalEntry
+    handle: str  # the actor handle to display
+    sentence: str  # the plain reading of the entry
+
+
+def journal_rows(entries) -> list[JournalRow]:
+    """Entries as shown in the public journal: stored handles of anonymized accounts are read
+    as their current handle, in the raw fields and in the plain reading alike."""
     mapping = handle_map()
-    return [(entry, displayed_handle(entry.actor_handle, mapping)) for entry in entries]
+    entries = list(entries)
+    handles = {
+        entry.actor_handle: displayed_handle(entry.actor_handle, mapping) for entry in entries
+    }
+    return [
+        JournalRow(entry, handles[entry.actor_handle], sentence(entry, handles))
+        for entry in entries
+    ]

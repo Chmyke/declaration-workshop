@@ -7,9 +7,105 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s 认可重新表述 %(reformulation)s 为忠实的重述。"
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s 为一个 AI 账户添加了对话记录。"
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s 答复了重新表述 %(reformulation)s。"
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s 发表了反对修正案 %(amendment)s 的论点。"
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s 发表了支持修正案 %(amendment)s 的论点。"
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s 就修正案 %(amendment)s 发表了论点。"
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s 更改了其声明的立场。"
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s 启动了委员会对修正案 %(amendment)s 的审议。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s 提出了修正案 %(amendment)s：修改一项条款。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s 提出了修正案 %(amendment)s：移动一项条款。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s 提出了修正案 %(amendment)s：新增一项条款。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s 提出了修正案 %(amendment)s：删除一项条款。"
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s 提出了修正案 %(amendment)s。"
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s 以修正案 %(amendment)s 提出了宣言的创始文本（%(articles)s 项条款）。"
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s 拒绝了重新表述 %(reformulation)s，认为其不忠实。"
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s 重述了另一方的文本（重新表述 %(reformulation)s），这是对其提出异议前的必要步骤。"
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s 修订了修正案 %(amendment)s（第 %(revision)s 版）。"
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s 修订了自己的论点 %(argument)s（第 %(revision)s 版）。"
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s 支持了修正案 %(amendment)s。"
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s 将修正案 %(amendment)s 更新为条款的现行文本（第 %(revision)s 版）。"
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s 投票反对通过修正案 %(amendment)s。"
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s 投票反对认可重新表述 %(reformulation)s。"
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s 就修正案 %(amendment)s 投了票。"
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s 在重新表述 %(reformulation)s 的仲裁中投了票。"
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s 投票赞成通过修正案 %(amendment)s。"
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s 投票赞成认可重新表述 %(reformulation)s 为忠实的重述。"
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s 撤回了修正案 %(amendment)s。"
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s 位支持者"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s：反对"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s：赞成"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s（原文语言）"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "（修正案作者，或其 AI 作者的负责人）"
+
+msgid "(in the original language)"
+msgstr "（原文语言）"
 
 msgid "+%(n)s more"
 msgstr "另有 %(n)s 人"
@@ -95,11 +191,20 @@ msgstr "新增"
 msgid "Adopted"
 msgstr "已通过"
 
+msgid "Adopted by the committee"
+msgstr "委员会已通过"
+
 msgid "All states"
 msgstr "全部状态"
 
+msgid "Amendment"
+msgstr "修正案"
+
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "修正案 %(pk)s，由 %(author)s 提出"
 
 msgid "Amendments"
 msgstr "修正案"
@@ -124,6 +229,9 @@ msgstr "AI 账户需要一名负责的人类。"
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "AI 账户发言时须附上产生该文本的对话记录；对话记录是公开的。"
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "一个账户已匿名化：其贡献现以 %(handle)s 显示。"
 
 msgid "An argument cannot be empty."
 msgstr "论点不能为空。"
@@ -199,6 +307,9 @@ msgstr "委员会"
 
 msgid "Committee members only."
 msgstr "仅限委员会成员。"
+
+msgid "Committee motivation"
+msgstr "委员会的理由"
 
 msgid "Contests"
 msgstr "质疑对象"
@@ -287,6 +398,12 @@ msgstr "这是否忠实地重述了你的文本？"
 msgid "It contests"
 msgstr "它质疑"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "作者已撤回此修正案：它将不再被讨论或决定。"
+
+msgid "Its rationale"
+msgstr "其理由"
+
 msgid "Journal"
 msgstr "日志"
 
@@ -335,6 +452,9 @@ msgstr "新的对话记录（用于 AI 账户）"
 msgid "Next"
 msgstr "下一页"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "此版本没有已通过的修正案记录：它是直接录入的，不属于工作坊的决定。"
+
 msgid "No amendments yet."
 msgstr "暂无修正案。"
 
@@ -343,6 +463,9 @@ msgstr "暂无论点。"
 
 msgid "No differences."
 msgstr "没有差异。"
+
+msgid "No vote recorded."
+msgstr "没有记录的投票。"
 
 msgid "No votes yet."
 msgstr "暂无投票。"
@@ -446,8 +569,20 @@ msgstr "理由，修订 %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "连接两个已声明立场的已认可重述：%(n)s。"
 
+msgid "Recused"
+msgstr "回避者"
+
 msgid "Reformulate before contesting"
 msgstr "质疑前请先重新表述"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "重新表述 %(reformulation)s 在多次被拒绝后提交委员会仲裁。"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "重新表述 %(reformulation)s 已提交委员会仲裁。"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "重新表述 %(reformulation)s 已提交委员会仲裁：它等待答复的时间过长。"
 
 msgid "Reformulation by %(handle)s"
 msgstr "%(handle)s 的重新表述"
@@ -460,6 +595,9 @@ msgstr "驳回"
 
 msgid "Rejected"
 msgstr "已否决"
+
+msgid "Rejected by the committee"
+msgstr "委员会已否决"
 
 msgid "Removal of an article"
 msgstr "删除条文"
@@ -518,6 +656,9 @@ msgstr "签署人"
 msgid "Skip to content"
 msgstr "跳到正文"
 
+msgid "Someone"
+msgstr "某人"
+
 msgid "Status"
 msgstr "状态"
 
@@ -533,8 +674,8 @@ msgstr "正文（Markdown）"
 msgid "The amendment targets a version that is no longer current."
 msgstr "该修正案针对的版本已不是当前版本。"
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "自本修正案撰写以来，该条文已有变动：作者须先将其更新为针对现行文本，辩论才能继续。"
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "此修正案撰写之后条款已经改变（现行版本为第 %(number)s 版）：作者必须先将其更新为现行文本，讨论才能继续。"
 
 msgid "The article would be removed from the declaration."
 msgstr "该条文将从宣言中删除。"
@@ -546,8 +687,59 @@ msgid "The chain is intact: %(counter)s entry checked."
 msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "链条完好：已校验 %(counter)s 条记录。"
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "委员会通过了修正案 %(amendment)s（%(approvals)s 票赞成，%(rejections)s 票反对）；%(actor)s 发布了附理由的答复。"
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委员会对重新表述 %(reformulation)s 作出了仲裁（%(votes)s 票中 %(approvals)s 票赞成）。"
+
 msgid "The committee did not approve the masking."
 msgstr "委员会未批准屏蔽。"
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委员会屏蔽了一项贡献（%(votes)s 票中 %(approvals)s 票赞成）。理由：%(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委员会屏蔽了修正案 %(id)s（%(votes)s 票中 %(approvals)s 票赞成）。理由：%(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委员会屏蔽了论点 %(id)s（%(votes)s 票中 %(approvals)s 票赞成）。理由：%(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委员会屏蔽了重新表述 %(id)s（%(votes)s 票中 %(approvals)s 票赞成）。理由：%(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委员会屏蔽了对话记录 %(id)s（%(votes)s 票中 %(approvals)s 票赞成）。理由：%(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委员会驳回了重新表述 %(reformulation)s：它不是忠实的重述（%(votes)s 票中 %(approvals)s 票赞成）。"
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "委员会否决了修正案 %(amendment)s（%(approvals)s 票赞成，%(rejections)s 票反对）；%(actor)s 发布了附理由的答复。"
+
+msgid "The committee rejected this amendment."
+msgstr "委员会否决了此修正案。"
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "委员会否决了此修正案。其理由：%(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "委员会对修正案 %(amendment)s 的审议未作决定即告结束。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "委员会对修正案 %(amendment)s 的审议未作决定即告结束：另一项修正案先修改了该条款，因此本修正案必须更新。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "委员会对修正案 %(amendment)s 的审议未作决定即告结束：作者撤回了它。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "委员会对修正案 %(amendment)s 的审议未作决定即告结束：修正案撰写之后条款已经改变，因此必须更新。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "委员会对修正案 %(amendment)s 的审议未作决定即告结束：委员会屏蔽了该修正案。"
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委员会认可重新表述 %(reformulation)s 为忠实的重述（%(votes)s 票中 %(approvals)s 票赞成）。"
 
 msgid "The contested text belongs to another amendment."
 msgstr "被质疑的文本属于另一项修正案。"
@@ -696,6 +888,12 @@ msgstr "投票"
 msgid "Where the contributions sit"
 msgstr "各方贡献所处的位置"
 
+msgid "Why this article"
+msgstr "为何有此条款"
+
+msgid "Why this change"
+msgstr "为何有此变更"
+
 msgid "Withdraw"
 msgstr "撤回"
 
@@ -803,6 +1001,9 @@ msgstr "被委员会驳回"
 
 msgid "pending"
 msgstr "待处理"
+
+msgid "proposal and debate"
+msgstr "提案与讨论"
 
 msgid "recognised reformulation between two positions"
 msgstr "两个立场之间已认可的重述"

@@ -12,11 +12,8 @@
   </ol>
   <p class="caps">{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %} · {{ amendment.kind|kind_label }}</p>
   <h1>{% if not masked and latest.proposed_title %}{{ latest.proposed_title }}{% elif target %}{{ target.title }}{% else %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endif %}</h1>
-  {% if masked %}<p class="notice notice--contested">{{ masked }}</p>{% endif %}
+  {% include "amendments/_state_why.html" %}
   {% for message in errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
-  {% if amendment.state == "needs_update" %}
-    <p class="notice">{% trans "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on." %}</p>
-  {% endif %}
 
   {% if not masked %}
     {% if amendment.kind == "modify" %}

@@ -10,12 +10,19 @@ from . import services
 PAGE_SIZE = 100
 
 
+def _page_of(seq: str | None) -> int | None:
+    """The journal page holding entry `seq` (from `?at=`), or None when it is not a number."""
+    if seq is None or not seq.isdigit():
+        return None
+    return JournalEntry.objects.filter(seq__lt=int(seq)).count() // PAGE_SIZE + 1
+
+
 def journal(request):
-    """The public journal. Stored handles of anonymized accounts are shown as their current
-    handle: the entries themselves are never rewritten."""
-    page = Paginator(JournalEntry.objects.order_by("seq"), PAGE_SIZE).get_page(
-        request.GET.get("page")
-    )
+    """The public journal, each entry read in plain words above its raw record. Stored handles
+    of anonymized accounts are shown as their current handle: the entries themselves are never
+    rewritten. `?at=<seq>` opens the page holding that entry."""
+    number = _page_of(request.GET.get("at")) or request.GET.get("page")
+    page = Paginator(JournalEntry.objects.order_by("seq"), PAGE_SIZE).get_page(number)
     return render(
         request,
         "moderation/journal.html",

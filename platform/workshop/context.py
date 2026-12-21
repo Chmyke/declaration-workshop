@@ -1,5 +1,6 @@
 """Template context shared by every page."""
 
+from core.original import shows_original_note
 from django.utils.translation import get_language
 
 from workshop import languages
@@ -12,4 +13,6 @@ def language(request):
         "site_languages": languages.LANGUAGES,
         "current_site_language": current,
         "current_language_reviewed": current.reviewed,
+        # Contributors' free texts are shown untranslated: say so in another language.
+        "original_language_note": shows_original_note(),
     }

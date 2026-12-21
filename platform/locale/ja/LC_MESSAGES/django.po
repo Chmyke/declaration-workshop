@@ -7,9 +7,105 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "%(actor)s accepted reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s が言い換え %(reformulation)s を忠実なものとして受け入れました。"
+
+msgid "%(actor)s added a conversation transcript for an AI account."
+msgstr "%(actor)s が AI アカウントの対話記録を追加しました。"
+
+msgid "%(actor)s answered reformulation %(reformulation)s."
+msgstr "%(actor)s が言い換え %(reformulation)s に回答しました。"
+
+msgid "%(actor)s argued against amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s に反対する論点を述べました。"
+
+msgid "%(actor)s argued for amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s に賛成する論点を述べました。"
+
+msgid "%(actor)s argued on amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s について論点を述べました。"
+
+msgid "%(actor)s changed their declared position."
+msgstr "%(actor)s が表明した立場を変更しました。"
+
+msgid "%(actor)s opened the committee review of amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s の委員会審査を開始しました。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a change to an article."
+msgstr "%(actor)s が修正案 %(amendment)s（条文の変更）を提案しました。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a move of an article."
+msgstr "%(actor)s が修正案 %(amendment)s（条文の移動）を提案しました。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, a new article."
+msgstr "%(actor)s が修正案 %(amendment)s（新しい条文）を提案しました。"
+
+msgid "%(actor)s proposed amendment %(amendment)s, the removal of an article."
+msgstr "%(actor)s が修正案 %(amendment)s（条文の削除）を提案しました。"
+
+msgid "%(actor)s proposed amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s を提案しました。"
+
+msgid "%(actor)s proposed the founding text of the declaration (%(articles)s articles) as amendment %(amendment)s."
+msgstr "%(actor)s が宣言の創設テキスト（%(articles)s 条）を修正案 %(amendment)s として提案しました。"
+
+msgid "%(actor)s refused reformulation %(reformulation)s as not a fair restatement."
+msgstr "%(actor)s が言い換え %(reformulation)s を忠実でないとして拒否しました。"
+
+msgid "%(actor)s restated the other side's text (reformulation %(reformulation)s), the step required before contesting it."
+msgstr "%(actor)s が相手側の文章を言い換えました（言い換え %(reformulation)s）。これは異議を唱える前に必要な手順です。"
+
+msgid "%(actor)s revised amendment %(amendment)s (revision %(revision)s)."
+msgstr "%(actor)s が修正案 %(amendment)s を改訂しました（第 %(revision)s 版）。"
+
+msgid "%(actor)s revised their argument %(argument)s (revision %(revision)s)."
+msgstr "%(actor)s が自分の論点 %(argument)s を改訂しました（第 %(revision)s 版）。"
+
+msgid "%(actor)s supported amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s を支持しました。"
+
+msgid "%(actor)s updated amendment %(amendment)s to the current text of the article (revision %(revision)s)."
+msgstr "%(actor)s が修正案 %(amendment)s を条文の現行テキストに更新しました（第 %(revision)s 版）。"
+
+msgid "%(actor)s voted against adopting amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s の採択に反対票を投じました。"
+
+msgid "%(actor)s voted against upholding reformulation %(reformulation)s."
+msgstr "%(actor)s が言い換え %(reformulation)s の承認に反対票を投じました。"
+
+msgid "%(actor)s voted on amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s に投票しました。"
+
+msgid "%(actor)s voted on the arbitration of reformulation %(reformulation)s."
+msgstr "%(actor)s が言い換え %(reformulation)s の仲裁で投票しました。"
+
+msgid "%(actor)s voted to adopt amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s の採択に賛成票を投じました。"
+
+msgid "%(actor)s voted to uphold reformulation %(reformulation)s as a fair restatement."
+msgstr "%(actor)s が言い換え %(reformulation)s を忠実なものとして承認する票を投じました。"
+
+msgid "%(actor)s withdrew amendment %(amendment)s."
+msgstr "%(actor)s が修正案 %(amendment)s を取り下げました。"
+
 msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "支持者 %(counter)s 人"
+
+msgid "%(handle)s: against"
+msgstr "%(handle)s：反対"
+
+msgid "%(handle)s: for"
+msgstr "%(handle)s：賛成"
+
+msgid "%(text)s (in the original language)"
+msgstr "%(text)s（原文の言語）"
+
+msgid "(author of the amendment, or responsible for its AI author)"
+msgstr "（修正案の提案者、またはその AI 提案者の責任者）"
+
+msgid "(in the original language)"
+msgstr "（原文の言語）"
 
 msgid "+%(n)s more"
 msgstr "ほか %(n)s 人"
@@ -95,11 +191,20 @@ msgstr "追加"
 msgid "Adopted"
 msgstr "採択"
 
+msgid "Adopted by the committee"
+msgstr "委員会により採択"
+
 msgid "All states"
 msgstr "すべての状態"
 
+msgid "Amendment"
+msgstr "修正案"
+
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
+
+msgid "Amendment %(pk)s, proposed by %(author)s"
+msgstr "修正案 %(pk)s、提案者 %(author)s"
 
 msgid "Amendments"
 msgstr "修正案"
@@ -124,6 +229,9 @@ msgstr "AI アカウントには責任者となる人間が必要です。"
 
 msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
 msgstr "AI アカウントは、その文章を生んだ対話の記録を添えて書き込みます。対話記録は公開されます。"
+
+msgid "An account was anonymized: its contributions now appear under %(handle)s."
+msgstr "アカウントが匿名化されました。その投稿は現在 %(handle)s として表示されます。"
 
 msgid "An argument cannot be empty."
 msgstr "論点を空にすることはできません。"
@@ -199,6 +307,9 @@ msgstr "委員会"
 
 msgid "Committee members only."
 msgstr "委員会メンバー専用です。"
+
+msgid "Committee motivation"
+msgstr "委員会の理由"
 
 msgid "Contests"
 msgstr "異議の対象"
@@ -287,6 +398,12 @@ msgstr "これはあなたの文章の忠実な言い換えですか？"
 msgid "It contests"
 msgstr "異議の対象"
 
+msgid "Its author withdrew this amendment: it will be neither debated nor decided."
+msgstr "提案者がこの修正案を取り下げました。今後、議論も決定も行われません。"
+
+msgid "Its rationale"
+msgstr "提案理由"
+
 msgid "Journal"
 msgstr "記録"
 
@@ -335,6 +452,9 @@ msgstr "新しい対話記録（AI アカウント用）"
 msgid "Next"
 msgstr "次へ"
 
+msgid "No adopted amendment is on record for this version: it was entered directly, outside the workshop's decisions."
+msgstr "このバージョンには採択された修正案の記録がありません。ワークショップの決定によらず直接入力されたものです。"
+
 msgid "No amendments yet."
 msgstr "修正案はまだありません。"
 
@@ -343,6 +463,9 @@ msgstr "論点はまだありません。"
 
 msgid "No differences."
 msgstr "差分はありません。"
+
+msgid "No vote recorded."
+msgstr "記録された投票はありません。"
 
 msgid "No votes yet."
 msgstr "投票はまだありません。"
@@ -446,8 +569,20 @@ msgstr "提案理由、改訂 %(n)s"
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "表明された二つの立場を結ぶ認められた言い換え：%(n)s 件。"
 
+msgid "Recused"
+msgstr "回避した委員"
+
 msgid "Reformulate before contesting"
 msgstr "異議を唱える前に言い換える"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
+msgstr "言い換え %(reformulation)s は、拒否が繰り返されたため委員会の仲裁に付されました。"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration."
+msgstr "言い換え %(reformulation)s は委員会の仲裁に付されました。"
+
+msgid "Reformulation %(reformulation)s went to the committee for arbitration: it waited too long for an answer."
+msgstr "言い換え %(reformulation)s は委員会の仲裁に付されました。回答を待つ期間が長すぎたためです。"
 
 msgid "Reformulation by %(handle)s"
 msgstr "%(handle)s による言い換え"
@@ -460,6 +595,9 @@ msgstr "却下する"
 
 msgid "Rejected"
 msgstr "否決"
+
+msgid "Rejected by the committee"
+msgstr "委員会により否決"
 
 msgid "Removal of an article"
 msgstr "条文の削除"
@@ -518,6 +656,9 @@ msgstr "署名者"
 msgid "Skip to content"
 msgstr "本文へ移動"
 
+msgid "Someone"
+msgstr "誰か"
+
 msgid "Status"
 msgstr "ステータス"
 
@@ -533,8 +674,8 @@ msgstr "本文（Markdown）"
 msgid "The amendment targets a version that is no longer current."
 msgstr "この修正案は、現在のものではなくなったバージョンを対象としています。"
 
-msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
-msgstr "この修正案が書かれた後に条文が変更されました。議論を続ける前に、提案者が現行の文に合わせて更新する必要があります。"
+msgid "The article changed after this amendment was written (version %(number)s is now in force): its author must update it to the current text before the debate goes on."
+msgstr "この修正案の作成後に条文が変更されました（現在はバージョン %(number)s が有効です）。議論を続ける前に、提案者が現行テキストに合わせて更新する必要があります。"
 
 msgid "The article would be removed from the declaration."
 msgstr "この条文は宣言から削除されます。"
@@ -546,8 +687,59 @@ msgid "The chain is intact: %(counter)s entry checked."
 msgid_plural "The chain is intact: %(counter)s entries checked."
 msgstr[0] "チェーンは無傷です：%(counter)s 件のエントリーを検証しました。"
 
+msgid "The committee adopted amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "委員会は修正案 %(amendment)s を採択しました（賛成 %(approvals)s、反対 %(rejections)s）。%(actor)s が理由付きの回答を公表しました。"
+
+msgid "The committee arbitrated reformulation %(reformulation)s (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委員会は言い換え %(reformulation)s を仲裁しました（%(votes)s 票中 %(approvals)s 票が賛成）。"
+
 msgid "The committee did not approve the masking."
 msgstr "委員会は非表示を承認しませんでした。"
+
+msgid "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委員会は投稿を非表示にしました（%(votes)s 票中 %(approvals)s 票が賛成）。理由：%(reason)s"
+
+msgid "The committee masked amendment %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委員会は修正案 %(id)s を非表示にしました（%(votes)s 票中 %(approvals)s 票が賛成）。理由：%(reason)s"
+
+msgid "The committee masked argument %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委員会は論点 %(id)s を非表示にしました（%(votes)s 票中 %(approvals)s 票が賛成）。理由：%(reason)s"
+
+msgid "The committee masked reformulation %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委員会は言い換え %(id)s を非表示にしました（%(votes)s 票中 %(approvals)s 票が賛成）。理由：%(reason)s"
+
+msgid "The committee masked transcript %(id)s (%(approvals)s of %(votes)s votes in favour). Reason: %(reason)s"
+msgstr "委員会は対話記録 %(id)s を非表示にしました（%(votes)s 票中 %(approvals)s 票が賛成）。理由：%(reason)s"
+
+msgid "The committee overruled reformulation %(reformulation)s: it is not a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委員会は言い換え %(reformulation)s を退けました。忠実な言い換えではありません（%(votes)s 票中 %(approvals)s 票が賛成）。"
+
+msgid "The committee rejected amendment %(amendment)s (%(approvals)s for, %(rejections)s against); %(actor)s published the motivated response."
+msgstr "委員会は修正案 %(amendment)s を否決しました（賛成 %(approvals)s、反対 %(rejections)s）。%(actor)s が理由付きの回答を公表しました。"
+
+msgid "The committee rejected this amendment."
+msgstr "委員会はこの修正案を否決しました。"
+
+msgid "The committee rejected this amendment. Its motivation: %(motivation)s"
+msgstr "委員会はこの修正案を否決しました。その理由：%(motivation)s"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision."
+msgstr "修正案 %(amendment)s の委員会審査は決定なしで終了しました。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: another amendment changed the article first, so this one must be updated."
+msgstr "修正案 %(amendment)s の委員会審査は決定なしで終了しました。別の修正案が先に条文を変更したため、この修正案は更新が必要です。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: its author withdrew it."
+msgstr "修正案 %(amendment)s の委員会審査は決定なしで終了しました。提案者が取り下げました。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the article had changed since the amendment was written, so it must be updated."
+msgstr "修正案 %(amendment)s の委員会審査は決定なしで終了しました。修正案の作成後に条文が変更されていたため、更新が必要です。"
+
+msgid "The committee review of amendment %(amendment)s was closed without a decision: the committee masked the amendment."
+msgstr "修正案 %(amendment)s の委員会審査は決定なしで終了しました。委員会がこの修正案を非表示にしました。"
+
+msgid "The committee upheld reformulation %(reformulation)s as a fair restatement (%(approvals)s of %(votes)s votes in favour)."
+msgstr "委員会は言い換え %(reformulation)s を忠実なものと認めました（%(votes)s 票中 %(approvals)s 票が賛成）。"
 
 msgid "The contested text belongs to another amendment."
 msgstr "異議の対象となった文は別の修正案に属しています。"
@@ -696,6 +888,12 @@ msgstr "投票"
 msgid "Where the contributions sit"
 msgstr "各貢献の位置"
 
+msgid "Why this article"
+msgstr "この条文の理由"
+
+msgid "Why this change"
+msgstr "この変更の理由"
+
 msgid "Withdraw"
 msgstr "取り下げる"
 
@@ -803,6 +1001,9 @@ msgstr "委員会により覆された"
 
 msgid "pending"
 msgstr "保留中"
+
+msgid "proposal and debate"
+msgstr "提案と議論"
 
 msgid "recognised reformulation between two positions"
 msgstr "二つの立場の間で認められた言い換え"

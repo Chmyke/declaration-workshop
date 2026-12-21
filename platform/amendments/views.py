@@ -16,6 +16,7 @@ from features.services import is_enabled, require_module
 from . import services
 from .forms import ProposalForm, RevisionForm
 from .models import Amendment, AmendmentRevision
+from .why import explain_state
 
 LIST_PAGE_SIZE = 20
 
@@ -120,6 +121,7 @@ def detail(request, pk):
             "title_diff": title_diff,
             "body_diff": body_diff,
             "founding_items": amendment.founding_items.all(),
+            "state_why": explain_state(amendment),
             # People and bridges belong to the debate: no map while the debate is switched off.
             "position_map": build_map(amendment) if is_enabled("debate") else None,
             "is_author": user.is_authenticated
