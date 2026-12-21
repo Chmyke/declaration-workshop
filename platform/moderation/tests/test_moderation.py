@@ -19,6 +19,7 @@ from debate import services as debate
 from debate.tests.factories import make_argument
 from declaration.tests.factories import make_version
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils import timezone
 from journal.models import JournalEntry
 from journal.services import verify_chain
 
@@ -242,6 +243,14 @@ def test_anonymize_replaces_identity(author):
     assert not author.has_usable_password()
     assert Anonymization.objects.get(user=author).old_handle_hash == handle_hash(old_handle)
     assert author.username != old_handle
+
+
+def test_anonymize_forgets_when_the_account_was_last_seen(author):
+    User.objects.filter(pk=author.pk).update(last_seen_at=timezone.now())
+    author.refresh_from_db()
+    anonymize(author, requested_by=author)
+    author.refresh_from_db()
+    assert author.last_seen_at is None
 
 
 def test_anonymize_by_committee_member_only_if_human_committee(author, other, chair, ai_user):

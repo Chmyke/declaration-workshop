@@ -98,6 +98,6 @@ def test_changes_since_the_previous_visit_are_marked_new(client):
     assert "Signed-in members" not in html
 
 
-def test_the_journal_names_the_changes_page(client):
+def test_the_main_nav_links_to_the_changes_page(client):
     html = client.get("/").content.decode()
     assert 'href="/changes/"' in html

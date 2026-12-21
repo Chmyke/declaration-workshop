@@ -5,7 +5,7 @@ import re
 from datetime import timedelta
 
 import pytest
-from accounts.middleware import SESSION_KEY, TOUCH_INTERVAL
+from accounts.middleware import SESSION_KEY, TOUCH_INTERVAL, VISIT_GAP
 from accounts.models import User
 from declaration.tests.factories import make_version
 from django.utils import timezone
@@ -136,3 +136,23 @@ def test_any_page_counts_as_a_visit(client, committee_member):
     assert client.get("/journal/").status_code == 200
     committee_member.refresh_from_db()
     assert committee_member.last_seen_at is not None
+
+
+def test_a_long_pause_in_the_same_session_starts_a_new_visit(client, member):
+    client.force_login(member)
+    client.get("/")
+    _away_since(member, timedelta(hours=2))
+    member.refresh_from_db()
+    paused = member.last_seen_at
+    client.get("/")
+    assert client.session[SESSION_KEY] == paused.isoformat()
+    assert VISIT_GAP < timedelta(hours=2)
+
+
+def test_a_short_pause_in_the_same_session_keeps_the_reference(client, member):
+    client.force_login(member)
+    client.get("/")
+    reference = client.session[SESSION_KEY]
+    _away_since(member, timedelta(minutes=10))
+    client.get("/")
+    assert client.session[SESSION_KEY] == reference

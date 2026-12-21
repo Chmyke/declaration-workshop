@@ -443,6 +443,7 @@ label {
   padding: var(--s3) var(--s4) var(--s4);
   background: var(--card);
   border-block-start: 2px solid var(--line-strong);
+  border-inline-start: 3px solid transparent; /* coloured by .is-new, without a shift */
   border-radius: var(--r-sm);
 }
 
@@ -664,7 +665,9 @@ del {
 
 .changes-list li {
   padding-block: var(--s3);
+  padding-inline-start: var(--s3);
   border-block-start: 1px solid var(--line);
+  border-inline-start: 3px solid transparent; /* coloured by .is-new, without a shift */
 }
 
 .changes-list li:first-child {
@@ -688,9 +691,9 @@ del {
 }
 
 /* Something that moved since the reader's previous visit. */
-.is-new {
-  border-inline-start: 3px solid var(--accent);
-  padding-inline-start: var(--s3);
+.card.is-new,
+.changes-list li.is-new {
+  border-inline-start-color: var(--accent);
 }
 
 .badge--new {
