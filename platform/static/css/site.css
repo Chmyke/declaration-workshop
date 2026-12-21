@@ -1266,7 +1266,8 @@ del {
 }
 
 .form input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]),
-.form select {
+.form select,
+.form textarea {
   inline-size: 100%;
 }
 
@@ -1343,6 +1344,11 @@ del {
 
 /* ---------- Event animations (driven by site.js) ---------- */
 
+/* What a form returns to (an anchor in the address) lands with room above it. */
+:target {
+  scroll-margin-block-start: var(--s6);
+}
+
 @keyframes rom-arrive {
   from {
     opacity: 0;
@@ -1416,6 +1422,12 @@ del {
 :where(.is-flashing) {
   position: relative;
   isolation: isolate;
+}
+
+/* Inserted words of a replacing version, one step after the other (site.js sets the step). */
+.is-revealing {
+  animation: rom-fade-in var(--dur-arrive) var(--ease-out) both;
+  animation-delay: calc(var(--cascade-step, 0) * var(--dur-step));
 }
 
 .is-flashing::after {

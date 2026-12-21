@@ -152,7 +152,7 @@ def test_reduced_motion_keeps_only_fades():
 
 def test_site_js_exposes_event_helpers():
     js = (STATIC / "js/site.js").read_text(encoding="utf-8")
-    assert "window.rom = { arrive: arrive, roll: roll, flash: flash }" in js
+    assert "window.rom = { arrive: arrive, roll: roll, flash: flash, cascade: cascade }" in js
 
 
 def _rules(css: str) -> list[tuple[list[str], str]]:

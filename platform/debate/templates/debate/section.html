@@ -32,7 +32,7 @@
   <div class="arguments">
   {% for argument in arguments %}
     {% masked_notice argument.obj as argument_masked %}
-    <article class="card card--{{ argument.obj.side }}" id="argument-{{ argument.obj.pk }}">
+    <article class="card card--{{ argument.obj.side }}" id="argument-{{ argument.obj.pk }}"{% if moment.argument == argument.obj.pk %} data-arrive{% endif %}>
       <header class="card__head">
         <span class="tag">{{ argument.obj.side|side_label }}</span>
         <strong>{{ argument.obj.author.public_handle }}</strong>

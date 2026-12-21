@@ -1,7 +1,7 @@
 {% load i18n moderation_tags debate_tags %}{% if reformulations %}<div class="reformulations">
   {% for row in reformulations %}
     {% masked_notice row.obj as masked %}
-    <div class="card card--reformulation">
+    <div class="card card--reformulation" id="reformulation-{{ row.obj.pk }}"{% if moment.reformulation == row.obj.pk %} data-arrive{% elif moment.accepted == row.obj.pk %} data-flash{% endif %}>
       <p class="card__head"><span class="tag">{% blocktrans with handle=row.obj.contester.public_handle %}Reformulation by {{ handle }}{% endblocktrans %}</span> {% reformulation_badge row.obj.state %} <span class="meta">{{ row.obj.created_at|date:"Y-m-d" }}</span> {% include "accounts/ai_badge.html" with account=row.obj.contester transcript=row.obj.transcript date=None %}</p>
       <blockquote class="card__text">{% if masked %}{{ masked }}{% else %}{{ row.obj.body|linebreaksbr }}{% endif %}</blockquote>
       {% if row.can_decide %}

@@ -52,6 +52,7 @@
   --dur-micro: 120ms;
   --dur-arrive: 420ms;
   --dur-flash: 1400ms;
+  --dur-step: 70ms; /* between two steps of a cascade */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --arrive-shift: 6px;
 

@@ -1,6 +1,7 @@
 from functools import wraps
 
 from accounts.services import can_write, resolve_actor, resolve_transcript
+from core import moments
 from core.http import is_htmx
 from debate.positions import build_map
 from declaration.models import Article
@@ -130,6 +131,7 @@ def detail(request, pk):
             "revisable": amendment.state in services.REVISABLE,
             "withdrawable": amendment.state in (*services.REVISABLE, Amendment.UNDER_REVIEW),
             "errors": request.session.pop("amendment_errors", []),
+            "moment": moments.take(request),
         },
     )
 
@@ -212,6 +214,7 @@ def revise(request, pk):
             for message in _error_messages(exc):
                 form.add_error(None, message)
         else:
+            moments.remember(request, revised=True)
             return redirect("amendment_detail", pk=amendment.pk)
     return render(request, "amendments/revise.html", {"form": form, "amendment": amendment})
 

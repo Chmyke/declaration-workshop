@@ -3,5 +3,9 @@
 {% block title %}{% trans "Revise the amendment" %}{% endblock %}
 {% block content %}
   <h1>{% trans "Revise the amendment" %}</h1>
-  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% trans "Save a new revision" %}</button></form>
+  <form class="form card" method="post">{% csrf_token %}
+    {% include "form_errors.html" %}
+    {{ form.as_p }}
+    <p><button class="btn btn--primary" type="submit">{% trans "Save a new revision" %}</button></p>
+  </form>
 {% endblock %}

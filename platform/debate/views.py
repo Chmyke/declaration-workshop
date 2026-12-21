@@ -1,8 +1,10 @@
 from accounts.services import can_write, resolve_actor, resolve_transcript
 from amendments.models import Amendment, AmendmentRevision
+from core import moments
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 from features.services import require_module
 
@@ -11,10 +13,12 @@ from .forms import ArgumentForm, DecisionForm, ReformulationForm
 from .models import ArgumentRevision, Reformulation
 
 
-def _back(request, amendment, errors=()):
+def _back(request, amendment, errors=(), anchor=""):
+    """Back to the amendment, at `anchor` (an element id) when given."""
     if errors:
         request.session["amendment_errors"] = list(errors)
-    return redirect("amendment_detail", pk=amendment.pk)
+    url = reverse("amendment_detail", kwargs={"pk": amendment.pk})
+    return redirect(f"{url}#{anchor}" if anchor else url)
 
 
 def _require_writer(request):
@@ -53,7 +57,7 @@ def post_argument(request, pk):
             transcript = resolve_transcript(
                 request.user, actor, data["transcript"], data["transcript_content"]
             )
-            services.post_argument(
+            argument = services.post_argument(
                 actor,
                 amendment,
                 data["side"],
@@ -63,7 +67,8 @@ def post_argument(request, pk):
             )
     except ValidationError as exc:
         return _back(request, amendment, exc.messages)
-    return _back(request, amendment)
+    moments.remember(request, argument=argument.pk)
+    return _back(request, amendment, anchor=f"argument-{argument.pk}")
 
 
 def _reformulate(request, target):
@@ -81,10 +86,11 @@ def _reformulate(request, target):
             transcript = resolve_transcript(
                 request.user, actor, data["transcript"], data["transcript_content"]
             )
-            services.reformulate(actor, target, data["body"], transcript=transcript)
+            reformulation = services.reformulate(actor, target, data["body"], transcript=transcript)
     except ValidationError as exc:
         return _back(request, amendment, exc.messages)
-    return _back(request, amendment)
+    moments.remember(request, reformulation=reformulation.pk)
+    return _back(request, amendment, anchor=f"reformulation-{reformulation.pk}")
 
 
 @require_module("debate")
@@ -111,10 +117,11 @@ def decide(request, pk):
     form = DecisionForm(request.POST)
     if not form.is_valid():
         return _back(request, amendment, [m for errs in form.errors.values() for m in errs])
+    accept = form.cleaned_data["decision"] == "accept"
     try:
-        services.decide_reformulation(
-            reformulation, request.user, form.cleaned_data["decision"] == "accept"
-        )
+        services.decide_reformulation(reformulation, request.user, accept)
     except ValidationError as exc:
         return _back(request, amendment, exc.messages)
-    return _back(request, amendment)
+    if accept:
+        moments.remember(request, accepted=reformulation.pk)
+    return _back(request, amendment, anchor=f"reformulation-{reformulation.pk}")

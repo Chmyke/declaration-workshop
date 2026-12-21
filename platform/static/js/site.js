@@ -73,11 +73,29 @@
     }
   }
 
-  window.rom = { arrive: arrive, roll: roll, flash: flash };
+  // Later insertions share the last step, so a long difference still settles quickly.
+  var CASCADE_STEPS = 12;
 
-  // What moved since the member's previous visit (marked data-new by the server) arrives
-  // once, when the page loads; the "new" badge itself needs no script.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-new]"), arrive);
+  // A version replaced another: its inserted words appear one after the other.
+  function cascade(container) {
+    Array.prototype.forEach.call(container.querySelectorAll(".diff-ins"), function (el, i) {
+      el.style.setProperty("--cascade-step", String(Math.min(i, CASCADE_STEPS)));
+      play(el, "is-revealing");
+    });
+  }
+
+  window.rom = { arrive: arrive, roll: roll, flash: flash, cascade: cascade };
+
+  // The server marks what this page should show happening, once, as it loads: what moved
+  // since the member's previous visit (data-new), what the member just posted
+  // (data-arrive), a reformulation just accepted (data-flash), a version that replaced
+  // another (data-cascade). The "new" badge itself needs no script.
+  function each(selector, effect) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), effect);
+  }
+  each("[data-new], [data-arrive]", arrive);
+  each("[data-flash]", flash);
+  each("[data-cascade]", cascade);
 
   // Content swapped in by htmx: a counter marked data-roll-from="<previous value>" shows
   // that value, then rolls to the value the server rendered.

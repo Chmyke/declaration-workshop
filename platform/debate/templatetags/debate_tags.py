@@ -148,6 +148,8 @@ def debate_section(context, amendment):
         "contestable": contestable,
         "debatable": amendment.state in services.DEBATABLE,
         "csrf_token": context.get("csrf_token"),
+        # What the member just did (core.moments), shown happening once.
+        "moment": context.get("moment", {}),
     }
 
 

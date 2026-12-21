@@ -128,7 +128,7 @@ def test_accepted_reformulation_card_has_accepted_badge(client, member, other, v
     amendment = make_amendment(member, version)
     _restated(other, amendment.latest_revision, member)
     html = client.get(f"/amendments/{amendment.pk}/").content.decode()
-    card = re.search(r'<div class="card card--reformulation">(.*?)</div>', html, re.S).group(1)
+    card = re.search(r'<div class="card card--reformulation"[^>]*>(.*?)</div>', html, re.S).group(1)
     assert '<span class="badge badge--ok">accepted</span>' in card
     assert "You say that..." in card
 

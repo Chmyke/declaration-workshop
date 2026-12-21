@@ -17,7 +17,7 @@
 
   {% if not masked %}
     {% if amendment.kind == "modify" %}
-      <div class="compare">
+      <div class="compare"{% if moment.revised %} data-cascade{% endif %}>
         <div class="compare__side compare__side--current">
           <p class="caps">{% trans "Current text" %}</p>
           <p class="meta">{% blocktrans with number=target.number date=target.created_at|date:"Y-m-d" %}Version {{ number }}, {{ date }}{% endblocktrans %}</p>
@@ -46,7 +46,7 @@
         </div>
       </div>
     {% elif amendment.kind == "move" %}
-      <div class="compare">
+      <div class="compare"{% if moment.revised %} data-cascade{% endif %}>
         <div class="compare__side compare__side--current">
           <p class="caps">{% trans "Current text" %}</p>
           <h2 class="compare__title">{{ target.title }}</h2>
