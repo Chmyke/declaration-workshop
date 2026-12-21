@@ -1,0 +1,66 @@
+{% load i18n debate_tags %}
+<section class="position-map" aria-labelledby="position-map-title">
+  <header class="position-map__head">
+    <h2 id="position-map-title">{% trans "Where the contributions sit" %}</h2>
+    <p class="meta">{% trans "Positions declared by each participant" %}</p>
+  </header>
+  {# The axis and its arcs; mirrored in right-to-left pages by CSS. #}
+  <svg class="position-map__axis" viewBox="0 0 1000 72" preserveAspectRatio="none" role="img" aria-labelledby="position-map-svg-title position-map-svg-desc">
+    <title id="position-map-svg-title">{% trans "Axis from sceptical to precautionary" %}</title>
+    <desc id="position-map-svg-desc">{% blocktrans with n=bridges|length %}Accepted reformulations linking two declared positions: {{ n }}.{% endblocktrans %} {% trans "The full list of participants follows the map." %}</desc>
+    {% for path in bridges %}<path class="position-map__bridge" vector-effect="non-scaling-stroke" d="{{ path }}"/>{% endfor %}
+    <line class="position-map__line" vector-effect="non-scaling-stroke" x1="0" y1="64" x2="1000" y2="64"/>
+    {% for x in ticks %}<line class="position-map__tick" vector-effect="non-scaling-stroke" x1="{{ x }}" y1="58" x2="{{ x }}" y2="70"/>{% endfor %}
+  </svg>
+  <ol class="position-map__columns">
+    {% for column in columns %}
+      <li class="position-map__column">
+        <span class="position-map__stance caps">{{ column.label }}</span>
+        <ul class="position-map__people">
+          {% for placed in column.shown %}
+            <li class="position-map__person"><i class="position-map__mark position-map__mark--{{ placed.role }}" aria-hidden="true"></i><span class="position-map__name">{{ placed.handle }}</span><small class="meta">{{ placed.role|role_label }}</small></li>
+          {% endfor %}
+          {% if column.more %}<li class="position-map__more meta"><a href="#position-map-all">{% blocktrans with n=column.more %}+{{ n }} more{% endblocktrans %}</a></li>{% endif %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ol>
+  {% if positions.undeclared or positions.ai %}
+    <div class="position-map__apart">
+      {% if positions.undeclared %}
+        <div>
+          <p class="caps">{% trans "Position not declared" %}</p>
+          <ul class="position-map__people position-map__people--inline">
+            {% for placed in positions.undeclared %}<li class="position-map__person"><i class="position-map__mark position-map__mark--{{ placed.role }}" aria-hidden="true"></i><span class="position-map__name">{{ placed.handle }}</span><small class="meta">{{ placed.role|role_label }}</small></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      {% if positions.ai %}
+        <div>
+          <p class="caps">{% trans "AI accounts, consultative voice" %}</p>
+          <ul class="position-map__people position-map__people--inline">
+            {% for placed in positions.ai %}<li class="position-map__person"><i class="position-map__mark position-map__mark--ai" aria-hidden="true"></i><span class="position-map__name">{{ placed.handle }}</span><small class="meta">{{ placed.role|role_label }}</small></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+  <ul class="position-map__legend meta">
+    <li><i class="position-map__mark position-map__mark--author" aria-hidden="true"></i>{% trans "author of the amendment" %}</li>
+    <li><i class="position-map__mark position-map__mark--supporter" aria-hidden="true"></i>{% trans "supports the amendment" %}</li>
+    <li><i class="position-map__mark position-map__mark--contributor" aria-hidden="true"></i>{% trans "took part in the debate" %}</li>
+    <li><i class="position-map__mark position-map__mark--ai" aria-hidden="true"></i>{% trans "AI account, no position" %}</li>
+    <li><i class="position-map__arc" aria-hidden="true"></i>{% trans "accepted reformulation between two positions" %}</li>
+  </ul>
+  <details class="disclosure position-map__all" id="position-map-all">
+    <summary>{% blocktrans with n=positions.participant_count %}Everyone who took part ({{ n }}){% endblocktrans %}</summary>
+    <table class="position-map__table">
+      <thead><tr><th scope="col">{% trans "Participant" %}</th><th scope="col">{% trans "Role" %}</th><th scope="col">{% trans "Declared position" %}</th></tr></thead>
+      <tbody>
+        {% for placed, label in everyone %}<tr><td>{{ placed.handle }}</td><td>{{ placed.role|role_label }}</td><td>{{ label }}</td></tr>{% endfor %}
+        {% for placed in positions.undeclared %}<tr><td>{{ placed.handle }}</td><td>{{ placed.role|role_label }}</td><td>{% trans "Position not declared" %}</td></tr>{% endfor %}
+        {% for placed in positions.ai %}<tr><td>{{ placed.handle }}</td><td>{{ placed.role|role_label }}</td><td>{% trans "AI account, no position" %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </details>
+</section>

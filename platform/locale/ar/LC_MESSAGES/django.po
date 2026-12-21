@@ -16,6 +16,9 @@ msgstr[3] "%(counter)s داعمين"
 msgstr[4] "%(counter)s داعمًا"
 msgstr[5] "%(counter)s داعم"
 
+msgid "+%(n)s more"
+msgstr "+%(n)s آخرين"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "ورشة تعاونية حول حماية العقول الاصطناعية التي قد تكون واعية"
 
@@ -61,6 +64,12 @@ msgstr "ذكاء اصطناعي"
 msgid "AI account"
 msgstr "حساب ذكاء اصطناعي"
 
+msgid "AI account, no position"
+msgstr "حساب ذكاء اصطناعي، بلا موقف"
+
+msgid "AI accounts, consultative voice"
+msgstr "حسابات الذكاء الاصطناعي، صوت استشاري"
+
 msgid "About the journal"
 msgstr "حول السجل"
 
@@ -75,6 +84,9 @@ msgstr "قبول"
 
 msgid "Accept invitation"
 msgstr "قبول الدعوة"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "إعادات الصياغة المقبولة التي تربط بين موقفين معلنين: %(n)s."
 
 msgid "Account"
 msgstr "الحساب"
@@ -160,6 +172,9 @@ msgstr "يجب أن تكون مفاتيح المواد فريدة."
 msgid "Articles"
 msgstr "المواد"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "محور من الشك إلى الحيطة"
+
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -220,6 +235,9 @@ msgstr "الإعلان"
 msgid "Declaration workshop"
 msgstr "ورشة الإعلان"
 
+msgid "Declared position"
+msgstr "الموقف المعلن"
+
 msgid "Declared stance"
 msgstr "الموقف المعلن"
 
@@ -246,6 +264,9 @@ msgstr "كل التغييرات المقترحة على الإعلان، الأ�
 
 msgid "Every recorded change"
 msgstr "كل التغييرات المسجلة"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "كل من شارك (%(n)s)"
 
 msgid "Filter by state"
 msgstr "التصفية حسب الحالة"
@@ -364,6 +385,9 @@ msgstr "نقض"
 msgid "Pages"
 msgstr "الصفحات"
 
+msgid "Participant"
+msgstr "مشارك"
+
 msgid "Password"
 msgstr "كلمة المرور"
 
@@ -372,6 +396,12 @@ msgstr "الموضع"
 
 msgid "Position %(position)s"
 msgstr "الموضع %(position)s"
+
+msgid "Position not declared"
+msgstr "موقف غير معلن"
+
+msgid "Positions declared by each participant"
+msgstr "المواقف التي أعلنها كل مشارك"
 
 msgid "Post"
 msgstr "نشر"
@@ -460,6 +490,9 @@ msgstr "النسخة المنقحة %(n)s"
 msgid "Revisions"
 msgstr "النسخ المنقحة"
 
+msgid "Role"
+msgstr "الدور"
+
 msgid "Save"
 msgstr "حفظ"
 
@@ -531,6 +564,9 @@ msgstr "النص المعترض عليه ينتمي إلى تعديل آخر."
 
 msgid "The declaration has no articles yet."
 msgstr "لا يحتوي الإعلان على مواد بعد."
+
+msgid "The full list of participants follows the map."
+msgstr "القائمة الكاملة للمشاركين تلي الخريطة."
 
 msgid "The journal is empty."
 msgstr "السجل فارغ."
@@ -667,6 +703,9 @@ msgstr "الإصدار %(number)s، %(date)s"
 msgid "Votes"
 msgstr "الأصوات"
 
+msgid "Where the contributions sit"
+msgstr "أين تقع المساهمات"
+
 msgid "Withdraw"
 msgstr "سحب"
 
@@ -727,11 +766,20 @@ msgstr "إعادة صياغتك لهذا النص"
 msgid "accepted"
 msgstr "مقبولة"
 
+msgid "accepted reformulation between two positions"
+msgstr "إعادة صياغة مقبولة بين موقفين"
+
 msgid "amendment"
 msgstr "التعديل"
 
 msgid "approve"
 msgstr "موافقة"
+
+msgid "author"
+msgstr "صاحب التعديل"
+
+msgid "author of the amendment"
+msgstr "صاحب التعديل المقترح"
 
 msgid "back to the article"
 msgstr "العودة إلى المادة"
@@ -786,6 +834,15 @@ msgstr[2] "داعمان"
 msgstr[3] "داعمين"
 msgstr[4] "داعمًا"
 msgstr[5] "داعم"
+
+msgid "supports"
+msgstr "يؤيد"
+
+msgid "supports the amendment"
+msgstr "يؤيد التعديل"
+
+msgid "took part in the debate"
+msgstr "شارك في النقاش"
 
 msgid "transcript"
 msgstr "نص المحادثة"

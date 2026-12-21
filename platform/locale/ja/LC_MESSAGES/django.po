@@ -11,6 +11,9 @@ msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "支持者 %(counter)s 人"
 
+msgid "+%(n)s more"
+msgstr "ほか %(n)s 人"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "感覚を持つ可能性のある人工の心を守るための共同ワークショップ"
 
@@ -56,6 +59,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI アカウント"
 
+msgid "AI account, no position"
+msgstr "AIアカウント、立場なし"
+
+msgid "AI accounts, consultative voice"
+msgstr "AIアカウント、諮問的な発言"
+
 msgid "About the journal"
 msgstr "ジャーナルについて"
 
@@ -70,6 +79,9 @@ msgstr "受け入れる"
 
 msgid "Accept invitation"
 msgstr "招待を受ける"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "表明された二つの立場を結ぶ承認済みの言い換え：%(n)s 件。"
 
 msgid "Account"
 msgstr "アカウント"
@@ -155,6 +167,9 @@ msgstr "条文キーは一意でなければなりません。"
 msgid "Articles"
 msgstr "条文"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "懐疑から予防までの軸"
+
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -215,6 +230,9 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言ワークショップ"
 
+msgid "Declared position"
+msgstr "表明した立場"
+
 msgid "Declared stance"
 msgstr "表明した立場"
 
@@ -241,6 +259,9 @@ msgstr "宣言に提案されたすべての変更を新しい順に示します
 
 msgid "Every recorded change"
 msgstr "記録されたすべての変更"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "参加したすべての人（%(n)s）"
 
 msgid "Filter by state"
 msgstr "状態で絞り込む"
@@ -359,6 +380,9 @@ msgstr "覆す"
 msgid "Pages"
 msgstr "ページ"
 
+msgid "Participant"
+msgstr "参加者"
+
 msgid "Password"
 msgstr "パスワード"
 
@@ -367,6 +391,12 @@ msgstr "位置"
 
 msgid "Position %(position)s"
 msgstr "位置 %(position)s"
+
+msgid "Position not declared"
+msgstr "立場未表明"
+
+msgid "Positions declared by each participant"
+msgstr "各参加者が表明した立場"
 
 msgid "Post"
 msgstr "投稿する"
@@ -455,6 +485,9 @@ msgstr "改訂 %(n)s"
 msgid "Revisions"
 msgstr "改訂履歴"
 
+msgid "Role"
+msgstr "役割"
+
 msgid "Save"
 msgstr "保存"
 
@@ -521,6 +554,9 @@ msgstr "異議の対象となった文は別の修正案に属しています。
 
 msgid "The declaration has no articles yet."
 msgstr "宣言にはまだ条文がありません。"
+
+msgid "The full list of participants follows the map."
+msgstr "参加者の全一覧は地図の下にあります。"
 
 msgid "The journal is empty."
 msgstr "記録は空です。"
@@ -657,6 +693,9 @@ msgstr "バージョン %(number)s、%(date)s"
 msgid "Votes"
 msgstr "投票"
 
+msgid "Where the contributions sit"
+msgstr "各貢献の位置"
+
 msgid "Withdraw"
 msgstr "取り下げる"
 
@@ -717,11 +756,20 @@ msgstr "この文章のあなたによる言い換え"
 msgid "accepted"
 msgstr "承認済み"
 
+msgid "accepted reformulation between two positions"
+msgstr "二つの立場の間で承認された言い換え"
+
 msgid "amendment"
 msgstr "修正案"
 
 msgid "approve"
 msgstr "承認"
+
+msgid "author"
+msgstr "提案者"
+
+msgid "author of the amendment"
+msgstr "修正案の提案者"
 
 msgid "back to the article"
 msgstr "条文に戻る"
@@ -771,6 +819,15 @@ msgstr "責任者 %(handle)s"
 msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "人が支持"
+
+msgid "supports"
+msgstr "支持"
+
+msgid "supports the amendment"
+msgstr "修正案を支持"
+
+msgid "took part in the debate"
+msgstr "討論に参加"
 
 msgid "transcript"
 msgstr "対話記録"

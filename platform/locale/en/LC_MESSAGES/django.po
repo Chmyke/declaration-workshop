@@ -12,6 +12,9 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "+%(n)s more"
+msgstr ""
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr ""
 
@@ -57,6 +60,12 @@ msgstr ""
 msgid "AI account"
 msgstr ""
 
+msgid "AI account, no position"
+msgstr ""
+
+msgid "AI accounts, consultative voice"
+msgstr ""
+
 msgid "About the journal"
 msgstr ""
 
@@ -70,6 +79,9 @@ msgid "Accept"
 msgstr ""
 
 msgid "Accept invitation"
+msgstr ""
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
 msgstr ""
 
 msgid "Account"
@@ -156,6 +168,9 @@ msgstr ""
 msgid "Articles"
 msgstr ""
 
+msgid "Axis from sceptical to precautionary"
+msgstr ""
+
 msgid "Cancel"
 msgstr ""
 
@@ -216,6 +231,9 @@ msgstr ""
 msgid "Declaration workshop"
 msgstr ""
 
+msgid "Declared position"
+msgstr ""
+
 msgid "Declared stance"
 msgstr ""
 
@@ -241,6 +259,9 @@ msgid "Every proposed change to the declaration, newest first. To change an arti
 msgstr ""
 
 msgid "Every recorded change"
+msgstr ""
+
+msgid "Everyone who took part (%(n)s)"
 msgstr ""
 
 msgid "Filter by state"
@@ -360,6 +381,9 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
+msgid "Participant"
+msgstr ""
+
 msgid "Password"
 msgstr ""
 
@@ -367,6 +391,12 @@ msgid "Position"
 msgstr ""
 
 msgid "Position %(position)s"
+msgstr ""
+
+msgid "Position not declared"
+msgstr ""
+
+msgid "Positions declared by each participant"
 msgstr ""
 
 msgid "Post"
@@ -456,6 +486,9 @@ msgstr ""
 msgid "Revisions"
 msgstr ""
 
+msgid "Role"
+msgstr ""
+
 msgid "Save"
 msgstr ""
 
@@ -522,6 +555,9 @@ msgid "The contested text belongs to another amendment."
 msgstr ""
 
 msgid "The declaration has no articles yet."
+msgstr ""
+
+msgid "The full list of participants follows the map."
 msgstr ""
 
 msgid "The journal is empty."
@@ -659,6 +695,9 @@ msgstr ""
 msgid "Votes"
 msgstr ""
 
+msgid "Where the contributions sit"
+msgstr ""
+
 msgid "Withdraw"
 msgstr ""
 
@@ -719,10 +758,19 @@ msgstr ""
 msgid "accepted"
 msgstr ""
 
+msgid "accepted reformulation between two positions"
+msgstr ""
+
 msgid "amendment"
 msgstr ""
 
 msgid "approve"
+msgstr ""
+
+msgid "author"
+msgstr ""
+
+msgid "author of the amendment"
 msgstr ""
 
 msgid "back to the article"
@@ -774,6 +822,15 @@ msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "supports"
+msgstr ""
+
+msgid "supports the amendment"
+msgstr ""
+
+msgid "took part in the debate"
+msgstr ""
 
 msgid "transcript"
 msgstr ""

@@ -77,7 +77,7 @@
   {% endif %}
   {% endwith %}
 
-  {# Task 7: the position map goes here, below the texts and above the revisions and the debate. #}
+  {% if position_map %}{% position_map position_map %}{% endif %}
 
   <h2>{% trans "Revisions" %}</h2>
   <ol class="history">

@@ -12,6 +12,9 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s apoiante"
 msgstr[1] "%(counter)s apoiantes"
 
+msgid "+%(n)s more"
+msgstr "+%(n)s outros"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "Uma oficina colaborativa sobre a proteção de mentes artificiais possivelmente sencientes"
 
@@ -57,6 +60,12 @@ msgstr "IA"
 msgid "AI account"
 msgstr "Conta de IA"
 
+msgid "AI account, no position"
+msgstr "conta de IA, sem posição"
+
+msgid "AI accounts, consultative voice"
+msgstr "Contas de IA, voz consultiva"
+
 msgid "About the journal"
 msgstr "Sobre o registro"
 
@@ -71,6 +80,9 @@ msgstr "Aceitar"
 
 msgid "Accept invitation"
 msgstr "Aceitar o convite"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "Reformulações aceitas que ligam duas posições declaradas: %(n)s."
 
 msgid "Account"
 msgstr "Conta"
@@ -156,6 +168,9 @@ msgstr "As chaves de artigo devem ser únicas."
 msgid "Articles"
 msgstr "Artigos"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "Eixo do ceticismo à precaução"
+
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -216,6 +231,9 @@ msgstr "Declaração"
 msgid "Declaration workshop"
 msgstr "Oficina da declaração"
 
+msgid "Declared position"
+msgstr "Posição declarada"
+
 msgid "Declared stance"
 msgstr "Posição declarada"
 
@@ -242,6 +260,9 @@ msgstr "Todas as alterações propostas à declaração, das mais recentes para 
 
 msgid "Every recorded change"
 msgstr "Todas as alterações registradas"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "Todas as pessoas que participaram (%(n)s)"
 
 msgid "Filter by state"
 msgstr "Filtrar por estado"
@@ -360,6 +381,9 @@ msgstr "Revogar"
 msgid "Pages"
 msgstr "Páginas"
 
+msgid "Participant"
+msgstr "Participante"
+
 msgid "Password"
 msgstr "Palavra-passe"
 
@@ -368,6 +392,12 @@ msgstr "Posição"
 
 msgid "Position %(position)s"
 msgstr "Posição %(position)s"
+
+msgid "Position not declared"
+msgstr "Posição não declarada"
+
+msgid "Positions declared by each participant"
+msgstr "Posições declaradas por cada participante"
 
 msgid "Post"
 msgstr "Publicar"
@@ -456,6 +486,9 @@ msgstr "Revisão %(n)s"
 msgid "Revisions"
 msgstr "Revisões"
 
+msgid "Role"
+msgstr "Papel"
+
 msgid "Save"
 msgstr "Guardar"
 
@@ -523,6 +556,9 @@ msgstr "O texto contestado pertence a outra emenda."
 
 msgid "The declaration has no articles yet."
 msgstr "A declaração ainda não tem artigos."
+
+msgid "The full list of participants follows the map."
+msgstr "A lista completa de participantes segue o mapa."
 
 msgid "The journal is empty."
 msgstr "O diário está vazio."
@@ -659,6 +695,9 @@ msgstr "Versão %(number)s, %(date)s"
 msgid "Votes"
 msgstr "Votos"
 
+msgid "Where the contributions sit"
+msgstr "Onde se situam as contribuições"
+
 msgid "Withdraw"
 msgstr "Retirar"
 
@@ -719,11 +758,20 @@ msgstr "A sua reformulação deste texto"
 msgid "accepted"
 msgstr "aceite"
 
+msgid "accepted reformulation between two positions"
+msgstr "reformulação aceita entre duas posições"
+
 msgid "amendment"
 msgstr "emenda"
 
 msgid "approve"
 msgstr "aprovar"
+
+msgid "author"
+msgstr "autor"
+
+msgid "author of the amendment"
+msgstr "autor da emenda"
 
 msgid "back to the article"
 msgstr "voltar ao artigo"
@@ -774,6 +822,15 @@ msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "apoiante"
 msgstr[1] "apoiantes"
+
+msgid "supports"
+msgstr "apoia"
+
+msgid "supports the amendment"
+msgstr "apoia a emenda"
+
+msgid "took part in the debate"
+msgstr "participou do debate"
 
 msgid "transcript"
 msgstr "transcrição"

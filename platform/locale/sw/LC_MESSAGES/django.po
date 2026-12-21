@@ -12,6 +12,9 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "Mwungaji mkono %(counter)s"
 msgstr[1] "Waungaji mkono %(counter)s"
 
+msgid "+%(n)s more"
+msgstr "+%(n)s zaidi"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "Warsha ya ushirikiano kuhusu ulinzi wa akili bandia zinazoweza kuwa na hisia"
 
@@ -57,6 +60,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "Akaunti ya AI"
 
+msgid "AI account, no position"
+msgstr "akaunti ya AI, bila msimamo"
+
+msgid "AI accounts, consultative voice"
+msgstr "Akaunti za AI, sauti ya ushauri"
+
 msgid "About the journal"
 msgstr "Kuhusu kumbukumbu"
 
@@ -71,6 +80,9 @@ msgstr "Kubali"
 
 msgid "Accept invitation"
 msgstr "Kubali mwaliko"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "Marejeleo yaliyokubaliwa yanayounganisha misimamo miwili iliyotangazwa: %(n)s."
 
 msgid "Account"
 msgstr "Akaunti"
@@ -156,6 +168,9 @@ msgstr "Funguo za ibara lazima ziwe za kipekee."
 msgid "Articles"
 msgstr "Ibara"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "Mhimili kutoka shaka hadi tahadhari"
+
 msgid "Cancel"
 msgstr "Ghairi"
 
@@ -216,6 +231,9 @@ msgstr "Tamko"
 msgid "Declaration workshop"
 msgstr "Warsha ya tamko"
 
+msgid "Declared position"
+msgstr "Msimamo uliotangazwa"
+
 msgid "Declared stance"
 msgstr "Msimamo uliotangazwa"
 
@@ -242,6 +260,9 @@ msgstr "Mabadiliko yote yaliyopendekezwa kwa tamko, mapya kwanza. Ili kubadilish
 
 msgid "Every recorded change"
 msgstr "Mabadiliko yote yaliyorekodiwa"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "Wote walioshiriki (%(n)s)"
 
 msgid "Filter by state"
 msgstr "Chuja kwa hali"
@@ -360,6 +381,9 @@ msgstr "Tengua"
 msgid "Pages"
 msgstr "Kurasa"
 
+msgid "Participant"
+msgstr "Mshiriki"
+
 msgid "Password"
 msgstr "Nenosiri"
 
@@ -368,6 +392,12 @@ msgstr "Nafasi"
 
 msgid "Position %(position)s"
 msgstr "Nafasi %(position)s"
+
+msgid "Position not declared"
+msgstr "Msimamo haujatangazwa"
+
+msgid "Positions declared by each participant"
+msgstr "Misimamo iliyotangazwa na kila mshiriki"
 
 msgid "Post"
 msgstr "Chapisha"
@@ -456,6 +486,9 @@ msgstr "Toleo la %(n)s"
 msgid "Revisions"
 msgstr "Matoleo"
 
+msgid "Role"
+msgstr "Jukumu"
+
 msgid "Save"
 msgstr "Hifadhi"
 
@@ -523,6 +556,9 @@ msgstr "Maandishi yanayopingwa ni ya marekebisho mengine."
 
 msgid "The declaration has no articles yet."
 msgstr "Tamko bado halina ibara."
+
+msgid "The full list of participants follows the map."
+msgstr "Orodha kamili ya washiriki iko chini ya ramani."
 
 msgid "The journal is empty."
 msgstr "Kumbukumbu ni tupu."
@@ -659,6 +695,9 @@ msgstr "Toleo %(number)s, %(date)s"
 msgid "Votes"
 msgstr "Kura"
 
+msgid "Where the contributions sit"
+msgstr "Michango iko wapi"
+
 msgid "Withdraw"
 msgstr "Ondoa"
 
@@ -719,11 +758,20 @@ msgstr "Uandishi wako upya wa maandishi haya"
 msgid "accepted"
 msgstr "imekubaliwa"
 
+msgid "accepted reformulation between two positions"
+msgstr "urejeleaji uliokubaliwa kati ya misimamo miwili"
+
 msgid "amendment"
 msgstr "marekebisho"
 
 msgid "approve"
 msgstr "idhinisha"
+
+msgid "author"
+msgstr "mwandishi"
+
+msgid "author of the amendment"
+msgstr "mwandishi wa marekebisho"
 
 msgid "back to the article"
 msgstr "rudi kwenye ibara"
@@ -774,6 +822,15 @@ msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "mwungaji mkono"
 msgstr[1] "waungaji mkono"
+
+msgid "supports"
+msgstr "anaunga mkono"
+
+msgid "supports the amendment"
+msgstr "anaunga mkono marekebisho"
+
+msgid "took part in the debate"
+msgstr "alishiriki mjadala"
 
 msgid "transcript"
 msgstr "nakala ya mazungumzo"

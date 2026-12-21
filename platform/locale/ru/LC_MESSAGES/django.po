@@ -13,6 +13,9 @@ msgstr[0] "%(counter)s сторонник"
 msgstr[1] "%(counter)s сторонника"
 msgstr[2] "%(counter)s сторонников"
 
+msgid "+%(n)s more"
+msgstr "ещё %(n)s"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "Совместная мастерская по защите искусственных разумов, возможно обладающих чувствами"
 
@@ -58,6 +61,12 @@ msgstr "ИИ"
 msgid "AI account"
 msgstr "ИИ-аккаунт"
 
+msgid "AI account, no position"
+msgstr "аккаунт ИИ, без позиции"
+
+msgid "AI accounts, consultative voice"
+msgstr "Аккаунты ИИ, совещательный голос"
+
 msgid "About the journal"
 msgstr "О журнале"
 
@@ -72,6 +81,9 @@ msgstr "Принять"
 
 msgid "Accept invitation"
 msgstr "Принять приглашение"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "Принятые переформулировки, связывающие две заявленные позиции: %(n)s."
 
 msgid "Account"
 msgstr "Учётная запись"
@@ -157,6 +169,9 @@ msgstr "Ключи статей должны быть уникальными."
 msgid "Articles"
 msgstr "Статьи"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "Ось от скептицизма к предосторожности"
+
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -217,6 +232,9 @@ msgstr "Декларация"
 msgid "Declaration workshop"
 msgstr "Мастерская декларации"
 
+msgid "Declared position"
+msgstr "Заявленная позиция"
+
 msgid "Declared stance"
 msgstr "Заявленная позиция"
 
@@ -243,6 +261,9 @@ msgstr "Все предложенные изменения декларации,
 
 msgid "Every recorded change"
 msgstr "Все записанные изменения"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "Все участники (%(n)s)"
 
 msgid "Filter by state"
 msgstr "Фильтр по состоянию"
@@ -361,6 +382,9 @@ msgstr "Отменить решение"
 msgid "Pages"
 msgstr "Страницы"
 
+msgid "Participant"
+msgstr "Участник"
+
 msgid "Password"
 msgstr "Пароль"
 
@@ -369,6 +393,12 @@ msgstr "Позиция"
 
 msgid "Position %(position)s"
 msgstr "Позиция %(position)s"
+
+msgid "Position not declared"
+msgstr "Позиция не заявлена"
+
+msgid "Positions declared by each participant"
+msgstr "Позиции, заявленные каждым участником"
 
 msgid "Post"
 msgstr "Опубликовать"
@@ -457,6 +487,9 @@ msgstr "Редакция %(n)s"
 msgid "Revisions"
 msgstr "Редакции"
 
+msgid "Role"
+msgstr "Роль"
+
 msgid "Save"
 msgstr "Сохранить"
 
@@ -525,6 +558,9 @@ msgstr "Оспариваемый текст относится к другой �
 
 msgid "The declaration has no articles yet."
 msgstr "В декларации пока нет статей."
+
+msgid "The full list of participants follows the map."
+msgstr "Полный список участников приведён под картой."
 
 msgid "The journal is empty."
 msgstr "Журнал пуст."
@@ -661,6 +697,9 @@ msgstr "Версия %(number)s, %(date)s"
 msgid "Votes"
 msgstr "Голоса"
 
+msgid "Where the contributions sit"
+msgstr "Где находятся вклады"
+
 msgid "Withdraw"
 msgstr "Отозвать"
 
@@ -721,11 +760,20 @@ msgstr "Ваш пересказ этого текста"
 msgid "accepted"
 msgstr "принята"
 
+msgid "accepted reformulation between two positions"
+msgstr "принятая переформулировка между двумя позициями"
+
 msgid "amendment"
 msgstr "поправка"
 
 msgid "approve"
 msgstr "одобрить"
+
+msgid "author"
+msgstr "автор"
+
+msgid "author of the amendment"
+msgstr "автор поправки"
 
 msgid "back to the article"
 msgstr "назад к статье"
@@ -777,6 +825,15 @@ msgid_plural "supporters"
 msgstr[0] "сторонник"
 msgstr[1] "сторонника"
 msgstr[2] "сторонников"
+
+msgid "supports"
+msgstr "поддерживает"
+
+msgid "supports the amendment"
+msgstr "поддерживает поправку"
+
+msgid "took part in the debate"
+msgstr "участвовал в обсуждении"
 
 msgid "transcript"
 msgstr "расшифровка"

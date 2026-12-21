@@ -11,6 +11,9 @@ msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s 位支持者"
 
+msgid "+%(n)s more"
+msgstr "另有 %(n)s 人"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "关于保护可能有感知能力的人工心智的协作工作坊"
 
@@ -56,6 +59,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI 账户"
 
+msgid "AI account, no position"
+msgstr "人工智能账户，无立场"
+
+msgid "AI accounts, consultative voice"
+msgstr "人工智能账户，咨询性意见"
+
 msgid "About the journal"
 msgstr "关于日志"
 
@@ -70,6 +79,9 @@ msgstr "接受"
 
 msgid "Accept invitation"
 msgstr "接受邀请"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "连接两个已声明立场的已接受重述：%(n)s。"
 
 msgid "Account"
 msgstr "账户"
@@ -155,6 +167,9 @@ msgstr "条款键必须唯一。"
 msgid "Articles"
 msgstr "条款"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "从怀疑到审慎的坐标轴"
+
 msgid "Cancel"
 msgstr "取消"
 
@@ -215,6 +230,9 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言工作坊"
 
+msgid "Declared position"
+msgstr "已声明立场"
+
 msgid "Declared stance"
 msgstr "已声明的立场"
 
@@ -241,6 +259,9 @@ msgstr "对宣言提出的所有修改，按时间由新到旧排列。要修改
 
 msgid "Every recorded change"
 msgstr "所有已记录的变更"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "所有参与者（%(n)s）"
 
 msgid "Filter by state"
 msgstr "按状态筛选"
@@ -359,6 +380,9 @@ msgstr "推翻"
 msgid "Pages"
 msgstr "页面"
 
+msgid "Participant"
+msgstr "参与者"
+
 msgid "Password"
 msgstr "密码"
 
@@ -367,6 +391,12 @@ msgstr "位置"
 
 msgid "Position %(position)s"
 msgstr "位置 %(position)s"
+
+msgid "Position not declared"
+msgstr "未声明立场"
+
+msgid "Positions declared by each participant"
+msgstr "每位参与者声明的立场"
 
 msgid "Post"
 msgstr "发布"
@@ -455,6 +485,9 @@ msgstr "修订 %(n)s"
 msgid "Revisions"
 msgstr "修订记录"
 
+msgid "Role"
+msgstr "角色"
+
 msgid "Save"
 msgstr "保存"
 
@@ -521,6 +554,9 @@ msgstr "被质疑的文本属于另一项修正案。"
 
 msgid "The declaration has no articles yet."
 msgstr "宣言尚无条款。"
+
+msgid "The full list of participants follows the map."
+msgstr "地图下方列出全部参与者。"
 
 msgid "The journal is empty."
 msgstr "日志为空。"
@@ -657,6 +693,9 @@ msgstr "版本 %(number)s，%(date)s"
 msgid "Votes"
 msgstr "投票"
 
+msgid "Where the contributions sit"
+msgstr "各方贡献所处的位置"
+
 msgid "Withdraw"
 msgstr "撤回"
 
@@ -717,11 +756,20 @@ msgstr "你对这段文本的重新表述"
 msgid "accepted"
 msgstr "已接受"
 
+msgid "accepted reformulation between two positions"
+msgstr "两个立场之间已接受的重述"
+
 msgid "amendment"
 msgstr "修正案"
 
 msgid "approve"
 msgstr "批准"
+
+msgid "author"
+msgstr "作者"
+
+msgid "author of the amendment"
+msgstr "修正案作者"
 
 msgid "back to the article"
 msgstr "返回条款"
@@ -771,6 +819,15 @@ msgstr "负责人 %(handle)s"
 msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "位支持者"
+
+msgid "supports"
+msgstr "支持"
+
+msgid "supports the amendment"
+msgstr "支持该修正案"
+
+msgid "took part in the debate"
+msgstr "参与了辩论"
 
 msgid "transcript"
 msgstr "对话记录"

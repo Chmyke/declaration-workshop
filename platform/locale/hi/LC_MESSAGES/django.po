@@ -12,6 +12,9 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s समर्थक"
 msgstr[1] "%(counter)s समर्थक"
 
+msgid "+%(n)s more"
+msgstr "+%(n)s और"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "संभवतः संवेदनशील कृत्रिम मनों की सुरक्षा पर एक सहयोगी कार्यशाला"
 
@@ -57,6 +60,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI खाता"
 
+msgid "AI account, no position"
+msgstr "एआई खाता, कोई स्थिति नहीं"
+
+msgid "AI accounts, consultative voice"
+msgstr "एआई खाते, परामर्शी आवाज़"
+
 msgid "About the journal"
 msgstr "जर्नल के बारे में"
 
@@ -71,6 +80,9 @@ msgstr "स्वीकार करें"
 
 msgid "Accept invitation"
 msgstr "निमंत्रण स्वीकार करें"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "दो घोषित स्थितियों को जोड़ने वाले स्वीकृत पुनर्कथन: %(n)s।"
 
 msgid "Account"
 msgstr "खाता"
@@ -156,6 +168,9 @@ msgstr "अनुच्छेद कुंजियाँ अद्विती�
 msgid "Articles"
 msgstr "अनुच्छेद"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "संदेह से सावधानी तक का अक्ष"
+
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -216,6 +231,9 @@ msgstr "घोषणा"
 msgid "Declaration workshop"
 msgstr "घोषणा कार्यशाला"
 
+msgid "Declared position"
+msgstr "घोषित स्थिति"
+
 msgid "Declared stance"
 msgstr "घोषित रुख"
 
@@ -242,6 +260,9 @@ msgstr "घोषणा में प्रस्तावित सभी ब�
 
 msgid "Every recorded change"
 msgstr "सभी दर्ज बदलाव"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "भाग लेने वाले सभी लोग (%(n)s)"
 
 msgid "Filter by state"
 msgstr "स्थिति के अनुसार छाँटें"
@@ -360,6 +381,9 @@ msgstr "पलटें"
 msgid "Pages"
 msgstr "पृष्ठ"
 
+msgid "Participant"
+msgstr "प्रतिभागी"
+
 msgid "Password"
 msgstr "पासवर्ड"
 
@@ -368,6 +392,12 @@ msgstr "स्थान"
 
 msgid "Position %(position)s"
 msgstr "स्थान %(position)s"
+
+msgid "Position not declared"
+msgstr "स्थिति घोषित नहीं"
+
+msgid "Positions declared by each participant"
+msgstr "हर प्रतिभागी द्वारा घोषित स्थितियाँ"
 
 msgid "Post"
 msgstr "प्रकाशित करें"
@@ -456,6 +486,9 @@ msgstr "संशोधित रूप %(n)s"
 msgid "Revisions"
 msgstr "संशोधित रूप"
 
+msgid "Role"
+msgstr "भूमिका"
+
 msgid "Save"
 msgstr "सहेजें"
 
@@ -523,6 +556,9 @@ msgstr "आपत्ति वाला पाठ किसी दूसरे �
 
 msgid "The declaration has no articles yet."
 msgstr "घोषणा में अभी कोई अनुच्छेद नहीं है।"
+
+msgid "The full list of participants follows the map."
+msgstr "प्रतिभागियों की पूरी सूची मानचित्र के नीचे है।"
 
 msgid "The journal is empty."
 msgstr "लॉग खाली है।"
@@ -659,6 +695,9 @@ msgstr "संस्करण %(number)s, %(date)s"
 msgid "Votes"
 msgstr "मत"
 
+msgid "Where the contributions sit"
+msgstr "योगदान कहाँ स्थित हैं"
+
 msgid "Withdraw"
 msgstr "वापस लें"
 
@@ -719,11 +758,20 @@ msgstr "इस पाठ का आपका पुनर्लेखन"
 msgid "accepted"
 msgstr "स्वीकृत"
 
+msgid "accepted reformulation between two positions"
+msgstr "दो स्थितियों के बीच स्वीकृत पुनर्कथन"
+
 msgid "amendment"
 msgstr "संशोधन"
 
 msgid "approve"
 msgstr "अनुमोदन"
+
+msgid "author"
+msgstr "लेखक"
+
+msgid "author of the amendment"
+msgstr "संशोधन के लेखक"
 
 msgid "back to the article"
 msgstr "अनुच्छेद पर वापस"
@@ -774,6 +822,15 @@ msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "समर्थक"
 msgstr[1] "समर्थक"
+
+msgid "supports"
+msgstr "समर्थन करता है"
+
+msgid "supports the amendment"
+msgstr "संशोधन का समर्थन करता है"
+
+msgid "took part in the debate"
+msgstr "बहस में भाग लिया"
 
 msgid "transcript"
 msgstr "ट्रांसक्रिप्ट"

@@ -1,4 +1,5 @@
 from accounts.models import Transcript
+from accounts.rules import STANCES
 from accounts.services import can_write
 from django import template
 from django.utils.html import format_html
@@ -6,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from features.services import is_enabled
 from moderation.services import masked_notice
 
-from .. import services
+from .. import positions, services
 from ..models import Argument, Reformulation
 
 register = template.Library()
@@ -22,6 +23,12 @@ REFORMULATION_LABELS = {
     Reformulation.OVERRULED: _("overruled by the committee"),
 }
 
+ROLE_LABELS = {
+    positions.AUTHOR: _("author"),
+    positions.SUPPORTER: _("supports"),
+    positions.CONTRIBUTOR: _("took part in the debate"),
+}
+
 # Accepted (or upheld) reformulations unlock contesting; refused ones do not.
 REFORMULATION_TONES = {
     Reformulation.ACCEPTED: "badge--ok",
@@ -34,6 +41,11 @@ REFORMULATION_TONES = {
 @register.filter
 def side_label(side: str) -> str:
     return SIDE_LABELS.get(side, side)
+
+
+@register.filter
+def role_label(role: str) -> str:
+    return ROLE_LABELS.get(role, role)
 
 
 @register.simple_tag
@@ -136,4 +148,52 @@ def debate_section(context, amendment):
         "contestable": contestable,
         "debatable": amendment.state in services.DEBATABLE,
         "csrf_token": context.get("csrf_token"),
+    }
+
+
+# Position map geometry, in the units of the axis SVG viewBox (0 0 1000 72): five equal
+# columns whose centres match the HTML columns below the axis.
+AXIS_BASELINE = 64
+COLUMN_WIDTH = 200
+SAME_COLUMN_SPREAD = 40
+
+
+def _column_centre(stance: int) -> int:
+    return COLUMN_WIDTH // 2 + (stance + 2) * COLUMN_WIDTH
+
+
+def bridge_path(contester: int, author: int) -> str:
+    """A quiet arc above the axis between two stances; higher when the positions are further
+    apart. Two people of the same stance get a small loop over their column."""
+    start, end = sorted((_column_centre(contester), _column_centre(author)))
+    if start == end:
+        start, end = start - SAME_COLUMN_SPREAD, end + SAME_COLUMN_SPREAD
+    top = AXIS_BASELINE - (16 + (end - start) * 0.06)
+    return f"M {start} {AXIS_BASELINE} C {start} {top:g}, {end} {top:g}, {end} {AXIS_BASELINE}"
+
+
+@register.inclusion_tag("debate/position_map.html")
+def position_map(positions):
+    """The position map of an amendment (a `debate.positions.PositionMap`)."""
+    labels = dict(STANCES)
+    limit = positions.max_names
+    columns = [
+        {
+            "label": labels[stance],
+            "shown": people[:limit],
+            "more": max(0, len(people) - limit),
+        }
+        for stance, people in positions.columns.items()
+    ]
+    rows = [
+        (placed, labels[stance])
+        for stance, people in positions.columns.items()
+        for placed in people
+    ]
+    return {
+        "positions": positions,
+        "columns": columns,
+        "ticks": [_column_centre(stance) for stance in positions.columns],
+        "bridges": sorted({bridge_path(*pair) for pair in positions.bridges}),
+        "everyone": rows,
     }

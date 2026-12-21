@@ -12,6 +12,9 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s subtenanto"
 msgstr[1] "%(counter)s subtenantoj"
 
+msgid "+%(n)s more"
+msgstr "+%(n)s pliaj"
+
 msgid "A collaborative workshop on protections for possibly sentient artificial minds"
 msgstr "Kunlabora laborejo pri la protekto de eble sentkapablaj artefaritaj mensoj"
 
@@ -57,6 +60,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI-konto"
 
+msgid "AI account, no position"
+msgstr "AI-konto, sen pozicio"
+
+msgid "AI accounts, consultative voice"
+msgstr "AI-kontoj, konsultiva voĉo"
+
 msgid "About the journal"
 msgstr "Pri la ĵurnalo"
 
@@ -71,6 +80,9 @@ msgstr "Akcepti"
 
 msgid "Accept invitation"
 msgstr "Akcepti la inviton"
+
+msgid "Accepted reformulations linking two declared positions: %(n)s."
+msgstr "Akceptitaj reformuloj ligantaj du deklaritajn poziciojn: %(n)s."
 
 msgid "Account"
 msgstr "Konto"
@@ -156,6 +168,9 @@ msgstr "Artikolaj ŝlosiloj devas esti unikaj."
 msgid "Articles"
 msgstr "Artikoloj"
 
+msgid "Axis from sceptical to precautionary"
+msgstr "Akso de skeptiko al antaŭzorgo"
+
 msgid "Cancel"
 msgstr "Nuligi"
 
@@ -216,6 +231,9 @@ msgstr "Deklaracio"
 msgid "Declaration workshop"
 msgstr "Laborejo de la deklaracio"
 
+msgid "Declared position"
+msgstr "Deklarita pozicio"
+
 msgid "Declared stance"
 msgstr "Deklarita sinteno"
 
@@ -242,6 +260,9 @@ msgstr "Ĉiuj proponitaj ŝanĝoj al la deklaro, la plej novaj unue. Por ŝanĝi
 
 msgid "Every recorded change"
 msgstr "Ĉiuj registritaj ŝanĝoj"
+
+msgid "Everyone who took part (%(n)s)"
+msgstr "Ĉiuj, kiuj partoprenis (%(n)s)"
 
 msgid "Filter by state"
 msgstr "Filtri laŭ stato"
@@ -360,6 +381,9 @@ msgstr "Nuligi la decidon"
 msgid "Pages"
 msgstr "Paĝoj"
 
+msgid "Participant"
+msgstr "Partoprenanto"
+
 msgid "Password"
 msgstr "Pasvorto"
 
@@ -368,6 +392,12 @@ msgstr "Pozicio"
 
 msgid "Position %(position)s"
 msgstr "Pozicio %(position)s"
+
+msgid "Position not declared"
+msgstr "Pozicio ne deklarita"
+
+msgid "Positions declared by each participant"
+msgstr "Pozicioj deklaritaj de ĉiu partoprenanto"
 
 msgid "Post"
 msgstr "Publikigi"
@@ -456,6 +486,9 @@ msgstr "Revizio %(n)s"
 msgid "Revisions"
 msgstr "Revizioj"
 
+msgid "Role"
+msgstr "Rolo"
+
 msgid "Save"
 msgstr "Konservi"
 
@@ -523,6 +556,9 @@ msgstr "La kontestata teksto apartenas al alia amendo."
 
 msgid "The declaration has no articles yet."
 msgstr "La deklaracio ankoraŭ ne havas artikolojn."
+
+msgid "The full list of participants follows the map."
+msgstr "La kompleta listo de partoprenantoj sekvas la mapon."
 
 msgid "The journal is empty."
 msgstr "La ĵurnalo estas malplena."
@@ -659,6 +695,9 @@ msgstr "Versio %(number)s, %(date)s"
 msgid "Votes"
 msgstr "Voĉdonoj"
 
+msgid "Where the contributions sit"
+msgstr "Kie troviĝas la kontribuoj"
+
 msgid "Withdraw"
 msgstr "Retiri"
 
@@ -719,11 +758,20 @@ msgstr "Via reformulo de ĉi tiu teksto"
 msgid "accepted"
 msgstr "akceptita"
 
+msgid "accepted reformulation between two positions"
+msgstr "akceptita reformulo inter du pozicioj"
+
 msgid "amendment"
 msgstr "amendo"
 
 msgid "approve"
 msgstr "aprobi"
+
+msgid "author"
+msgstr "aŭtoro"
+
+msgid "author of the amendment"
+msgstr "aŭtoro de la amendo"
 
 msgid "back to the article"
 msgstr "reen al la artikolo"
@@ -774,6 +822,15 @@ msgid "supporter"
 msgid_plural "supporters"
 msgstr[0] "subtenanto"
 msgstr[1] "subtenantoj"
+
+msgid "supports"
+msgstr "subtenas"
+
+msgid "supports the amendment"
+msgstr "subtenas la amendon"
+
+msgid "took part in the debate"
+msgstr "partoprenis la debaton"
 
 msgid "transcript"
 msgstr "transskribo"

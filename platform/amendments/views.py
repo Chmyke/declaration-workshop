@@ -2,6 +2,7 @@ from functools import wraps
 
 from accounts.services import can_write, resolve_actor, resolve_transcript
 from core.http import is_htmx
+from debate.positions import build_map
 from declaration.models import Article
 from declaration.services import current_version, word_diff
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -10,7 +11,7 @@ from django.db import transaction
 from django.db.models import Count, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-from features.services import require_module
+from features.services import is_enabled, require_module
 
 from . import services
 from .forms import ProposalForm, RevisionForm
@@ -119,6 +120,8 @@ def detail(request, pk):
             "title_diff": title_diff,
             "body_diff": body_diff,
             "founding_items": amendment.founding_items.all(),
+            # People and bridges belong to the debate: no map while the debate is switched off.
+            "position_map": build_map(amendment) if is_enabled("debate") else None,
             "is_author": user.is_authenticated
             and user.pk in (amendment.author_id, amendment.author.responsible_id),
             "author_is_ai": amendment.author.kind == "ai",

@@ -977,6 +977,189 @@ del {
   color: var(--accent-ink);
 }
 
+/* ---------- Position map (amendment page) ---------- */
+
+.position-map {
+  margin-block-start: var(--s6);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+
+.position-map__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.position-map__head h2 {
+  margin: 0;
+}
+
+/* The SVG has no text: in right-to-left pages it is mirrored so that the arcs stay above
+   the columns, which the grid below already lays out from the start of the line. */
+.position-map__axis {
+  display: block;
+  inline-size: 100%;
+  block-size: 72px;
+  margin-block-start: var(--s3);
+  overflow: visible;
+}
+
+[dir="rtl"] .position-map__axis {
+  transform: scaleX(-1);
+}
+
+.position-map__line,
+.position-map__tick {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.position-map__tick {
+  stroke-width: 1;
+}
+
+.position-map__bridge {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  animation: rom-fade-in var(--dur-arrive) var(--ease-out) both;
+}
+
+.position-map__columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.position-map__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  padding-inline: var(--s1);
+  text-align: center;
+}
+
+.position-map__column .caps {
+  margin: 0;
+}
+
+.position-map__people {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.position-map__people--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+}
+
+.position-map__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 0;
+  animation: rom-arrive var(--dur-arrive) var(--ease-out) both;
+}
+
+.position-map__people--inline .position-map__person {
+  flex-direction: row;
+  gap: var(--s1);
+}
+
+.position-map__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.position-map__mark {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.position-map__mark--author {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent);
+}
+
+.position-map__mark--supporter {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.position-map__mark--ai {
+  border-color: var(--ai);
+  border-radius: 2px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.position-map__arc {
+  display: inline-block;
+  inline-size: 18px;
+  block-size: 8px;
+  border: 1.25px dashed var(--ok);
+  border-block-end: 0;
+  border-start-start-radius: 9px 8px;
+  border-start-end-radius: 9px 8px;
+}
+
+.position-map__apart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+  margin-block-start: var(--s4);
+  padding-block-start: var(--s3);
+  border-block-start: 1px solid var(--line);
+}
+
+.position-map__apart .caps {
+  margin-block-end: var(--s2);
+}
+
+.position-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  align-items: center;
+  margin: var(--s4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.position-map__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.position-map__all {
+  margin-block-start: var(--s3);
+}
+
+.position-map__table {
+  inline-size: 100%;
+  margin-block-start: var(--s2);
+}
+
 /* ---------- Footer ---------- */
 
 .foot {
@@ -1094,6 +1277,10 @@ del {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .position-map {
+    padding-inline: var(--s3);
+  }
+
   .nav {
     margin-inline-start: 0;
   }
@@ -1103,7 +1290,8 @@ del {
 
 @media (prefers-reduced-motion: reduce) {
   .is-arriving,
-  .is-rolling-in {
+  .is-rolling-in,
+  .position-map__person {
     animation-name: rom-fade-in;
   }
 
