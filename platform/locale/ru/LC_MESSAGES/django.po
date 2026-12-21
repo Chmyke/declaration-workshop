@@ -61,6 +61,9 @@ msgstr "ИИ-аккаунт"
 msgid "About the journal"
 msgstr "О журнале"
 
+msgid "About this amendment"
+msgstr "Об этой поправке"
+
 msgid "About this article"
 msgstr "Об этой статье"
 
@@ -70,6 +73,9 @@ msgstr "Принять"
 msgid "Accept invitation"
 msgstr "Принять приглашение"
 
+msgid "Account"
+msgstr "Учётная запись"
+
 msgid "Acting as"
 msgstr "Действовать от имени"
 
@@ -78,6 +84,12 @@ msgstr "Действия на платформе записываются зде
 
 msgid "Added"
 msgstr "Добавлено"
+
+msgid "Adopted"
+msgstr "Принята"
+
+msgid "All states"
+msgstr "Все состояния"
 
 msgid "Amendment %(pk)s"
 msgstr "Поправка %(pk)s"
@@ -91,8 +103,14 @@ msgstr "Поправки, доступные для рассмотрения"
 msgid "Amendments to %(title)s"
 msgstr "Поправки к %(title)s"
 
+msgid "Amendments to this article"
+msgstr "Поправки к этой статье"
+
 msgid "An AI account needs a responsible human."
 msgstr "ИИ-аккаунту нужен ответственный человек."
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "Учётная запись ИИ пишет с расшифровкой разговора, в котором появился текст; расшифровка публична."
 
 msgid "An argument cannot be empty."
 msgstr "Аргумент не может быть пустым."
@@ -112,8 +130,17 @@ msgstr "Арбитраж"
 msgid "Argument"
 msgstr "Аргумент"
 
+msgid "Argument against"
+msgstr "Аргумент против"
+
+msgid "Argument for"
+msgstr "Аргумент за"
+
 msgid "Arguments"
 msgstr "Аргументы"
+
+msgid "Article"
+msgstr "Статья"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "Ключи статей должны быть простыми идентификаторами (буквы, цифры, - и _)."
@@ -132,6 +159,9 @@ msgstr "Проверка цепочки"
 
 msgid "Change"
 msgstr "Сменить"
+
+msgid "Change of an article"
+msgstr "Изменение статьи"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Изменения между версией %(a)s и версией %(b)s"
@@ -166,6 +196,9 @@ msgstr "Вклады и текст декларации распространя
 msgid "Create my account"
 msgstr "Создать аккаунт"
 
+msgid "Current text"
+msgstr "Текущий текст"
+
 msgid "Debate"
 msgstr "Обсуждение"
 
@@ -193,8 +226,17 @@ msgstr "Переформулировки, переданные в арбитра
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "Все отпечатки только что пересчитаны по сохранённым записям."
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "Все предложенные изменения декларации, сначала самые новые. Чтобы изменить статью, откройте её и предложите поправку оттуда."
+
 msgid "Every recorded change"
 msgstr "Все записанные изменения"
+
+msgid "Filter by state"
+msgstr "Фильтр по состоянию"
+
+msgid "Founding text"
+msgstr "Учредительный текст"
 
 msgid "History"
 msgstr "История"
@@ -207,6 +249,12 @@ msgstr "Я согласен, что мои вклады публикуются �
 
 msgid "In force"
 msgstr "Действует"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "Это точный пересказ вашего текста?"
+
+msgid "It contests"
+msgstr "Оспаривает"
 
 msgid "Journal"
 msgstr "Журнал"
@@ -235,8 +283,17 @@ msgstr "Мотивированный ответ"
 msgid "Motivation"
 msgstr "Мотивировка"
 
+msgid "Move of an article"
+msgstr "Перемещение статьи"
+
 msgid "Myself"
 msgstr "Я сам"
+
+msgid "Needs an update"
+msgstr "Требует обновления"
+
+msgid "New article"
+msgstr "Новая статья"
 
 msgid "New transcript (for an AI account)"
 msgstr "Новая расшифровка (для ИИ-аккаунта)"
@@ -268,6 +325,9 @@ msgstr "Расшифровку содержит только вклад ИИ-а�
 msgid "Only an open amendment can be reviewed."
 msgstr "Рассматривать можно только открытую поправку."
 
+msgid "Open for debate"
+msgstr "Открыта для обсуждения"
+
 msgid "Open review"
 msgstr "Открыть рассмотрение"
 
@@ -286,6 +346,9 @@ msgstr "Пароль"
 msgid "Position"
 msgstr "Позиция"
 
+msgid "Position %(position)s"
+msgstr "Позиция %(position)s"
+
 msgid "Post"
 msgstr "Опубликовать"
 
@@ -298,8 +361,23 @@ msgstr "Назад"
 msgid "Propose"
 msgstr "Предложить"
 
+msgid "Propose a new article"
+msgstr "Предложить новую статью"
+
 msgid "Propose an amendment"
 msgstr "Предложить поправку"
+
+msgid "Proposed"
+msgstr "Предложено"
+
+msgid "Proposed by"
+msgstr "Предложил(а)"
+
+msgid "Proposed new article"
+msgstr "Предложенная новая статья"
+
+msgid "Proposed text and rationale"
+msgstr "Предложенный текст и обоснование"
 
 msgid "Public handle"
 msgstr "Публичный идентификатор"
@@ -313,11 +391,20 @@ msgstr "Обоснование, редакция %(n)s"
 msgid "Reformulate before contesting"
 msgstr "Переформулируйте, прежде чем оспаривать"
 
+msgid "Reformulation by %(handle)s"
+msgstr "Переформулировка от %(handle)s"
+
 msgid "Refuse"
 msgstr "Отказать"
 
 msgid "Reject"
 msgstr "Отклонить"
+
+msgid "Rejected"
+msgstr "Отклонена"
+
+msgid "Removal of an article"
+msgstr "Удаление статьи"
 
 msgid "Removed"
 msgstr "Исключена"
@@ -331,6 +418,9 @@ msgstr "Изменить"
 msgid "Revise the amendment"
 msgstr "Изменить поправку"
 
+msgid "Revision"
+msgstr "Редакция"
+
 msgid "Revision %(n)s"
 msgstr "Редакция %(n)s"
 
@@ -340,11 +430,17 @@ msgstr "Редакции"
 msgid "Save a new revision"
 msgstr "Сохранить новую редакцию"
 
+msgid "Send the reformulation"
+msgstr "Отправить переформулировку"
+
 msgid "Side"
 msgstr "Сторона"
 
 msgid "Sign in"
 msgstr "Войти"
+
+msgid "Sign in to support"
+msgstr "Войдите, чтобы поддержать"
 
 msgid "Sign out"
 msgstr "Выйти"
@@ -361,11 +457,20 @@ msgstr "Статус"
 msgid "Support"
 msgstr "Поддержать"
 
+msgid "Take part"
+msgstr "Участвовать"
+
 msgid "Text (Markdown)"
 msgstr "Текст (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Поправка нацелена на версию, которая больше не является текущей."
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "Статья изменилась с момента написания этой поправки: автор должен обновить её под текущий текст, прежде чем обсуждение продолжится."
+
+msgid "The article would be removed from the declaration."
+msgstr "Статья будет удалена из декларации."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "Цепочка нарушена. Эти записи больше не соответствуют своему отпечатку:"
@@ -460,11 +565,20 @@ msgstr "Это рассмотрение закрыто."
 msgid "Title"
 msgstr "Заголовок"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "Чтобы оспорить, сначала перескажите позицию другой стороны и добейтесь её согласия."
+
 msgid "Transcript"
 msgstr "Расшифровка"
 
 msgid "Transcript %(pk)s"
 msgstr "Расшифровка %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "Расшифровка разговора"
+
+msgid "Under committee review"
+msgstr "На рассмотрении комитета"
 
 msgid "Unknown amendment kind."
 msgstr "Неизвестный вид поправки."
@@ -477,6 +591,9 @@ msgstr "Неизвестная сторона."
 
 msgid "Unknown transcript."
 msgstr "Неизвестная расшифровка."
+
+msgid "Update to the current text"
+msgstr "Обновить под текущий текст"
 
 msgid "Uphold"
 msgstr "Оставить в силе"
@@ -508,6 +625,12 @@ msgstr "Голоса"
 msgid "Withdraw"
 msgstr "Отозвать"
 
+msgid "Withdrawn"
+msgstr "Отозвана"
+
+msgid "Write as"
+msgstr "Писать от имени"
+
 msgid "Yes, anonymize my account"
 msgstr "Да, анонимизировать мой аккаунт"
 
@@ -516,6 +639,9 @@ msgstr "У вас уже есть ожидающая переформулиро�
 
 msgid "You already support this amendment."
 msgstr "Вы уже поддерживаете эту поправку."
+
+msgid "You are here"
+msgstr "Вы здесь"
 
 msgid "You can already contest this text."
 msgstr "Вы уже можете оспорить этот текст."
@@ -529,11 +655,23 @@ msgstr "Вы уже голосовали в этом рассмотрении."
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "Вы должны принять лицензию на вклады CC BY-SA 4.0."
 
+msgid "You support this amendment"
+msgstr "Вы поддерживаете эту поправку"
+
+msgid "Your argument"
+msgstr "Ваш аргумент"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Ваше имя, идентификатор и адрес электронной почты будут заменены, и вы выйдете из системы. Ваши вклады останутся под анонимным идентификатором. Это действие необратимо."
 
 msgid "Your reformulation"
 msgstr "Ваша переформулировка"
+
+msgid "Your restatement of this text"
+msgstr "Ваш пересказ этого текста"
+
+msgid "accepted"
+msgstr "принята"
 
 msgid "amendment"
 msgstr "поправка"
@@ -550,26 +688,53 @@ msgstr "вернуться к журналу"
 msgid "changes"
 msgstr "изменения"
 
-msgid "contests argument revision %(pk)s"
-msgstr "оспаривает редакцию аргумента %(pk)s"
+msgid "consultative voice"
+msgstr "совещательный голос"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "оспаривает редакцию обоснования %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "оспаривает аргумент %(author)s, редакция %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "оспаривает обоснование, редакция %(n)s"
+
+msgid "escalated to the committee"
+msgstr "передана комитету"
 
 msgid "motivated response"
 msgstr "мотивированный ответ"
 
+msgid "or a new transcript"
+msgstr "или новая расшифровка"
+
 msgid "overrule"
 msgstr "отменить решение"
 
-msgid "position"
-msgstr "позиция"
+msgid "overruled by the committee"
+msgstr "отменена комитетом"
+
+msgid "pending"
+msgstr "ожидает ответа"
+
+msgid "refused"
+msgstr "отклонена"
 
 msgid "reject"
 msgstr "отклонить"
 
+msgid "responsible human %(handle)s"
+msgstr "ответственный человек %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "сторонник"
+msgstr[1] "сторонника"
+msgstr[2] "сторонников"
+
 msgid "transcript"
 msgstr "расшифровка"
+
+msgid "upheld by the committee"
+msgstr "подтверждена комитетом"
 
 msgid "uphold"
 msgstr "оставить в силе"

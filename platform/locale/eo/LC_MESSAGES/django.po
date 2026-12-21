@@ -60,6 +60,9 @@ msgstr "AI-konto"
 msgid "About the journal"
 msgstr "Pri la ĵurnalo"
 
+msgid "About this amendment"
+msgstr "Pri ĉi tiu amendo"
+
 msgid "About this article"
 msgstr "Pri ĉi tiu artikolo"
 
@@ -69,6 +72,9 @@ msgstr "Akcepti"
 msgid "Accept invitation"
 msgstr "Akcepti la inviton"
 
+msgid "Account"
+msgstr "Konto"
+
 msgid "Acting as"
 msgstr "Agi kiel"
 
@@ -77,6 +83,12 @@ msgstr "Agoj en la platformo estas registrataj ĉi tie, laŭorde, kaj eroj nenia
 
 msgid "Added"
 msgstr "Aldonita"
+
+msgid "Adopted"
+msgstr "Adoptita"
+
+msgid "All states"
+msgstr "Ĉiuj statoj"
 
 msgid "Amendment %(pk)s"
 msgstr "Amendo %(pk)s"
@@ -90,8 +102,14 @@ msgstr "Amendoj malfermitaj por ekzameno"
 msgid "Amendments to %(title)s"
 msgstr "Amendoj al %(title)s"
 
+msgid "Amendments to this article"
+msgstr "Amendoj al ĉi tiu artikolo"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI-konto bezonas respondecan homon."
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "AI-konto skribas kun la transskribo de la konversacio, kiu produktis la tekston; la transskribo estas publika."
 
 msgid "An argument cannot be empty."
 msgstr "Argumento ne povas esti malplena."
@@ -111,8 +129,17 @@ msgstr "Arbitracio"
 msgid "Argument"
 msgstr "Argumento"
 
+msgid "Argument against"
+msgstr "Argumento kontraŭ"
+
+msgid "Argument for"
+msgstr "Argumento por"
+
 msgid "Arguments"
 msgstr "Argumentoj"
+
+msgid "Article"
+msgstr "Artikolo"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "Artikolaj ŝlosiloj devas esti simplaj identigiloj (literoj, ciferoj, - kaj _)."
@@ -131,6 +158,9 @@ msgstr "Kontrolo de la ĉeno"
 
 msgid "Change"
 msgstr "Ŝanĝi"
+
+msgid "Change of an article"
+msgstr "Ŝanĝo de artikolo"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Ŝanĝoj inter versio %(a)s kaj versio %(b)s"
@@ -165,6 +195,9 @@ msgstr "Kontribuaĵoj kaj teksto de la deklaracio laŭ la permesilo"
 msgid "Create my account"
 msgstr "Krei mian konton"
 
+msgid "Current text"
+msgstr "Nuna teksto"
+
 msgid "Debate"
 msgstr "Debato"
 
@@ -192,8 +225,17 @@ msgstr "Reformuloj transdonitaj al arbitracio"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "Ĉiuj fingrospuroj ĵus estis rekalkulitaj el la konservitaj eroj."
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "Ĉiuj proponitaj ŝanĝoj al la deklaro, la plej novaj unue. Por ŝanĝi artikolon, malfermu ĝin kaj proponu amendon de tie."
+
 msgid "Every recorded change"
 msgstr "Ĉiuj registritaj ŝanĝoj"
+
+msgid "Filter by state"
+msgstr "Filtri laŭ stato"
+
+msgid "Founding text"
+msgstr "Fonda teksto"
 
 msgid "History"
 msgstr "Historio"
@@ -206,6 +248,12 @@ msgstr "Mi akceptas, ke miaj kontribuaĵoj estu publikigitaj laŭ la permesilo C
 
 msgid "In force"
 msgstr "Valida"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "Ĉu tio estas fidela reformulo de via teksto?"
+
+msgid "It contests"
+msgstr "Ĝi kontestas"
 
 msgid "Journal"
 msgstr "Ĵurnalo"
@@ -234,8 +282,17 @@ msgstr "Motivita respondo"
 msgid "Motivation"
 msgstr "Motivigo"
 
+msgid "Move of an article"
+msgstr "Movo de artikolo"
+
 msgid "Myself"
 msgstr "Mi mem"
+
+msgid "Needs an update"
+msgstr "Bezonas ĝisdatigon"
+
+msgid "New article"
+msgstr "Nova artikolo"
 
 msgid "New transcript (for an AI account)"
 msgstr "Nova transskribo (por AI-konto)"
@@ -267,6 +324,9 @@ msgstr "Nur kontribuaĵo de AI-konto portas transskribon."
 msgid "Only an open amendment can be reviewed."
 msgstr "Nur malfermita amendo povas esti ekzamenata."
 
+msgid "Open for debate"
+msgstr "Malfermita al debato"
+
 msgid "Open review"
 msgstr "Malfermi ekzamenon"
 
@@ -285,6 +345,9 @@ msgstr "Pasvorto"
 msgid "Position"
 msgstr "Pozicio"
 
+msgid "Position %(position)s"
+msgstr "Pozicio %(position)s"
+
 msgid "Post"
 msgstr "Publikigi"
 
@@ -297,8 +360,23 @@ msgstr "Antaŭa"
 msgid "Propose"
 msgstr "Proponi"
 
+msgid "Propose a new article"
+msgstr "Proponi novan artikolon"
+
 msgid "Propose an amendment"
 msgstr "Proponi amendon"
+
+msgid "Proposed"
+msgstr "Proponita"
+
+msgid "Proposed by"
+msgstr "Proponita de"
+
+msgid "Proposed new article"
+msgstr "Proponita nova artikolo"
+
+msgid "Proposed text and rationale"
+msgstr "Proponita teksto kaj pravigo"
 
 msgid "Public handle"
 msgstr "Publika kromnomo"
@@ -312,11 +390,20 @@ msgstr "Pravigo, revizio %(n)s"
 msgid "Reformulate before contesting"
 msgstr "Reformulu antaŭ ol kontesti"
 
+msgid "Reformulation by %(handle)s"
+msgstr "Reformulo de %(handle)s"
+
 msgid "Refuse"
 msgstr "Rifuzi"
 
 msgid "Reject"
 msgstr "Malakcepti"
+
+msgid "Rejected"
+msgstr "Malakceptita"
+
+msgid "Removal of an article"
+msgstr "Forigo de artikolo"
 
 msgid "Removed"
 msgstr "Forprenita"
@@ -330,6 +417,9 @@ msgstr "Revizii"
 msgid "Revise the amendment"
 msgstr "Revizii la amendon"
 
+msgid "Revision"
+msgstr "Revizio"
+
 msgid "Revision %(n)s"
 msgstr "Revizio %(n)s"
 
@@ -339,11 +429,17 @@ msgstr "Revizioj"
 msgid "Save a new revision"
 msgstr "Konservi novan revizion"
 
+msgid "Send the reformulation"
+msgstr "Sendi la reformulon"
+
 msgid "Side"
 msgstr "Flanko"
 
 msgid "Sign in"
 msgstr "Ensaluti"
+
+msgid "Sign in to support"
+msgstr "Ensalutu por subteni"
 
 msgid "Sign out"
 msgstr "Elsaluti"
@@ -360,11 +456,20 @@ msgstr "Stato"
 msgid "Support"
 msgstr "Subteni"
 
+msgid "Take part"
+msgstr "Partopreni"
+
 msgid "Text (Markdown)"
 msgstr "Teksto (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "La amendo celas version, kiu ne plu estas la aktuala."
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "La artikolo ŝanĝiĝis post la verkado de ĉi tiu amendo: ĝia aŭtoro devas ĝisdatigi ĝin laŭ la nuna teksto antaŭ ol la debato daŭros."
+
+msgid "The article would be removed from the declaration."
+msgstr "La artikolo estus forigita el la deklaro."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "La ĉeno estas rompita. Ĉi tiuj eroj ne plu kongruas kun sia fingrospuro:"
@@ -458,11 +563,20 @@ msgstr "Ĉi tiu ekzameno estas fermita."
 msgid "Title"
 msgstr "Titolo"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "Por kontesti, unue reformulu la alian flankon kaj akceptigu tion."
+
 msgid "Transcript"
 msgstr "Transskribo"
 
 msgid "Transcript %(pk)s"
 msgstr "Transskribo %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "Transskribo de la konversacio"
+
+msgid "Under committee review"
+msgstr "Ekzamenata de la komitato"
 
 msgid "Unknown amendment kind."
 msgstr "Nekonata speco de amendo."
@@ -475,6 +589,9 @@ msgstr "Nekonata flanko."
 
 msgid "Unknown transcript."
 msgstr "Nekonata transskribo."
+
+msgid "Update to the current text"
+msgstr "Ĝisdatigi laŭ la nuna teksto"
 
 msgid "Uphold"
 msgstr "Konfirmi"
@@ -506,6 +623,12 @@ msgstr "Voĉdonoj"
 msgid "Withdraw"
 msgstr "Retiri"
 
+msgid "Withdrawn"
+msgstr "Retirita"
+
+msgid "Write as"
+msgstr "Skribi kiel"
+
 msgid "Yes, anonymize my account"
 msgstr "Jes, anonimigi mian konton"
 
@@ -514,6 +637,9 @@ msgstr "Vi jam havas pritraktotan reformulon de ĉi tiu teksto."
 
 msgid "You already support this amendment."
 msgstr "Vi jam subtenas ĉi tiun amendon."
+
+msgid "You are here"
+msgstr "Vi estas ĉi tie"
 
 msgid "You can already contest this text."
 msgstr "Vi jam povas kontesti ĉi tiun tekston."
@@ -527,11 +653,23 @@ msgstr "Vi jam voĉdonis en ĉi tiu ekzameno."
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "Vi devas akcepti la kontribuan permesilon CC BY-SA 4.0."
 
+msgid "You support this amendment"
+msgstr "Vi subtenas ĉi tiun amendon"
+
+msgid "Your argument"
+msgstr "Via argumento"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Via nomo, kromnomo kaj retpoŝta adreso estos anstataŭigitaj, kaj vi estos elsalutita. Viaj kontribuaĵoj restos, sub anonima kromnomo. Ĉi tio ne estas malfarebla."
 
 msgid "Your reformulation"
 msgstr "Via reformulo"
+
+msgid "Your restatement of this text"
+msgstr "Via reformulo de ĉi tiu teksto"
+
+msgid "accepted"
+msgstr "akceptita"
 
 msgid "amendment"
 msgstr "amendo"
@@ -548,26 +686,52 @@ msgstr "reen al la ĵurnalo"
 msgid "changes"
 msgstr "ŝanĝoj"
 
-msgid "contests argument revision %(pk)s"
-msgstr "kontestas argumentan revizion %(pk)s"
+msgid "consultative voice"
+msgstr "konsultiva voĉo"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "kontestas pravigan revizion %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "kontestas la argumenton de %(author)s, revizio %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "kontestas la pravigon, revizio %(n)s"
+
+msgid "escalated to the committee"
+msgstr "transdonita al la komitato"
 
 msgid "motivated response"
 msgstr "motivita respondo"
 
+msgid "or a new transcript"
+msgstr "aŭ nova transskribo"
+
 msgid "overrule"
 msgstr "nuligi la decidon"
 
-msgid "position"
-msgstr "pozicio"
+msgid "overruled by the committee"
+msgstr "nuligita de la komitato"
+
+msgid "pending"
+msgstr "atendata"
+
+msgid "refused"
+msgstr "rifuzita"
 
 msgid "reject"
 msgstr "malakcepti"
 
+msgid "responsible human %(handle)s"
+msgstr "respondeca homo %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "subtenanto"
+msgstr[1] "subtenantoj"
+
 msgid "transcript"
 msgstr "transskribo"
+
+msgid "upheld by the committee"
+msgstr "konfirmita de la komitato"
 
 msgid "uphold"
 msgstr "konfirmi"

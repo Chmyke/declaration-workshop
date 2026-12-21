@@ -32,5 +32,14 @@
         <dd><a href="{% url 'journal' %}">{% trans "Every recorded change" %}</a></dd>
       </dl>
     </section>
+    {% if_module "amendments" %}
+      <section>
+        <h2>{% trans "Amendments" %}</h2>
+        <p class="inline-list">
+          <a class="btn btn--small" href="{% url 'article_amendments' article.key %}">{% trans "Amendments to this article" %}</a>
+          {% if user.is_authenticated and not current.is_deleted %}<a class="btn btn--primary btn--small" href="{% url 'amendment_propose' article.key %}">{% trans "Propose an amendment" %}</a>{% endif %}
+        </p>
+      </section>
+    {% endif_module %}
   </aside>
 {% endblock %}

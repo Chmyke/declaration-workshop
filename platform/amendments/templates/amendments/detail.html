@@ -1,44 +1,146 @@
 {% extends "base.html" %}
-{% load i18n debate_tags moderation_tags %}
+{% load i18n debate_tags moderation_tags amendment_tags %}
 {% block title %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endblock %}
+{% block page_class %}page--detail{% endblock %}
 {% block content %}
-  <h1>{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}</h1>
   {% masked_notice amendment as masked %}
-  <p>{{ amendment.kind }}, {{ amendment.state }}, {{ amendment.author.public_handle }}</p>
-  {% if amendment.target_version %}
-    <p><a href="{% url 'article' amendment.target_version.article.key %}">{{ amendment.target_version }}</a></p>
+  {% with target=amendment.target_version %}
+  <ol class="crumbs" aria-label="{% trans 'You are here' %}">
+    <li><a href="{% url 'home' %}">{% trans "Declaration" %}</a></li>
+    {% if target %}<li><a href="{% url 'article' target.article.key %}">{{ target.title }}</a></li>{% endif %}
+    <li><a href="{% url 'amendment_list_all' %}">{% trans "Amendments" %}</a></li>
+  </ol>
+  <p class="caps">{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %} · {{ amendment.kind|kind_label }}</p>
+  <h1>{% if not masked and latest.proposed_title %}{{ latest.proposed_title }}{% elif target %}{{ target.title }}{% else %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% endif %}</h1>
+  {% if masked %}<p class="notice notice--contested">{{ masked }}</p>{% endif %}
+  {% for message in errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
+  {% if amendment.state == "needs_update" %}
+    <p class="notice">{% trans "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on." %}</p>
   {% endif %}
-  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
-  {% if founding_items %}
-    <h2>{% trans "Articles" %}</h2>
-    <ul>{% for item in founding_items %}<li>{{ item.position }}. {% if masked %}{{ masked }}{% else %}{{ item.title }}{% endif %} ({{ item.key }})</li>{% endfor %}</ul>
+
+  {% if not masked %}
+    {% if amendment.kind == "modify" %}
+      <div class="compare">
+        <div class="compare__side compare__side--current">
+          <p class="caps">{% trans "Current text" %}</p>
+          <p class="meta">{% blocktrans with number=target.number date=target.created_at|date:"Y-m-d" %}Version {{ number }}, {{ date }}{% endblocktrans %}</p>
+          <h2 class="compare__title">{{ target.title }}</h2>
+          <div class="compare__text diff-text">{{ target.body }}</div>
+        </div>
+        <div class="compare__side compare__side--proposed">
+          <p class="caps">{% trans "Proposed" %}</p>
+          <p class="meta">{% blocktrans with n=latest.number %}Revision {{ n }}{% endblocktrans %}, {{ latest.created_at|date:"Y-m-d" }}</p>
+          <h2 class="compare__title">{% include "declaration/word_diff.html" with segments=title_diff %}</h2>
+          <div class="compare__text diff-text">{% include "declaration/word_diff.html" with segments=body_diff %}</div>
+        </div>
+      </div>
+      <p class="meta diff-legend"><ins class="diff-ins">{% trans "Added" %}</ins> <del class="diff-del">{% trans "Deleted" %}</del></p>
+    {% elif amendment.kind == "delete" %}
+      <div class="compare">
+        <div class="compare__side compare__side--current">
+          <p class="caps">{% trans "Current text" %}</p>
+          <p class="meta">{% blocktrans with number=target.number date=target.created_at|date:"Y-m-d" %}Version {{ number }}, {{ date }}{% endblocktrans %}</p>
+          <h2 class="compare__title"><del class="diff-del">{{ target.title }}</del></h2>
+          <div class="compare__text diff-text"><del class="diff-del">{{ target.body }}</del></div>
+        </div>
+        <div class="compare__side compare__side--proposed">
+          <p class="caps">{% trans "Proposed" %}</p>
+          <p>{% trans "The article would be removed from the declaration." %}</p>
+        </div>
+      </div>
+    {% elif amendment.kind == "move" %}
+      <div class="compare">
+        <div class="compare__side compare__side--current">
+          <p class="caps">{% trans "Current text" %}</p>
+          <h2 class="compare__title">{{ target.title }}</h2>
+          <p>{% blocktrans with position=target.position %}Position {{ position }}{% endblocktrans %}</p>
+        </div>
+        <div class="compare__side compare__side--proposed">
+          <p class="caps">{% trans "Proposed" %}</p>
+          <h2 class="compare__title">{{ target.title }}</h2>
+          <p><ins class="diff-ins">{% blocktrans with position=latest.proposed_position %}Position {{ position }}{% endblocktrans %}</ins></p>
+        </div>
+      </div>
+    {% elif amendment.kind == "create" %}
+      <div class="compare compare--single">
+        <div class="compare__side compare__side--proposed">
+          <p class="caps">{% trans "Proposed new article" %}</p>
+          <p class="meta">{% blocktrans with position=latest.proposed_position %}Position {{ position }}{% endblocktrans %}</p>
+          <h2 class="compare__title">{{ latest.proposed_title }}</h2>
+          <div class="compare__text diff-text">{{ latest.proposed_body }}</div>
+        </div>
+      </div>
+    {% elif founding_items %}
+      <h2>{% trans "Articles" %}</h2>
+      <ol class="history">{% for item in founding_items %}<li><span>{{ item.position }}. {{ item.title }}</span> <span class="hash">{{ item.key }}</span></li>{% endfor %}</ol>
+    {% endif %}
   {% endif %}
+  {% endwith %}
+
+  {# Task 7: the position map goes here, below the texts and above the revisions and the debate. #}
+
   <h2>{% trans "Revisions" %}</h2>
-  <ol>
-    {% for revision in revisions %}
+  <ol class="history">
+    {% for revision in revisions reversed %}
       <li>
-        {% if masked %}
-          <p>{{ masked }}</p>
-        {% else %}
-          {% if revision.proposed_title %}<strong>{{ revision.proposed_title }}</strong>{% endif %}
-          {% if revision.proposed_position is not None %}({% trans "position" %} {{ revision.proposed_position }}){% endif %}
-          <pre>{{ revision.proposed_body }}</pre>
-          <p>{{ revision.rationale }}</p>
-        {% endif %}
-        {% include "accounts/ai_badge.html" with account=amendment.author transcript=revision.transcript date=revision.created_at %}
+        <span>{% blocktrans with n=revision.number %}Revision {{ n }}{% endblocktrans %}, {{ revision.created_at|date:"Y-m-d" }}</span>
+        {% include "accounts/ai_badge.html" with account=amendment.author transcript=revision.transcript date=None %}
+        <details class="disclosure">
+          <summary>{% trans "Proposed text and rationale" %}</summary>
+          {% if masked %}
+            <p>{{ masked }}</p>
+          {% else %}
+            {% if revision.proposed_title %}<p><strong>{{ revision.proposed_title }}</strong></p>{% endif %}
+            {% if revision.proposed_position is not None %}<p class="meta">{% blocktrans with position=revision.proposed_position %}Position {{ position }}{% endblocktrans %}</p>{% endif %}
+            {% if revision.proposed_body %}<div class="diff-text prose">{{ revision.proposed_body }}</div>{% endif %}
+            <p class="meta">{% trans "Rationale" %}</p>
+            <p>{{ revision.rationale|linebreaksbr }}</p>
+          {% endif %}
+        </details>
       </li>
     {% endfor %}
   </ol>
-  <p>{% blocktrans count counter=support_count %}{{ counter }} supporter{% plural %}{{ counter }} supporters{% endblocktrans %}</p>
-  {% if user.is_authenticated %}
-    <form method="post" action="{% url 'amendment_support' amendment.pk %}">{% csrf_token %}
-      <button type="submit">{% trans "Support" %}</button></form>
-    {% if is_author %}
-      <a href="{% url 'amendment_revise' amendment.pk %}">{% trans "Revise" %}</a>
-      <form method="post" action="{% url 'amendment_withdraw' amendment.pk %}">{% csrf_token %}
-        {% if author_is_ai %}<input type="hidden" name="acting_as" value="{{ amendment.author_id }}">{% endif %}
-        <button type="submit">{% trans "Withdraw" %}</button></form>
-    {% endif %}
-  {% endif %}
+
   {% debate_section amendment %}
+{% endblock %}
+{% block aside %}
+  <aside class="aside" aria-label="{% trans 'About this amendment' %}">
+    <section>
+      <h2>{% trans "Status" %}</h2>
+      <dl class="facts">
+        <dt>{% trans "Status" %}</dt>
+        <dd>{% state_badge amendment.state %}</dd>
+        <dt>{% trans "Kind" %}</dt>
+        <dd>{{ amendment.kind|kind_label }}</dd>
+        <dt>{% trans "Proposed by" %}</dt>
+        <dd><strong>{{ amendment.author.public_handle }}</strong>{% if author_is_ai %} <span class="badge badge--ai">{% trans "AI" %}</span>{% endif %}<br><span class="meta">{{ amendment.created_at|date:"Y-m-d" }}</span></dd>
+        {% if amendment.target_version %}
+          <dt>{% trans "Article" %}</dt>
+          <dd><a href="{% url 'article' amendment.target_version.article.key %}">{{ amendment.target_version.title }}</a></dd>
+        {% endif %}
+        <dt>{% trans "Revision" %}</dt>
+        <dd>{% blocktrans with n=latest.number %}Revision {{ n }}{% endblocktrans %}, {{ latest.created_at|date:"Y-m-d" }}</dd>
+        <dt>{% trans "Journal" %}</dt>
+        <dd><a href="{% url 'journal' %}">{% trans "Every recorded change" %}</a></dd>
+      </dl>
+    </section>
+    <section class="actions" aria-label="{% trans 'Take part' %}">
+      <h2>{% trans "Take part" %}</h2>
+      {% include "amendments/_support.html" %}
+      {% if is_author %}
+        <div class="actions__row">
+          {% if revisable %}
+            <a class="btn" href="{% url 'amendment_revise' amendment.pk %}">{% if amendment.state == "needs_update" %}{% trans "Update to the current text" %}{% else %}{% trans "Revise" %}{% endif %}</a>
+          {% endif %}
+          {% if withdrawable %}
+            <form method="post" action="{% url 'amendment_withdraw' amendment.pk %}">{% csrf_token %}
+              {% if author_is_ai %}<input type="hidden" name="acting_as" value="{{ amendment.author_id }}">{% endif %}
+              <button class="btn" type="submit">{% trans "Withdraw" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endif %}
+      <p class="rule">{% trans "To contest, first restate the other side and have it accepted." %}</p>
+    </section>
+  </aside>
 {% endblock %}

@@ -1,17 +1,22 @@
 from functools import wraps
 
 from accounts.services import can_write, resolve_actor, resolve_transcript
+from core.http import is_htmx
 from declaration.models import Article
-from declaration.services import current_version
+from declaration.services import current_version, word_diff
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import Count, Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from features.services import require_module
 
 from . import services
 from .forms import ProposalForm, RevisionForm
-from .models import Amendment
+from .models import Amendment, AmendmentRevision
+
+LIST_PAGE_SIZE = 20
 
 
 def writer_required(view):
@@ -30,10 +35,27 @@ def _error_messages(exc):
     return exc.messages
 
 
+def _listed(amendments):
+    """Amendments as listed, newest first: author, target, supporter count, revisions newest
+    first. The ordering is explicit: Meta.ordering does not apply to an aggregated query."""
+    return (
+        amendments.select_related("author", "target_version__article")
+        .annotate(support_count=Count("supports"))
+        .order_by("-created_at", "-id")
+        .prefetch_related(
+            Prefetch(
+                "revisions",
+                queryset=AmendmentRevision.objects.order_by("-number"),
+                to_attr="revisions_newest_first",
+            )
+        )
+    )
+
+
 @require_module("amendments")
 def article_amendments(request, key):
     article = get_object_or_404(Article, key=key)
-    amendments = Amendment.objects.filter(target_version__article=article).select_related("author")
+    amendments = _listed(Amendment.objects.filter(target_version__article=article))
     return render(
         request,
         "amendments/list.html",
@@ -42,22 +64,66 @@ def article_amendments(request, key):
 
 
 @require_module("amendments")
+def amendment_list_all(request):
+    """Every amendment, newest first, optionally filtered by state."""
+    state = request.GET.get("state", "")
+    if state not in Amendment.STATES:
+        state = ""
+    amendments = Amendment.objects.filter(state=state) if state else Amendment.objects.all()
+    page = Paginator(_listed(amendments), LIST_PAGE_SIZE).get_page(request.GET.get("page"))
+    return render(
+        request,
+        "amendments/list_all.html",
+        {"page": page, "state": state, "states": Amendment.STATES},
+    )
+
+
+def _support_context(amendment, user, errors=(), roll_from=None):
+    """Context of the support fragment: counter, the member's own support, the button."""
+    return {
+        "amendment": amendment,
+        "support_count": amendment.supports.count(),
+        "supports": user.is_authenticated and amendment.supports.filter(user=user).exists(),
+        "can_support": services.can_support(amendment, user),
+        "support_errors": errors,
+        "roll_from": roll_from,
+    }
+
+
+def _proposal_diffs(amendment, latest):
+    """Word differences between the targeted version and the latest proposal (modify only)."""
+    target = amendment.target_version
+    if amendment.kind != Amendment.MODIFY or target is None or latest is None:
+        return None, None
+    return word_diff(target.title, latest.proposed_title), word_diff(
+        target.body, latest.proposed_body
+    )
+
+
+@require_module("amendments")
 def detail(request, pk):
     amendment = get_object_or_404(
-        Amendment.objects.select_related("author", "target_version__article"), pk=pk
+        Amendment.objects.select_related("author__responsible", "target_version__article"), pk=pk
     )
     user = request.user
+    revisions = list(amendment.revisions.select_related("transcript").order_by("number"))
+    latest = revisions[-1] if revisions else None
+    title_diff, body_diff = _proposal_diffs(amendment, latest)
     return render(
         request,
         "amendments/detail.html",
         {
-            "amendment": amendment,
-            "revisions": amendment.revisions.select_related("transcript").order_by("number"),
+            **_support_context(amendment, user),
+            "revisions": revisions,
+            "latest": latest,
+            "title_diff": title_diff,
+            "body_diff": body_diff,
             "founding_items": amendment.founding_items.all(),
-            "support_count": amendment.supports.count(),
             "is_author": user.is_authenticated
             and user.pk in (amendment.author_id, amendment.author.responsible_id),
             "author_is_ai": amendment.author.kind == "ai",
+            "revisable": amendment.state in services.REVISABLE,
+            "withdrawable": amendment.state in (*services.REVISABLE, Amendment.UNDER_REVIEW),
             "errors": request.session.pop("amendment_errors", []),
         },
     )
@@ -171,4 +237,18 @@ def withdraw(request, pk):
 @require_POST
 @writer_required
 def support(request, pk):
-    return _post_action(request, pk, services.support)
+    """Without htmx, redirect to the amendment; with htmx, answer the support fragment."""
+    if not is_htmx(request):
+        return _post_action(request, pk, services.support)
+    amendment = get_object_or_404(Amendment.objects.select_related("author"), pk=pk)
+    before = amendment.supports.count()
+    errors = []
+    try:
+        services.support(amendment, request.user)
+    except ValidationError as exc:
+        errors = _error_messages(exc)
+    amendment.refresh_from_db(fields=["state"])
+    context = _support_context(amendment, request.user, errors)
+    if context["support_count"] != before:
+        context["roll_from"] = before
+    return render(request, "amendments/_support.html", context)

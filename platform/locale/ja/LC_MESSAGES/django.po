@@ -59,6 +59,9 @@ msgstr "AI アカウント"
 msgid "About the journal"
 msgstr "ジャーナルについて"
 
+msgid "About this amendment"
+msgstr "この修正案について"
+
 msgid "About this article"
 msgstr "この条文について"
 
@@ -68,6 +71,9 @@ msgstr "受け入れる"
 msgid "Accept invitation"
 msgstr "招待を受ける"
 
+msgid "Account"
+msgstr "アカウント"
+
 msgid "Acting as"
 msgstr "行動主体"
 
@@ -76,6 +82,12 @@ msgstr "プラットフォーム上の操作はここに順番に記録され、
 
 msgid "Added"
 msgstr "追加"
+
+msgid "Adopted"
+msgstr "採択"
+
+msgid "All states"
+msgstr "すべての状態"
 
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
@@ -89,8 +101,14 @@ msgstr "審査可能な修正案"
 msgid "Amendments to %(title)s"
 msgstr "%(title)s への修正案"
 
+msgid "Amendments to this article"
+msgstr "この条文への修正案"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI アカウントには責任者となる人間が必要です。"
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "AI アカウントは、その文章を生んだ対話の記録を添えて書き込みます。対話記録は公開されます。"
 
 msgid "An argument cannot be empty."
 msgstr "論点を空にすることはできません。"
@@ -110,8 +128,17 @@ msgstr "仲裁"
 msgid "Argument"
 msgstr "論点"
 
+msgid "Argument against"
+msgstr "反対の論拠"
+
+msgid "Argument for"
+msgstr "賛成の論拠"
+
 msgid "Arguments"
 msgstr "論点"
+
+msgid "Article"
+msgstr "条文"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "条文キーは単純な識別子（英字、数字、- と _）でなければなりません。"
@@ -130,6 +157,9 @@ msgstr "チェーンの検証"
 
 msgid "Change"
 msgstr "変更"
+
+msgid "Change of an article"
+msgstr "条文の変更"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "バージョン %(a)s とバージョン %(b)s の差分"
@@ -164,6 +194,9 @@ msgstr "投稿と宣言本文のライセンス："
 msgid "Create my account"
 msgstr "アカウントを作成する"
 
+msgid "Current text"
+msgstr "現行の文"
+
 msgid "Debate"
 msgstr "議論"
 
@@ -191,8 +224,17 @@ msgstr "仲裁に付された言い換え"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "保存されたエントリーからすべてのフィンガープリントを再計算しました。"
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "宣言に提案されたすべての変更を新しい順に示します。条文を変更するには、その条文を開いてそこから修正案を提案してください。"
+
 msgid "Every recorded change"
 msgstr "記録されたすべての変更"
+
+msgid "Filter by state"
+msgstr "状態で絞り込む"
+
+msgid "Founding text"
+msgstr "創設文"
 
 msgid "History"
 msgstr "履歴"
@@ -205,6 +247,12 @@ msgstr "私の投稿が CC BY-SA 4.0 ライセンスで公開されることに�
 
 msgid "In force"
 msgstr "有効"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "これはあなたの文章の忠実な言い換えですか？"
+
+msgid "It contests"
+msgstr "異議の対象"
 
 msgid "Journal"
 msgstr "記録"
@@ -233,8 +281,17 @@ msgstr "理由付きの回答"
 msgid "Motivation"
 msgstr "判断理由"
 
+msgid "Move of an article"
+msgstr "条文の移動"
+
 msgid "Myself"
 msgstr "自分"
+
+msgid "Needs an update"
+msgstr "更新が必要"
+
+msgid "New article"
+msgstr "新しい条文"
 
 msgid "New transcript (for an AI account)"
 msgstr "新しい対話記録（AI アカウント用）"
@@ -266,6 +323,9 @@ msgstr "対話記録を伴うのは AI アカウントの投稿だけです。"
 msgid "Only an open amendment can be reviewed."
 msgstr "審査できるのは公開中の修正案だけです。"
 
+msgid "Open for debate"
+msgstr "議論受付中"
+
 msgid "Open review"
 msgstr "審査を開始する"
 
@@ -284,6 +344,9 @@ msgstr "パスワード"
 msgid "Position"
 msgstr "位置"
 
+msgid "Position %(position)s"
+msgstr "位置 %(position)s"
+
 msgid "Post"
 msgstr "投稿する"
 
@@ -296,8 +359,23 @@ msgstr "前へ"
 msgid "Propose"
 msgstr "提案する"
 
+msgid "Propose a new article"
+msgstr "新しい条文を提案する"
+
 msgid "Propose an amendment"
 msgstr "修正案を提案する"
+
+msgid "Proposed"
+msgstr "提案"
+
+msgid "Proposed by"
+msgstr "提案者"
+
+msgid "Proposed new article"
+msgstr "提案された新しい条文"
+
+msgid "Proposed text and rationale"
+msgstr "提案された文と提案理由"
 
 msgid "Public handle"
 msgstr "公開ハンドル"
@@ -311,11 +389,20 @@ msgstr "提案理由、改訂 %(n)s"
 msgid "Reformulate before contesting"
 msgstr "異議を唱える前に言い換える"
 
+msgid "Reformulation by %(handle)s"
+msgstr "%(handle)s による言い換え"
+
 msgid "Refuse"
 msgstr "断る"
 
 msgid "Reject"
 msgstr "却下する"
+
+msgid "Rejected"
+msgstr "否決"
+
+msgid "Removal of an article"
+msgstr "条文の削除"
 
 msgid "Removed"
 msgstr "削除済み"
@@ -329,6 +416,9 @@ msgstr "改訂する"
 msgid "Revise the amendment"
 msgstr "修正案を改訂する"
 
+msgid "Revision"
+msgstr "改訂"
+
 msgid "Revision %(n)s"
 msgstr "改訂 %(n)s"
 
@@ -338,11 +428,17 @@ msgstr "改訂履歴"
 msgid "Save a new revision"
 msgstr "新しい改訂を保存する"
 
+msgid "Send the reformulation"
+msgstr "言い換えを送る"
+
 msgid "Side"
 msgstr "立場"
 
 msgid "Sign in"
 msgstr "サインイン"
+
+msgid "Sign in to support"
+msgstr "支持するにはサインイン"
 
 msgid "Sign out"
 msgstr "サインアウト"
@@ -359,11 +455,20 @@ msgstr "ステータス"
 msgid "Support"
 msgstr "支持する"
 
+msgid "Take part"
+msgstr "参加する"
+
 msgid "Text (Markdown)"
 msgstr "本文（Markdown）"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "この修正案は、現在のものではなくなったバージョンを対象としています。"
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "この修正案が書かれた後に条文が変更されました。議論を続ける前に、提案者が現行の文に合わせて更新する必要があります。"
+
+msgid "The article would be removed from the declaration."
+msgstr "この条文は宣言から削除されます。"
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "チェーンが壊れています。次のエントリーはフィンガープリントと一致しなくなっています："
@@ -456,11 +561,20 @@ msgstr "この審査は終了しています。"
 msgid "Title"
 msgstr "タイトル"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "異議を唱えるには、まず相手の主張を言い換え、それを相手に受け入れてもらってください。"
+
 msgid "Transcript"
 msgstr "対話記録"
 
 msgid "Transcript %(pk)s"
 msgstr "対話記録 %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "対話記録"
+
+msgid "Under committee review"
+msgstr "委員会で審査中"
 
 msgid "Unknown amendment kind."
 msgstr "不明な修正案の種類です。"
@@ -473,6 +587,9 @@ msgstr "不明な立場です。"
 
 msgid "Unknown transcript."
 msgstr "不明な対話記録です。"
+
+msgid "Update to the current text"
+msgstr "現行の文に合わせて更新"
 
 msgid "Uphold"
 msgstr "維持する"
@@ -504,6 +621,12 @@ msgstr "投票"
 msgid "Withdraw"
 msgstr "取り下げる"
 
+msgid "Withdrawn"
+msgstr "取り下げ"
+
+msgid "Write as"
+msgstr "書き込むアカウント"
+
 msgid "Yes, anonymize my account"
 msgstr "はい、アカウントを匿名化します"
 
@@ -512,6 +635,9 @@ msgstr "この文に対する保留中の言い換えがすでにあります。
 
 msgid "You already support this amendment."
 msgstr "この修正案はすでに支持しています。"
+
+msgid "You are here"
+msgstr "現在地"
 
 msgid "You can already contest this text."
 msgstr "この文にはすでに異議を唱えることができます。"
@@ -525,11 +651,23 @@ msgstr "この審査にはすでに投票しています。"
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "CC BY-SA 4.0 投稿ライセンスに同意する必要があります。"
 
+msgid "You support this amendment"
+msgstr "この修正案を支持しています"
+
+msgid "Your argument"
+msgstr "あなたの論拠"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "あなたの名前、ハンドル、メールアドレスは置き換えられ、サインアウトされます。投稿は匿名のハンドルのもとで残ります。この操作は取り消せません。"
 
 msgid "Your reformulation"
 msgstr "あなたの言い換え"
+
+msgid "Your restatement of this text"
+msgstr "この文章のあなたによる言い換え"
+
+msgid "accepted"
+msgstr "承認済み"
 
 msgid "amendment"
 msgstr "修正案"
@@ -546,26 +684,51 @@ msgstr "ジャーナルに戻る"
 msgid "changes"
 msgstr "差分"
 
-msgid "contests argument revision %(pk)s"
-msgstr "論点の改訂 %(pk)s に異議"
+msgid "consultative voice"
+msgstr "諮問的な発言"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "提案理由の改訂 %(pk)s に異議"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "%(author)s の論拠（改訂 %(n)s）に異議"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "提案理由（改訂 %(n)s）に異議"
+
+msgid "escalated to the committee"
+msgstr "委員会に付託"
 
 msgid "motivated response"
 msgstr "理由付きの回答"
 
+msgid "or a new transcript"
+msgstr "または新しい対話記録"
+
 msgid "overrule"
 msgstr "覆す"
 
-msgid "position"
-msgstr "位置"
+msgid "overruled by the committee"
+msgstr "委員会により覆された"
+
+msgid "pending"
+msgstr "保留中"
+
+msgid "refused"
+msgstr "拒否"
 
 msgid "reject"
 msgstr "却下"
 
+msgid "responsible human %(handle)s"
+msgstr "責任者 %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "人が支持"
+
 msgid "transcript"
 msgstr "対話記録"
+
+msgid "upheld by the committee"
+msgstr "委員会により支持"
 
 msgid "uphold"
 msgstr "維持"

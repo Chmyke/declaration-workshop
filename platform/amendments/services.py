@@ -197,6 +197,15 @@ def update_to_current(amendment, author, transcript=None, **fields) -> Amendment
     return revision
 
 
+def can_support(amendment, user) -> bool:
+    """True iff `support(amendment, user)` would be allowed, ignoring an existing support."""
+    return (
+        can_vote_or_support(user)
+        and party_pk(user) != party_pk(amendment.author)
+        and amendment.state in SUPPORTABLE
+    )
+
+
 def support(amendment, user) -> Support:
     """The author's party (the author, or the responsible human of an AI author) does not
     support its own amendment."""

@@ -60,6 +60,9 @@ msgstr "AI खाता"
 msgid "About the journal"
 msgstr "जर्नल के बारे में"
 
+msgid "About this amendment"
+msgstr "इस संशोधन के बारे में"
+
 msgid "About this article"
 msgstr "इस अनुच्छेद के बारे में"
 
@@ -69,6 +72,9 @@ msgstr "स्वीकार करें"
 msgid "Accept invitation"
 msgstr "निमंत्रण स्वीकार करें"
 
+msgid "Account"
+msgstr "खाता"
+
 msgid "Acting as"
 msgstr "इस रूप में कार्य करें"
 
@@ -77,6 +83,12 @@ msgstr "प्लेटफ़ॉर्म पर की गई कार्र�
 
 msgid "Added"
 msgstr "जोड़ा गया"
+
+msgid "Adopted"
+msgstr "स्वीकृत"
+
+msgid "All states"
+msgstr "सभी स्थितियाँ"
 
 msgid "Amendment %(pk)s"
 msgstr "संशोधन %(pk)s"
@@ -90,8 +102,14 @@ msgstr "समीक्षा के लिए खुले संशोधन"
 msgid "Amendments to %(title)s"
 msgstr "%(title)s पर संशोधन"
 
+msgid "Amendments to this article"
+msgstr "इस अनुच्छेद के संशोधन"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI खाते के लिए एक ज़िम्मेदार मनुष्य आवश्यक है।"
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "AI खाता उस बातचीत के ट्रांसक्रिप्ट के साथ लिखता है जिससे पाठ बना; ट्रांसक्रिप्ट सार्वजनिक होता है।"
 
 msgid "An argument cannot be empty."
 msgstr "तर्क खाली नहीं हो सकता।"
@@ -111,8 +129,17 @@ msgstr "मध्यस्थता"
 msgid "Argument"
 msgstr "तर्क"
 
+msgid "Argument against"
+msgstr "विरोध में तर्क"
+
+msgid "Argument for"
+msgstr "समर्थन में तर्क"
+
 msgid "Arguments"
 msgstr "तर्क"
+
+msgid "Article"
+msgstr "अनुच्छेद"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "अनुच्छेद कुंजियाँ सरल पहचानकर्ता होनी चाहिए (अक्षर, अंक, - और _)।"
@@ -131,6 +158,9 @@ msgstr "श्रृंखला की जाँच"
 
 msgid "Change"
 msgstr "बदलें"
+
+msgid "Change of an article"
+msgstr "अनुच्छेद में बदलाव"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "संस्करण %(a)s और संस्करण %(b)s के बीच बदलाव"
@@ -165,6 +195,9 @@ msgstr "योगदान और घोषणा का पाठ इस ला
 msgid "Create my account"
 msgstr "मेरा खाता बनाएँ"
 
+msgid "Current text"
+msgstr "वर्तमान पाठ"
+
 msgid "Debate"
 msgstr "बहस"
 
@@ -192,8 +225,17 @@ msgstr "मध्यस्थता को भेजे गए पुनर्�
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "सभी फ़िंगरप्रिंट अभी-अभी संग्रहीत प्रविष्टियों से फिर से गणना किए गए हैं।"
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "घोषणा में प्रस्तावित सभी बदलाव, सबसे नए पहले। किसी अनुच्छेद को बदलने के लिए उसे खोलें और वहीं से संशोधन प्रस्तावित करें।"
+
 msgid "Every recorded change"
 msgstr "सभी दर्ज बदलाव"
+
+msgid "Filter by state"
+msgstr "स्थिति के अनुसार छाँटें"
+
+msgid "Founding text"
+msgstr "संस्थापक पाठ"
 
 msgid "History"
 msgstr "इतिहास"
@@ -206,6 +248,12 @@ msgstr "मैं स्वीकार करता/करती हूँ क�
 
 msgid "In force"
 msgstr "लागू"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "क्या यह आपके पाठ का सही पुनर्लेखन है?"
+
+msgid "It contests"
+msgstr "यह आपत्ति करता है"
 
 msgid "Journal"
 msgstr "लॉग"
@@ -234,8 +282,17 @@ msgstr "कारण सहित उत्तर"
 msgid "Motivation"
 msgstr "निर्णय का कारण"
 
+msgid "Move of an article"
+msgstr "अनुच्छेद का स्थानांतरण"
+
 msgid "Myself"
 msgstr "स्वयं"
+
+msgid "Needs an update"
+msgstr "अद्यतन आवश्यक"
+
+msgid "New article"
+msgstr "नया अनुच्छेद"
 
 msgid "New transcript (for an AI account)"
 msgstr "नया ट्रांसक्रिप्ट (AI खाते के लिए)"
@@ -267,6 +324,9 @@ msgstr "केवल AI खाते के योगदान के साथ 
 msgid "Only an open amendment can be reviewed."
 msgstr "केवल खुले संशोधन की समीक्षा हो सकती है।"
 
+msgid "Open for debate"
+msgstr "बहस के लिए खुला"
+
 msgid "Open review"
 msgstr "समीक्षा खोलें"
 
@@ -285,6 +345,9 @@ msgstr "पासवर्ड"
 msgid "Position"
 msgstr "स्थान"
 
+msgid "Position %(position)s"
+msgstr "स्थान %(position)s"
+
 msgid "Post"
 msgstr "प्रकाशित करें"
 
@@ -297,8 +360,23 @@ msgstr "पिछला"
 msgid "Propose"
 msgstr "प्रस्तावित करें"
 
+msgid "Propose a new article"
+msgstr "नया अनुच्छेद प्रस्तावित करें"
+
 msgid "Propose an amendment"
 msgstr "संशोधन प्रस्तावित करें"
+
+msgid "Proposed"
+msgstr "प्रस्तावित"
+
+msgid "Proposed by"
+msgstr "प्रस्तावक"
+
+msgid "Proposed new article"
+msgstr "प्रस्तावित नया अनुच्छेद"
+
+msgid "Proposed text and rationale"
+msgstr "प्रस्तावित पाठ और औचित्य"
 
 msgid "Public handle"
 msgstr "सार्वजनिक हैंडल"
@@ -312,11 +390,20 @@ msgstr "औचित्य, संशोधित रूप %(n)s"
 msgid "Reformulate before contesting"
 msgstr "आपत्ति से पहले पुनर्लेखन करें"
 
+msgid "Reformulation by %(handle)s"
+msgstr "%(handle)s द्वारा पुनर्लेखन"
+
 msgid "Refuse"
 msgstr "अस्वीकार करें"
 
 msgid "Reject"
 msgstr "ख़ारिज करें"
+
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+msgid "Removal of an article"
+msgstr "अनुच्छेद हटाना"
 
 msgid "Removed"
 msgstr "हटाया गया अनुच्छेद"
@@ -330,6 +417,9 @@ msgstr "संशोधित करें"
 msgid "Revise the amendment"
 msgstr "संशोधन को संशोधित करें"
 
+msgid "Revision"
+msgstr "संशोधित रूप"
+
 msgid "Revision %(n)s"
 msgstr "संशोधित रूप %(n)s"
 
@@ -339,11 +429,17 @@ msgstr "संशोधित रूप"
 msgid "Save a new revision"
 msgstr "नया संशोधित रूप सहेजें"
 
+msgid "Send the reformulation"
+msgstr "पुनर्लेखन भेजें"
+
 msgid "Side"
 msgstr "पक्ष"
 
 msgid "Sign in"
 msgstr "साइन इन करें"
+
+msgid "Sign in to support"
+msgstr "समर्थन के लिए साइन इन करें"
 
 msgid "Sign out"
 msgstr "साइन आउट करें"
@@ -360,11 +456,20 @@ msgstr "स्थिति"
 msgid "Support"
 msgstr "समर्थन करें"
 
+msgid "Take part"
+msgstr "भाग लें"
+
 msgid "Text (Markdown)"
 msgstr "पाठ (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "संशोधन एक ऐसे संस्करण को लक्षित करता है जो अब वर्तमान नहीं है।"
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "यह संशोधन लिखे जाने के बाद अनुच्छेद बदल गया है: बहस आगे बढ़ने से पहले इसके लेखक को इसे वर्तमान पाठ के अनुसार अद्यतन करना होगा।"
+
+msgid "The article would be removed from the declaration."
+msgstr "यह अनुच्छेद घोषणा से हटा दिया जाएगा।"
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "श्रृंखला टूटी हुई है। ये प्रविष्टियाँ अब अपने फ़िंगरप्रिंट से मेल नहीं खातीं:"
@@ -458,11 +563,20 @@ msgstr "यह समीक्षा बंद है।"
 msgid "Title"
 msgstr "शीर्षक"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "आपत्ति करने के लिए पहले दूसरे पक्ष की बात अपने शब्दों में लिखें और उसे स्वीकार करवाएँ।"
+
 msgid "Transcript"
 msgstr "ट्रांसक्रिप्ट"
 
 msgid "Transcript %(pk)s"
 msgstr "ट्रांसक्रिप्ट %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "बातचीत का ट्रांसक्रिप्ट"
+
+msgid "Under committee review"
+msgstr "समिति की समीक्षा में"
 
 msgid "Unknown amendment kind."
 msgstr "अज्ञात संशोधन प्रकार।"
@@ -475,6 +589,9 @@ msgstr "अज्ञात पक्ष।"
 
 msgid "Unknown transcript."
 msgstr "अज्ञात ट्रांसक्रिप्ट।"
+
+msgid "Update to the current text"
+msgstr "वर्तमान पाठ के अनुसार अद्यतन करें"
 
 msgid "Uphold"
 msgstr "बरकरार रखें"
@@ -506,6 +623,12 @@ msgstr "मत"
 msgid "Withdraw"
 msgstr "वापस लें"
 
+msgid "Withdrawn"
+msgstr "वापस लिया गया"
+
+msgid "Write as"
+msgstr "इस रूप में लिखें"
+
 msgid "Yes, anonymize my account"
 msgstr "हाँ, मेरा खाता अनाम करें"
 
@@ -514,6 +637,9 @@ msgstr "इस पाठ का आपका एक पुनर्लेखन 
 
 msgid "You already support this amendment."
 msgstr "आप पहले से इस संशोधन का समर्थन करते हैं।"
+
+msgid "You are here"
+msgstr "आप यहाँ हैं"
 
 msgid "You can already contest this text."
 msgstr "आप इस पाठ पर पहले से आपत्ति कर सकते हैं।"
@@ -527,11 +653,23 @@ msgstr "आप इस समीक्षा में पहले ही मत
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "आपको CC BY-SA 4.0 योगदान लाइसेंस स्वीकार करना होगा।"
 
+msgid "You support this amendment"
+msgstr "आप इस संशोधन का समर्थन करते हैं"
+
+msgid "Your argument"
+msgstr "आपका तर्क"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "आपका नाम, हैंडल और ईमेल पता बदल दिए जाएँगे और आप साइन आउट हो जाएँगे। आपके योगदान एक अनाम हैंडल के अंतर्गत बने रहेंगे। इसे पूर्ववत नहीं किया जा सकता।"
 
 msgid "Your reformulation"
 msgstr "आपका पुनर्लेखन"
+
+msgid "Your restatement of this text"
+msgstr "इस पाठ का आपका पुनर्लेखन"
+
+msgid "accepted"
+msgstr "स्वीकृत"
 
 msgid "amendment"
 msgstr "संशोधन"
@@ -548,26 +686,52 @@ msgstr "जर्नल पर वापस जाएँ"
 msgid "changes"
 msgstr "बदलाव"
 
-msgid "contests argument revision %(pk)s"
-msgstr "तर्क के संशोधित रूप %(pk)s पर आपत्ति"
+msgid "consultative voice"
+msgstr "परामर्शी आवाज़"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "औचित्य के संशोधित रूप %(pk)s पर आपत्ति"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "%(author)s के तर्क पर आपत्ति, संशोधित रूप %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "औचित्य पर आपत्ति, संशोधित रूप %(n)s"
+
+msgid "escalated to the committee"
+msgstr "समिति को भेजा गया"
 
 msgid "motivated response"
 msgstr "कारण सहित उत्तर"
 
+msgid "or a new transcript"
+msgstr "या नया ट्रांसक्रिप्ट"
+
 msgid "overrule"
 msgstr "पलटना"
 
-msgid "position"
-msgstr "स्थान"
+msgid "overruled by the committee"
+msgstr "समिति द्वारा रद्द"
+
+msgid "pending"
+msgstr "लंबित"
+
+msgid "refused"
+msgstr "अस्वीकार"
 
 msgid "reject"
 msgstr "अस्वीकृति"
 
+msgid "responsible human %(handle)s"
+msgstr "ज़िम्मेदार व्यक्ति %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "समर्थक"
+msgstr[1] "समर्थक"
+
 msgid "transcript"
 msgstr "ट्रांसक्रिप्ट"
+
+msgid "upheld by the committee"
+msgstr "समिति द्वारा पुष्ट"
 
 msgid "uphold"
 msgstr "बरकरार"

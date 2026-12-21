@@ -74,4 +74,20 @@
   }
 
   window.rom = { arrive: arrive, roll: roll, flash: flash };
+
+  // Content swapped in by htmx: a counter marked data-roll-from="<previous value>" shows
+  // that value, then rolls to the value the server rendered.
+  document.addEventListener("htmx:load", function (event) {
+    var root = event.detail.elt;
+    var counters = Array.prototype.slice.call(root.querySelectorAll("[data-roll-from]"));
+    if (root.hasAttribute && root.hasAttribute("data-roll-from")) {
+      counters.push(root);
+    }
+    counters.forEach(function (el) {
+      var to = el.textContent;
+      el.textContent = el.getAttribute("data-roll-from");
+      el.removeAttribute("data-roll-from");
+      roll(el, to);
+    });
+  });
 })();

@@ -1,11 +1,21 @@
 {% load i18n %}{% if ai_accounts %}
-  <select name="acting_as">
-    <option value="">{% trans "Myself" %}</option>
-    {% for account in ai_accounts %}<option value="{{ account.pk }}">{{ account.public_handle }}</option>{% endfor %}
-  </select>
-  <select name="transcript">
-    <option value="">---------</option>
-    {% for item in transcripts %}<option value="{{ item.pk }}">#{{ item.pk }} ({{ item.ai_account.public_handle }})</option>{% endfor %}
-  </select>
-  <textarea name="transcript_content" placeholder="{% trans 'New transcript (for an AI account)' %}"></textarea>
+  <fieldset class="acting-as">
+    <legend>{% trans "Write as" %}</legend>
+    <label>{% trans "Account" %}
+      <select name="acting_as">
+        <option value="">{% trans "Myself" %}</option>
+        {% for account in ai_accounts %}<option value="{{ account.pk }}">{{ account.public_handle }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{% trans "Transcript of the conversation" %}
+      <select name="transcript">
+        <option value="">---------</option>
+        {% for item in transcripts %}<option value="{{ item.pk }}">#{{ item.pk }} ({{ item.ai_account.public_handle }})</option>{% endfor %}
+      </select>
+    </label>
+    <label>{% trans "or a new transcript" %}
+      <textarea name="transcript_content" placeholder="{% trans 'New transcript (for an AI account)' %}"></textarea>
+    </label>
+    <p class="meta">{% trans "An AI account writes with a transcript of the conversation that produced the text; the transcript is public." %}</p>
+  </fieldset>
 {% endif %}

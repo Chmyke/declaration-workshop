@@ -1,0 +1,13 @@
+{% load i18n %}<div class="support" id="support">
+  <p class="support__count"><span class="support__number" data-count="{{ support_count }}"{% if roll_from is not None %} data-roll-from="{{ roll_from }}"{% endif %}>{{ support_count }}</span> {% blocktrans count counter=support_count %}supporter{% plural %}supporters{% endblocktrans %}</p>
+  {% for message in support_errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
+  {% if supports %}
+    <button class="btn" type="button" disabled>{% trans "You support this amendment" %}</button>
+  {% elif can_support %}
+    <form method="post" action="{% url 'amendment_support' amendment.pk %}" hx-post="{% url 'amendment_support' amendment.pk %}" hx-target="#support" hx-swap="outerHTML">{% csrf_token %}
+      <button class="btn btn--primary" type="submit">{% trans "Support" %}</button>
+    </form>
+  {% elif not user.is_authenticated %}
+    <a class="btn" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Sign in to support" %}</a>
+  {% endif %}
+</div>

@@ -1,13 +1,46 @@
 from accounts.models import Transcript
 from accounts.services import can_write
 from django import template
+from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 from features.services import is_enabled
 from moderation.services import masked_notice
 
 from .. import services
-from ..models import Reformulation
+from ..models import Argument, Reformulation
 
 register = template.Library()
+
+SIDE_LABELS = {Argument.PRO: _("Argument for"), Argument.CON: _("Argument against")}
+
+REFORMULATION_LABELS = {
+    Reformulation.PENDING: _("pending"),
+    Reformulation.ACCEPTED: _("accepted"),
+    Reformulation.REFUSED: _("refused"),
+    Reformulation.ESCALATED: _("escalated to the committee"),
+    Reformulation.UPHELD: _("upheld by the committee"),
+    Reformulation.OVERRULED: _("overruled by the committee"),
+}
+
+# Accepted (or upheld) reformulations unlock contesting; refused ones do not.
+REFORMULATION_TONES = {
+    Reformulation.ACCEPTED: "badge--ok",
+    Reformulation.UPHELD: "badge--ok",
+    Reformulation.REFUSED: "badge--contested",
+    Reformulation.OVERRULED: "badge--contested",
+}
+
+
+@register.filter
+def side_label(side: str) -> str:
+    return SIDE_LABELS.get(side, side)
+
+
+@register.simple_tag
+def reformulation_badge(state: str) -> str:
+    tone = REFORMULATION_TONES.get(state)
+    css = f"badge {tone}" if tone else "badge"
+    return format_html('<span class="{}">{}</span>', css, REFORMULATION_LABELS.get(state, state))
 
 
 def _reformulation_rows(reformulations, user):
@@ -44,7 +77,7 @@ def debate_section(context, amendment):
     rationale_rows = []
     if enabled:
         for argument in amendment.arguments.select_related(
-            "author", "contests", "contests_rationale"
+            "author__responsible", "contests__argument__author", "contests_rationale"
         ):
             revisions = []
             for revision in argument.revisions.select_related("transcript").order_by("number"):
@@ -55,7 +88,10 @@ def debate_section(context, amendment):
                             services.can_reformulate(a, revision) for a in actors
                         ),
                         "reformulations": _reformulation_rows(
-                            revision.reformulations.select_related("contester", "transcript"), user
+                            revision.reformulations.select_related(
+                                "contester__responsible", "transcript"
+                            ),
+                            user,
                         ),
                     }
                 )
@@ -74,7 +110,10 @@ def debate_section(context, amendment):
                     "obj": revision,
                     "can_reformulate": any(services.can_reformulate(a, revision) for a in actors),
                     "reformulations": _reformulation_rows(
-                        revision.reformulations.select_related("contester", "transcript"), user
+                        revision.reformulations.select_related(
+                            "contester__responsible", "transcript"
+                        ),
+                        user,
                     ),
                 }
             )

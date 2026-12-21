@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n amendment_tags %}
+{% block title %}{% trans "Amendments" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Amendments" %}</h1>
+  <p class="meta">{% trans "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there." %}</p>
+  {% if user.is_authenticated %}
+    <p><a class="btn btn--primary btn--small" href="{% url 'amendment_propose_new_article' %}">{% trans "Propose a new article" %}</a></p>
+  {% endif %}
+  <nav class="inline-list filters" aria-label="{% trans 'Filter by state' %}">
+    <a class="btn btn--small" href="{% url 'amendment_list_all' %}"{% if not state %} aria-current="true"{% endif %}>{% trans "All states" %}</a>
+    {% for value in states %}
+      <a class="btn btn--small" href="?state={{ value }}"{% if value == state %} aria-current="true"{% endif %}>{{ value|state_label }}</a>
+    {% endfor %}
+  </nav>
+  <ol class="amendment-list">
+    {% for amendment in page.object_list %}
+      {% include "amendments/_row.html" %}
+    {% empty %}
+      <li class="meta">{% trans "No amendments yet." %}</li>
+    {% endfor %}
+  </ol>
+  {% if page.has_other_pages %}
+    <nav class="pager" aria-label="{% trans 'Pages' %}">
+      {% if page.has_previous %}<a class="btn btn--small" href="?{% if state %}state={{ state }}&amp;{% endif %}page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+      {% if page.has_next %}<a class="btn btn--small" href="?{% if state %}state={{ state }}&amp;{% endif %}page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

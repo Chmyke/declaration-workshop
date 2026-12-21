@@ -2,15 +2,20 @@
 {% load i18n %}
 {% block title %}{% trans "Amendments" %}{% endblock %}
 {% block content %}
+  <ol class="crumbs" aria-label="{% trans 'You are here' %}">
+    <li><a href="{% url 'home' %}">{% trans "Declaration" %}</a></li>
+    <li><a href="{% url 'article' article.key %}">{{ article.key }}</a></li>
+  </ol>
   <h1>{% blocktrans with title=article.key %}Amendments to {{ title }}{% endblocktrans %}</h1>
-  <p><a href="{% url 'article' article.key %}">{% trans "back to the article" %}</a>
-    | <a href="{% url 'amendment_propose' article.key %}">{% trans "Propose an amendment" %}</a></p>
-  <ul>
+  <p class="inline-list">
+    <a class="btn btn--small" href="{% url 'article' article.key %}">{% trans "back to the article" %}</a>
+    <a class="btn btn--primary btn--small" href="{% url 'amendment_propose' article.key %}">{% trans "Propose an amendment" %}</a>
+  </p>
+  <ol class="amendment-list">
     {% for amendment in amendments %}
-      <li><a href="{% url 'amendment_detail' amendment.pk %}">#{{ amendment.pk }}</a>
-        {{ amendment.kind }}, {{ amendment.state }}, {{ amendment.author.public_handle }}</li>
+      {% include "amendments/_row.html" %}
     {% empty %}
-      <li>{% trans "No amendments yet." %}</li>
+      <li class="meta">{% trans "No amendments yet." %}</li>
     {% endfor %}
-  </ul>
+  </ol>
 {% endblock %}

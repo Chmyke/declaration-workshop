@@ -1,0 +1,6 @@
+{% load i18n moderation_tags amendment_tags %}{% masked_notice amendment as masked %}{% with latest=amendment.revisions_newest_first.0 target=amendment.target_version %}
+<li class="amendment-row">
+  <p class="amendment-row__head">{% state_badge amendment.state %} <span class="meta">{{ amendment.kind|kind_label }}</span></p>
+  <a class="amendment-row__title" href="{% url 'amendment_detail' amendment.pk %}">{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% if not masked and latest.proposed_title %}: {{ latest.proposed_title }}{% elif target %}: {{ target.title }}{% endif %}</a>
+  <p class="meta">{{ amendment.author.public_handle }}{% if amendment.author.kind == "ai" %} <span class="badge badge--ai">{% trans "AI" %}</span>{% endif %} · {{ amendment.created_at|date:"Y-m-d" }} · {% blocktrans with n=latest.number %}Revision {{ n }}{% endblocktrans %} · {% blocktrans count counter=amendment.support_count %}{{ counter }} supporter{% plural %}{{ counter }} supporters{% endblocktrans %}</p>
+</li>{% endwith %}

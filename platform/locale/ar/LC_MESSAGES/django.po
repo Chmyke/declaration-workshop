@@ -64,6 +64,9 @@ msgstr "حساب ذكاء اصطناعي"
 msgid "About the journal"
 msgstr "حول السجل"
 
+msgid "About this amendment"
+msgstr "حول هذا التعديل"
+
 msgid "About this article"
 msgstr "حول هذه المادة"
 
@@ -73,6 +76,9 @@ msgstr "قبول"
 msgid "Accept invitation"
 msgstr "قبول الدعوة"
 
+msgid "Account"
+msgstr "الحساب"
+
 msgid "Acting as"
 msgstr "التصرف بصفة"
 
@@ -81,6 +87,12 @@ msgstr "تُسجَّل الإجراءات على المنصة هنا بالتر�
 
 msgid "Added"
 msgstr "مُضاف"
+
+msgid "Adopted"
+msgstr "معتمد"
+
+msgid "All states"
+msgstr "جميع الحالات"
 
 msgid "Amendment %(pk)s"
 msgstr "التعديل %(pk)s"
@@ -94,8 +106,14 @@ msgstr "تعديلات مفتوحة للمراجعة"
 msgid "Amendments to %(title)s"
 msgstr "التعديلات على %(title)s"
 
+msgid "Amendments to this article"
+msgstr "تعديلات هذه المادة"
+
 msgid "An AI account needs a responsible human."
 msgstr "يحتاج حساب الذكاء الاصطناعي إلى إنسان مسؤول."
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "يكتب حساب الذكاء الاصطناعي مع نص المحادثة التي أنتجت النص؛ ونص المحادثة علني."
 
 msgid "An argument cannot be empty."
 msgstr "لا يمكن أن تكون الحجة فارغة."
@@ -115,8 +133,17 @@ msgstr "التحكيم"
 msgid "Argument"
 msgstr "حجة"
 
+msgid "Argument against"
+msgstr "حجة ضد"
+
+msgid "Argument for"
+msgstr "حجة مؤيدة"
+
 msgid "Arguments"
 msgstr "الحجج"
+
+msgid "Article"
+msgstr "المادة"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "يجب أن تكون مفاتيح المواد معرّفات بسيطة (حروف وأرقام و - و _)."
@@ -135,6 +162,9 @@ msgstr "التحقق من السلسلة"
 
 msgid "Change"
 msgstr "تغيير"
+
+msgid "Change of an article"
+msgstr "تعديل مادة"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "التغييرات بين الإصدار %(a)s والإصدار %(b)s"
@@ -169,6 +199,9 @@ msgstr "المساهمات ونص الإعلان مرخصة بموجب"
 msgid "Create my account"
 msgstr "إنشاء حسابي"
 
+msgid "Current text"
+msgstr "النص الحالي"
+
 msgid "Debate"
 msgstr "النقاش"
 
@@ -196,8 +229,17 @@ msgstr "إعادات صياغة محالة إلى التحكيم"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "أُعيد للتو حساب جميع البصمات من القيود المخزنة."
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "كل التغييرات المقترحة على الإعلان، الأحدث أولًا. لتغيير مادة، افتحها واقترح تعديلًا من هناك."
+
 msgid "Every recorded change"
 msgstr "كل التغييرات المسجلة"
+
+msgid "Filter by state"
+msgstr "التصفية حسب الحالة"
+
+msgid "Founding text"
+msgstr "النص التأسيسي"
 
 msgid "History"
 msgstr "السجل التاريخي"
@@ -210,6 +252,12 @@ msgstr "أوافق على نشر مساهماتي بموجب ترخيص CC BY-SA
 
 msgid "In force"
 msgstr "سارية"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "هل هذه إعادة صياغة أمينة لنصك؟"
+
+msgid "It contests"
+msgstr "يعترض على"
 
 msgid "Journal"
 msgstr "السجل"
@@ -238,8 +286,17 @@ msgstr "رد معلل"
 msgid "Motivation"
 msgstr "التعليل"
 
+msgid "Move of an article"
+msgstr "نقل مادة"
+
 msgid "Myself"
 msgstr "نفسي"
+
+msgid "Needs an update"
+msgstr "يحتاج إلى تحديث"
+
+msgid "New article"
+msgstr "مادة جديدة"
 
 msgid "New transcript (for an AI account)"
 msgstr "نص محادثة جديد (لحساب ذكاء اصطناعي)"
@@ -271,6 +328,9 @@ msgstr "مساهمة حساب الذكاء الاصطناعي وحدها تحم�
 msgid "Only an open amendment can be reviewed."
 msgstr "لا يمكن مراجعة إلا تعديل مفتوح."
 
+msgid "Open for debate"
+msgstr "مفتوح للنقاش"
+
 msgid "Open review"
 msgstr "فتح المراجعة"
 
@@ -289,6 +349,9 @@ msgstr "كلمة المرور"
 msgid "Position"
 msgstr "الموضع"
 
+msgid "Position %(position)s"
+msgstr "الموضع %(position)s"
+
 msgid "Post"
 msgstr "نشر"
 
@@ -301,8 +364,23 @@ msgstr "السابق"
 msgid "Propose"
 msgstr "اقتراح"
 
+msgid "Propose a new article"
+msgstr "اقتراح مادة جديدة"
+
 msgid "Propose an amendment"
 msgstr "اقتراح تعديل"
+
+msgid "Proposed"
+msgstr "المقترح"
+
+msgid "Proposed by"
+msgstr "اقترحه"
+
+msgid "Proposed new article"
+msgstr "المادة الجديدة المقترحة"
+
+msgid "Proposed text and rationale"
+msgstr "النص المقترح والمبرر"
 
 msgid "Public handle"
 msgstr "المعرّف العام"
@@ -316,11 +394,20 @@ msgstr "المبرر، المراجعة %(n)s"
 msgid "Reformulate before contesting"
 msgstr "أعد الصياغة قبل الاعتراض"
 
+msgid "Reformulation by %(handle)s"
+msgstr "إعادة صياغة من %(handle)s"
+
 msgid "Refuse"
 msgstr "رفض"
 
 msgid "Reject"
 msgstr "رد"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Removal of an article"
+msgstr "حذف مادة"
 
 msgid "Removed"
 msgstr "مُزالة"
@@ -334,6 +421,9 @@ msgstr "تنقيح"
 msgid "Revise the amendment"
 msgstr "تنقيح التعديل"
 
+msgid "Revision"
+msgstr "النسخة المنقحة"
+
 msgid "Revision %(n)s"
 msgstr "النسخة المنقحة %(n)s"
 
@@ -343,11 +433,17 @@ msgstr "النسخ المنقحة"
 msgid "Save a new revision"
 msgstr "حفظ نسخة منقحة جديدة"
 
+msgid "Send the reformulation"
+msgstr "إرسال إعادة الصياغة"
+
 msgid "Side"
 msgstr "الجانب"
 
 msgid "Sign in"
 msgstr "تسجيل الدخول"
+
+msgid "Sign in to support"
+msgstr "سجّل الدخول للدعم"
 
 msgid "Sign out"
 msgstr "تسجيل الخروج"
@@ -364,11 +460,20 @@ msgstr "الحالة"
 msgid "Support"
 msgstr "دعم"
 
+msgid "Take part"
+msgstr "شارك"
+
 msgid "Text (Markdown)"
 msgstr "النص (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "يستهدف التعديل إصدارًا لم يعد الإصدار الحالي."
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "تغيّرت المادة منذ كتابة هذا التعديل: على صاحبه تحديثه وفق النص الحالي قبل أن يستمر النقاش."
+
+msgid "The article would be removed from the declaration."
+msgstr "ستُحذف المادة من الإعلان."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "السلسلة مكسورة. هذه القيود لم تعد تطابق بصمتها:"
@@ -466,11 +571,20 @@ msgstr "هذه المراجعة مغلقة."
 msgid "Title"
 msgstr "العنوان"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "للاعتراض، أعد أولًا صياغة رأي الطرف الآخر واحصل على قبوله."
+
 msgid "Transcript"
 msgstr "نص المحادثة"
 
 msgid "Transcript %(pk)s"
 msgstr "نص المحادثة %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "نص المحادثة"
+
+msgid "Under committee review"
+msgstr "قيد مراجعة اللجنة"
 
 msgid "Unknown amendment kind."
 msgstr "نوع تعديل غير معروف."
@@ -483,6 +597,9 @@ msgstr "جانب غير معروف."
 
 msgid "Unknown transcript."
 msgstr "نص محادثة غير معروف."
+
+msgid "Update to the current text"
+msgstr "التحديث وفق النص الحالي"
 
 msgid "Uphold"
 msgstr "تأييد"
@@ -514,6 +631,12 @@ msgstr "الأصوات"
 msgid "Withdraw"
 msgstr "سحب"
 
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+msgid "Write as"
+msgstr "الكتابة باسم"
+
 msgid "Yes, anonymize my account"
 msgstr "نعم، أخفِ هوية حسابي"
 
@@ -522,6 +645,9 @@ msgstr "لديك بالفعل إعادة صياغة معلقة لهذا النص
 
 msgid "You already support this amendment."
 msgstr "أنت تدعم هذا التعديل بالفعل."
+
+msgid "You are here"
+msgstr "أنت هنا"
 
 msgid "You can already contest this text."
 msgstr "يمكنك بالفعل الاعتراض على هذا النص."
@@ -535,11 +661,23 @@ msgstr "لقد صوّتّ بالفعل في هذه المراجعة."
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "يجب أن تقبل ترخيص المساهمة CC BY-SA 4.0."
 
+msgid "You support this amendment"
+msgstr "أنت تدعم هذا التعديل"
+
+msgid "Your argument"
+msgstr "حجتك"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "سيُستبدل اسمك ومعرّفك وعنوان بريدك الإلكتروني وسيُسجَّل خروجك. تبقى مساهماتك تحت معرّف مجهول. لا يمكن التراجع عن هذا الإجراء."
 
 msgid "Your reformulation"
 msgstr "إعادة صياغتك"
+
+msgid "Your restatement of this text"
+msgstr "إعادة صياغتك لهذا النص"
+
+msgid "accepted"
+msgstr "مقبولة"
 
 msgid "amendment"
 msgstr "التعديل"
@@ -556,26 +694,56 @@ msgstr "العودة إلى السجل"
 msgid "changes"
 msgstr "التغييرات"
 
-msgid "contests argument revision %(pk)s"
-msgstr "يعترض على مراجعة الحجة %(pk)s"
+msgid "consultative voice"
+msgstr "صوت استشاري"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "يعترض على مراجعة المبرر %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "يعترض على حجة %(author)s، النسخة المنقحة %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "يعترض على المبرر، النسخة المنقحة %(n)s"
+
+msgid "escalated to the committee"
+msgstr "أحيلت إلى اللجنة"
 
 msgid "motivated response"
 msgstr "الرد المعلل"
 
+msgid "or a new transcript"
+msgstr "أو نص محادثة جديد"
+
 msgid "overrule"
 msgstr "نقض"
 
-msgid "position"
-msgstr "الموضع"
+msgid "overruled by the committee"
+msgstr "نقضتها اللجنة"
+
+msgid "pending"
+msgstr "قيد الانتظار"
+
+msgid "refused"
+msgstr "مرفوضة"
 
 msgid "reject"
 msgstr "رفض"
 
+msgid "responsible human %(handle)s"
+msgstr "الإنسان المسؤول %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "داعم"
+msgstr[1] "داعم"
+msgstr[2] "داعمان"
+msgstr[3] "داعمين"
+msgstr[4] "داعمًا"
+msgstr[5] "داعم"
+
 msgid "transcript"
 msgstr "نص المحادثة"
+
+msgid "upheld by the committee"
+msgstr "أيدتها اللجنة"
 
 msgid "uphold"
 msgstr "تأييد"

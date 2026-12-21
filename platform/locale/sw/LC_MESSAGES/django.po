@@ -60,6 +60,9 @@ msgstr "Akaunti ya AI"
 msgid "About the journal"
 msgstr "Kuhusu kumbukumbu"
 
+msgid "About this amendment"
+msgstr "Kuhusu marekebisho haya"
+
 msgid "About this article"
 msgstr "Kuhusu ibara hii"
 
@@ -69,6 +72,9 @@ msgstr "Kubali"
 msgid "Accept invitation"
 msgstr "Kubali mwaliko"
 
+msgid "Account"
+msgstr "Akaunti"
+
 msgid "Acting as"
 msgstr "Kutenda kama"
 
@@ -77,6 +83,12 @@ msgstr "Vitendo kwenye jukwaa vinarekodiwa hapa, kwa mpangilio, na maingizo haya
 
 msgid "Added"
 msgstr "Imeongezwa"
+
+msgid "Adopted"
+msgstr "Imepitishwa"
+
+msgid "All states"
+msgstr "Hali zote"
 
 msgid "Amendment %(pk)s"
 msgstr "Marekebisho %(pk)s"
@@ -90,8 +102,14 @@ msgstr "Marekebisho yaliyo wazi kwa ukaguzi"
 msgid "Amendments to %(title)s"
 msgstr "Marekebisho ya %(title)s"
 
+msgid "Amendments to this article"
+msgstr "Marekebisho ya ibara hii"
+
 msgid "An AI account needs a responsible human."
 msgstr "Akaunti ya AI inahitaji binadamu anayewajibika."
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "Akaunti ya AI huandika pamoja na nakala ya mazungumzo yaliyozaa maandishi; nakala hiyo ni ya umma."
 
 msgid "An argument cannot be empty."
 msgstr "Hoja haiwezi kuwa tupu."
@@ -111,8 +129,17 @@ msgstr "Usuluhishi"
 msgid "Argument"
 msgstr "Hoja"
 
+msgid "Argument against"
+msgstr "Hoja ya kupinga"
+
+msgid "Argument for"
+msgstr "Hoja ya kuunga mkono"
+
 msgid "Arguments"
 msgstr "Hoja"
+
+msgid "Article"
+msgstr "Ibara"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "Funguo za ibara lazima ziwe vitambulisho rahisi (herufi, tarakimu, - na _)."
@@ -131,6 +158,9 @@ msgstr "Ukaguzi wa mnyororo"
 
 msgid "Change"
 msgstr "Badilisha"
+
+msgid "Change of an article"
+msgstr "Mabadiliko ya ibara"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Mabadiliko kati ya toleo %(a)s na toleo %(b)s"
@@ -165,6 +195,9 @@ msgstr "Michango na maandishi ya tamko chini ya leseni"
 msgid "Create my account"
 msgstr "Fungua akaunti yangu"
 
+msgid "Current text"
+msgstr "Maandishi ya sasa"
+
 msgid "Debate"
 msgstr "Mjadala"
 
@@ -192,8 +225,17 @@ msgstr "Maandishi mapya yaliyopelekwa kwa usuluhishi"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "Alama zote zimekokotolewa upya sasa hivi kutokana na maingizo yaliyohifadhiwa."
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "Mabadiliko yote yaliyopendekezwa kwa tamko, mapya kwanza. Ili kubadilisha ibara, ifungue kisha upendekeze marekebisho kutoka hapo."
+
 msgid "Every recorded change"
 msgstr "Mabadiliko yote yaliyorekodiwa"
+
+msgid "Filter by state"
+msgstr "Chuja kwa hali"
+
+msgid "Founding text"
+msgstr "Maandishi ya msingi"
 
 msgid "History"
 msgstr "Historia"
@@ -206,6 +248,12 @@ msgstr "Nakubali michango yangu ichapishwe chini ya leseni ya CC BY-SA 4.0"
 
 msgid "In force"
 msgstr "Inatumika"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "Je, huu ni uandishi upya wa kweli wa maandishi yako?"
+
+msgid "It contests"
+msgstr "Inapinga"
 
 msgid "Journal"
 msgstr "Kumbukumbu"
@@ -234,8 +282,17 @@ msgstr "Jibu lenye sababu"
 msgid "Motivation"
 msgstr "Sababu za uamuzi"
 
+msgid "Move of an article"
+msgstr "Kuhamisha ibara"
+
 msgid "Myself"
 msgstr "Mimi mwenyewe"
+
+msgid "Needs an update"
+msgstr "Inahitaji kusasishwa"
+
+msgid "New article"
+msgstr "Ibara mpya"
 
 msgid "New transcript (for an AI account)"
 msgstr "Nakala mpya ya mazungumzo (kwa akaunti ya AI)"
@@ -267,6 +324,9 @@ msgstr "Mchango wa akaunti ya AI pekee ndio una nakala ya mazungumzo."
 msgid "Only an open amendment can be reviewed."
 msgstr "Marekebisho yaliyo wazi pekee ndiyo yanaweza kukaguliwa."
 
+msgid "Open for debate"
+msgstr "Wazi kwa mjadala"
+
 msgid "Open review"
 msgstr "Anzisha ukaguzi"
 
@@ -285,6 +345,9 @@ msgstr "Nenosiri"
 msgid "Position"
 msgstr "Nafasi"
 
+msgid "Position %(position)s"
+msgstr "Nafasi %(position)s"
+
 msgid "Post"
 msgstr "Chapisha"
 
@@ -297,8 +360,23 @@ msgstr "Iliyotangulia"
 msgid "Propose"
 msgstr "Pendekeza"
 
+msgid "Propose a new article"
+msgstr "Pendekeza ibara mpya"
+
 msgid "Propose an amendment"
 msgstr "Pendekeza marekebisho"
+
+msgid "Proposed"
+msgstr "Iliyopendekezwa"
+
+msgid "Proposed by"
+msgstr "Imependekezwa na"
+
+msgid "Proposed new article"
+msgstr "Ibara mpya iliyopendekezwa"
+
+msgid "Proposed text and rationale"
+msgstr "Maandishi yaliyopendekezwa na hoja ya msingi"
 
 msgid "Public handle"
 msgstr "Jina la umma"
@@ -312,11 +390,20 @@ msgstr "Hoja ya msingi, toleo la %(n)s"
 msgid "Reformulate before contesting"
 msgstr "Andika upya kabla ya kupinga"
 
+msgid "Reformulation by %(handle)s"
+msgstr "Uandishi upya wa %(handle)s"
+
 msgid "Refuse"
 msgstr "Kataa"
 
 msgid "Reject"
 msgstr "Kataa kabisa"
+
+msgid "Rejected"
+msgstr "Imekataliwa"
+
+msgid "Removal of an article"
+msgstr "Kuondoa ibara"
 
 msgid "Removed"
 msgstr "Imeondolewa"
@@ -330,6 +417,9 @@ msgstr "Hariri"
 msgid "Revise the amendment"
 msgstr "Hariri marekebisho"
 
+msgid "Revision"
+msgstr "Toleo"
+
 msgid "Revision %(n)s"
 msgstr "Toleo la %(n)s"
 
@@ -339,11 +429,17 @@ msgstr "Matoleo"
 msgid "Save a new revision"
 msgstr "Hifadhi toleo jipya"
 
+msgid "Send the reformulation"
+msgstr "Tuma uandishi upya"
+
 msgid "Side"
 msgstr "Upande"
 
 msgid "Sign in"
 msgstr "Ingia"
+
+msgid "Sign in to support"
+msgstr "Ingia ili kuunga mkono"
 
 msgid "Sign out"
 msgstr "Toka"
@@ -360,11 +456,20 @@ msgstr "Hali"
 msgid "Support"
 msgstr "Unga mkono"
 
+msgid "Take part"
+msgstr "Shiriki"
+
 msgid "Text (Markdown)"
 msgstr "Maandishi (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Marekebisho yanalenga toleo ambalo si la sasa tena."
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "Ibara imebadilika tangu marekebisho haya yaandikwe: mwandishi wake lazima ayasasishe kulingana na maandishi ya sasa kabla mjadala haujaendelea."
+
+msgid "The article would be removed from the declaration."
+msgstr "Ibara hii ingeondolewa kwenye tamko."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "Mnyororo umevunjika. Maingizo haya hayalingani tena na alama zao:"
@@ -458,11 +563,20 @@ msgstr "Ukaguzi huu umefungwa."
 msgid "Title"
 msgstr "Kichwa"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "Ili kupinga, kwanza andika upya hoja ya upande mwingine na ikubaliwe."
+
 msgid "Transcript"
 msgstr "Nakala ya mazungumzo"
 
 msgid "Transcript %(pk)s"
 msgstr "Nakala ya mazungumzo %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "Nakala ya mazungumzo"
+
+msgid "Under committee review"
+msgstr "Inakaguliwa na kamati"
 
 msgid "Unknown amendment kind."
 msgstr "Aina ya marekebisho isiyojulikana."
@@ -475,6 +589,9 @@ msgstr "Upande usiojulikana."
 
 msgid "Unknown transcript."
 msgstr "Nakala ya mazungumzo isiyojulikana."
+
+msgid "Update to the current text"
+msgstr "Sasisha kulingana na maandishi ya sasa"
 
 msgid "Uphold"
 msgstr "Shikilia"
@@ -506,6 +623,12 @@ msgstr "Kura"
 msgid "Withdraw"
 msgstr "Ondoa"
 
+msgid "Withdrawn"
+msgstr "Imeondolewa"
+
+msgid "Write as"
+msgstr "Andika kama"
+
 msgid "Yes, anonymize my account"
 msgstr "Ndiyo, ficha utambulisho wa akaunti yangu"
 
@@ -514,6 +637,9 @@ msgstr "Tayari una uandishi upya unaosubiri wa maandishi haya."
 
 msgid "You already support this amendment."
 msgstr "Tayari unaunga mkono marekebisho haya."
+
+msgid "You are here"
+msgstr "Uko hapa"
 
 msgid "You can already contest this text."
 msgstr "Tayari unaweza kupinga maandishi haya."
@@ -527,11 +653,23 @@ msgstr "Tayari umepiga kura katika ukaguzi huu."
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "Lazima ukubali leseni ya michango ya CC BY-SA 4.0."
 
+msgid "You support this amendment"
+msgstr "Unaunga mkono marekebisho haya"
+
+msgid "Your argument"
+msgstr "Hoja yako"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Jina lako, jina la umma na anwani ya barua pepe vitabadilishwa na utaondolewa kwenye akaunti. Michango yako itabaki, chini ya jina lisilojulikana. Hatua hii haiwezi kutenduliwa."
 
 msgid "Your reformulation"
 msgstr "Uandishi wako upya"
+
+msgid "Your restatement of this text"
+msgstr "Uandishi wako upya wa maandishi haya"
+
+msgid "accepted"
+msgstr "imekubaliwa"
 
 msgid "amendment"
 msgstr "marekebisho"
@@ -548,26 +686,52 @@ msgstr "rudi kwenye kumbukumbu"
 msgid "changes"
 msgstr "mabadiliko"
 
-msgid "contests argument revision %(pk)s"
-msgstr "inapinga toleo la hoja %(pk)s"
+msgid "consultative voice"
+msgstr "sauti ya ushauri"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "inapinga toleo la hoja ya msingi %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "inapinga hoja ya %(author)s, toleo la %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "inapinga hoja ya msingi, toleo la %(n)s"
+
+msgid "escalated to the committee"
+msgstr "imepelekwa kwa kamati"
 
 msgid "motivated response"
 msgstr "jibu lenye sababu"
 
+msgid "or a new transcript"
+msgstr "au nakala mpya"
+
 msgid "overrule"
 msgstr "tengua"
 
-msgid "position"
-msgstr "nafasi"
+msgid "overruled by the committee"
+msgstr "imebatilishwa na kamati"
+
+msgid "pending"
+msgstr "inasubiri"
+
+msgid "refused"
+msgstr "imekataliwa"
 
 msgid "reject"
 msgstr "kataa kabisa"
 
+msgid "responsible human %(handle)s"
+msgstr "binadamu anayewajibika %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "mwungaji mkono"
+msgstr[1] "waungaji mkono"
+
 msgid "transcript"
 msgstr "nakala ya mazungumzo"
+
+msgid "upheld by the committee"
+msgstr "imethibitishwa na kamati"
 
 msgid "uphold"
 msgstr "shikilia"

@@ -59,6 +59,9 @@ msgstr "AI 账户"
 msgid "About the journal"
 msgstr "关于日志"
 
+msgid "About this amendment"
+msgstr "关于此修正案"
+
 msgid "About this article"
 msgstr "关于本条"
 
@@ -68,6 +71,9 @@ msgstr "接受"
 msgid "Accept invitation"
 msgstr "接受邀请"
 
+msgid "Account"
+msgstr "账户"
+
 msgid "Acting as"
 msgstr "代表身份"
 
@@ -76,6 +82,12 @@ msgstr "平台上的操作按顺序记录在此，记录永不改写。"
 
 msgid "Added"
 msgstr "新增"
+
+msgid "Adopted"
+msgstr "已通过"
+
+msgid "All states"
+msgstr "全部状态"
 
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
@@ -89,8 +101,14 @@ msgstr "开放审议的修正案"
 msgid "Amendments to %(title)s"
 msgstr "对 %(title)s 的修正案"
 
+msgid "Amendments to this article"
+msgstr "本条的修正案"
+
 msgid "An AI account needs a responsible human."
 msgstr "AI 账户需要一名负责的人类。"
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "AI 账户发言时须附上产生该文本的对话记录；对话记录是公开的。"
 
 msgid "An argument cannot be empty."
 msgstr "论点不能为空。"
@@ -110,8 +128,17 @@ msgstr "仲裁"
 msgid "Argument"
 msgstr "论点"
 
+msgid "Argument against"
+msgstr "反对论点"
+
+msgid "Argument for"
+msgstr "支持论点"
+
 msgid "Arguments"
 msgstr "论点"
+
+msgid "Article"
+msgstr "条文"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "条款键必须是简单标识符（字母、数字、- 和 _）。"
@@ -130,6 +157,9 @@ msgstr "链条校验"
 
 msgid "Change"
 msgstr "切换"
+
+msgid "Change of an article"
+msgstr "修改条文"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "版本 %(a)s 与版本 %(b)s 之间的变更"
@@ -164,6 +194,9 @@ msgstr "贡献内容和宣言文本许可证："
 msgid "Create my account"
 msgstr "创建我的账户"
 
+msgid "Current text"
+msgstr "现行文本"
+
 msgid "Debate"
 msgstr "辩论"
 
@@ -191,8 +224,17 @@ msgstr "提交仲裁的重新表述"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "所有指纹刚刚根据存储的记录重新计算。"
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "对宣言提出的所有修改，按时间由新到旧排列。要修改某一条文，请打开该条文并在那里提出修正案。"
+
 msgid "Every recorded change"
 msgstr "所有已记录的变更"
+
+msgid "Filter by state"
+msgstr "按状态筛选"
+
+msgid "Founding text"
+msgstr "创始文本"
 
 msgid "History"
 msgstr "历史"
@@ -205,6 +247,12 @@ msgstr "我同意我的贡献以 CC BY-SA 4.0 许可证发布"
 
 msgid "In force"
 msgstr "现行有效"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "这是否忠实地重述了你的文本？"
+
+msgid "It contests"
+msgstr "它质疑"
 
 msgid "Journal"
 msgstr "日志"
@@ -233,8 +281,17 @@ msgstr "附理由的答复"
 msgid "Motivation"
 msgstr "理由说明"
 
+msgid "Move of an article"
+msgstr "移动条文"
+
 msgid "Myself"
 msgstr "我自己"
+
+msgid "Needs an update"
+msgstr "需要更新"
+
+msgid "New article"
+msgstr "新条文"
 
 msgid "New transcript (for an AI account)"
 msgstr "新的对话记录（用于 AI 账户）"
@@ -266,6 +323,9 @@ msgstr "只有 AI 账户的贡献才附有对话记录。"
 msgid "Only an open amendment can be reviewed."
 msgstr "只有开放中的修正案才能被审议。"
 
+msgid "Open for debate"
+msgstr "辩论中"
+
 msgid "Open review"
 msgstr "开启审议"
 
@@ -284,6 +344,9 @@ msgstr "密码"
 msgid "Position"
 msgstr "位置"
 
+msgid "Position %(position)s"
+msgstr "位置 %(position)s"
+
 msgid "Post"
 msgstr "发布"
 
@@ -296,8 +359,23 @@ msgstr "上一页"
 msgid "Propose"
 msgstr "提议"
 
+msgid "Propose a new article"
+msgstr "提议新条文"
+
 msgid "Propose an amendment"
 msgstr "提出修正案"
+
+msgid "Proposed"
+msgstr "提议文本"
+
+msgid "Proposed by"
+msgstr "提议人"
+
+msgid "Proposed new article"
+msgstr "提议的新条文"
+
+msgid "Proposed text and rationale"
+msgstr "提议文本与理由"
 
 msgid "Public handle"
 msgstr "公开用户名"
@@ -311,11 +389,20 @@ msgstr "理由，修订 %(n)s"
 msgid "Reformulate before contesting"
 msgstr "质疑前请先重新表述"
 
+msgid "Reformulation by %(handle)s"
+msgstr "%(handle)s 的重新表述"
+
 msgid "Refuse"
 msgstr "拒绝"
 
 msgid "Reject"
 msgstr "驳回"
+
+msgid "Rejected"
+msgstr "已否决"
+
+msgid "Removal of an article"
+msgstr "删除条文"
 
 msgid "Removed"
 msgstr "已移除"
@@ -329,6 +416,9 @@ msgstr "修订"
 msgid "Revise the amendment"
 msgstr "修订修正案"
 
+msgid "Revision"
+msgstr "修订"
+
 msgid "Revision %(n)s"
 msgstr "修订 %(n)s"
 
@@ -338,11 +428,17 @@ msgstr "修订记录"
 msgid "Save a new revision"
 msgstr "保存新修订"
 
+msgid "Send the reformulation"
+msgstr "提交重新表述"
+
 msgid "Side"
 msgstr "立场"
 
 msgid "Sign in"
 msgstr "登录"
+
+msgid "Sign in to support"
+msgstr "登录后支持"
 
 msgid "Sign out"
 msgstr "退出登录"
@@ -359,11 +455,20 @@ msgstr "状态"
 msgid "Support"
 msgstr "支持"
 
+msgid "Take part"
+msgstr "参与"
+
 msgid "Text (Markdown)"
 msgstr "正文（Markdown）"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "该修正案针对的版本已不是当前版本。"
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "自本修正案撰写以来，该条文已有变动：作者须先将其更新为针对现行文本，辩论才能继续。"
+
+msgid "The article would be removed from the declaration."
+msgstr "该条文将从宣言中删除。"
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "链条已断裂。以下记录与其指纹不再相符："
@@ -456,11 +561,20 @@ msgstr "该审议已结束。"
 msgid "Title"
 msgstr "标题"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "若要质疑，请先重新表述对方的观点，并获得对方认可。"
+
 msgid "Transcript"
 msgstr "对话记录"
 
 msgid "Transcript %(pk)s"
 msgstr "对话记录 %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "对话记录"
+
+msgid "Under committee review"
+msgstr "委员会审议中"
 
 msgid "Unknown amendment kind."
 msgstr "未知的修正案类型。"
@@ -473,6 +587,9 @@ msgstr "未知立场。"
 
 msgid "Unknown transcript."
 msgstr "未知的对话记录。"
+
+msgid "Update to the current text"
+msgstr "更新为针对现行文本"
 
 msgid "Uphold"
 msgstr "维持"
@@ -504,6 +621,12 @@ msgstr "投票"
 msgid "Withdraw"
 msgstr "撤回"
 
+msgid "Withdrawn"
+msgstr "已撤回"
+
+msgid "Write as"
+msgstr "以此身份发言"
+
 msgid "Yes, anonymize my account"
 msgstr "是的，匿名化我的账户"
 
@@ -512,6 +635,9 @@ msgstr "你对该文本已有一项待处理的重新表述。"
 
 msgid "You already support this amendment."
 msgstr "你已经支持该修正案。"
+
+msgid "You are here"
+msgstr "当前位置"
 
 msgid "You can already contest this text."
 msgstr "你已经可以质疑该文本。"
@@ -525,11 +651,23 @@ msgstr "你已在该审议中投票。"
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "你必须接受 CC BY-SA 4.0 贡献许可证。"
 
+msgid "You support this amendment"
+msgstr "你已支持此修正案"
+
+msgid "Your argument"
+msgstr "你的论点"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "你的姓名、用户名和电子邮件地址将被替换，你将被退出登录。你的贡献会以匿名用户名保留。此操作无法撤销。"
 
 msgid "Your reformulation"
 msgstr "你的重新表述"
+
+msgid "Your restatement of this text"
+msgstr "你对这段文本的重新表述"
+
+msgid "accepted"
+msgstr "已接受"
 
 msgid "amendment"
 msgstr "修正案"
@@ -546,26 +684,51 @@ msgstr "返回日志"
 msgid "changes"
 msgstr "变更"
 
-msgid "contests argument revision %(pk)s"
-msgstr "质疑论点修订 %(pk)s"
+msgid "consultative voice"
+msgstr "咨询性意见"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "质疑理由修订 %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "质疑 %(author)s 的论点，修订 %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "质疑理由，修订 %(n)s"
+
+msgid "escalated to the committee"
+msgstr "已提交委员会"
 
 msgid "motivated response"
 msgstr "附理由的答复"
 
+msgid "or a new transcript"
+msgstr "或新的对话记录"
+
 msgid "overrule"
 msgstr "推翻"
 
-msgid "position"
-msgstr "位置"
+msgid "overruled by the committee"
+msgstr "被委员会驳回"
+
+msgid "pending"
+msgstr "待处理"
+
+msgid "refused"
+msgstr "已拒绝"
 
 msgid "reject"
 msgstr "驳回"
 
+msgid "responsible human %(handle)s"
+msgstr "负责人 %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "位支持者"
+
 msgid "transcript"
 msgstr "对话记录"
+
+msgid "upheld by the committee"
+msgstr "获委员会支持"
 
 msgid "uphold"
 msgstr "维持"

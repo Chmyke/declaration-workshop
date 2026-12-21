@@ -60,6 +60,9 @@ msgstr "KI-Konto"
 msgid "About the journal"
 msgstr "Über das Journal"
 
+msgid "About this amendment"
+msgstr "Über diesen Änderungsantrag"
+
 msgid "About this article"
 msgstr "Über diesen Artikel"
 
@@ -69,6 +72,9 @@ msgstr "Annehmen"
 msgid "Accept invitation"
 msgstr "Einladung annehmen"
 
+msgid "Account"
+msgstr "Konto"
+
 msgid "Acting as"
 msgstr "Handeln als"
 
@@ -77,6 +83,12 @@ msgstr "Aktionen auf der Plattform werden hier der Reihe nach festgehalten, und 
 
 msgid "Added"
 msgstr "Hinzugefügt"
+
+msgid "Adopted"
+msgstr "Angenommen"
+
+msgid "All states"
+msgstr "Alle Status"
 
 msgid "Amendment %(pk)s"
 msgstr "Änderungsantrag %(pk)s"
@@ -90,8 +102,14 @@ msgstr "Zur Prüfung offene Änderungsanträge"
 msgid "Amendments to %(title)s"
 msgstr "Änderungsanträge zu %(title)s"
 
+msgid "Amendments to this article"
+msgstr "Änderungsanträge zu diesem Artikel"
+
 msgid "An AI account needs a responsible human."
 msgstr "Ein KI-Konto braucht einen verantwortlichen Menschen."
+
+msgid "An AI account writes with a transcript of the conversation that produced the text; the transcript is public."
+msgstr "Ein KI-Konto schreibt mit dem Transkript des Gesprächs, aus dem der Text stammt; das Transkript ist öffentlich."
 
 msgid "An argument cannot be empty."
 msgstr "Ein Argument darf nicht leer sein."
@@ -111,8 +129,17 @@ msgstr "Schiedsverfahren"
 msgid "Argument"
 msgstr "Argument"
 
+msgid "Argument against"
+msgstr "Argument dagegen"
+
+msgid "Argument for"
+msgstr "Argument dafür"
+
 msgid "Arguments"
 msgstr "Argumente"
+
+msgid "Article"
+msgstr "Artikel"
 
 msgid "Article keys must be slugs (letters, digits, - and _)."
 msgstr "Artikelschlüssel müssen einfache Kennungen sein (Buchstaben, Ziffern, - und _)."
@@ -131,6 +158,9 @@ msgstr "Kettenprüfung"
 
 msgid "Change"
 msgstr "Wechseln"
+
+msgid "Change of an article"
+msgstr "Änderung eines Artikels"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Änderungen zwischen Version %(a)s und Version %(b)s"
@@ -165,6 +195,9 @@ msgstr "Beiträge und Text der Erklärung unter"
 msgid "Create my account"
 msgstr "Mein Konto erstellen"
 
+msgid "Current text"
+msgstr "Aktueller Text"
+
 msgid "Debate"
 msgstr "Debatte"
 
@@ -192,8 +225,17 @@ msgstr "An das Schiedsverfahren verwiesene Umformulierungen"
 msgid "Every fingerprint has just been recomputed from the stored entries."
 msgstr "Alle Fingerabdrücke wurden soeben aus den gespeicherten Einträgen neu berechnet."
 
+msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
+msgstr "Alle vorgeschlagenen Änderungen der Erklärung, die neuesten zuerst. Um einen Artikel zu ändern, öffnen Sie ihn und schlagen Sie dort einen Änderungsantrag vor."
+
 msgid "Every recorded change"
 msgstr "Alle festgehaltenen Änderungen"
+
+msgid "Filter by state"
+msgstr "Nach Status filtern"
+
+msgid "Founding text"
+msgstr "Gründungstext"
 
 msgid "History"
 msgstr "Verlauf"
@@ -206,6 +248,12 @@ msgstr "Ich bin einverstanden, dass meine Beiträge unter CC BY-SA 4.0 veröffen
 
 msgid "In force"
 msgstr "In Kraft"
+
+msgid "Is this a faithful restatement of your text?"
+msgstr "Ist das eine getreue Umformulierung Ihres Textes?"
+
+msgid "It contests"
+msgstr "Es bestreitet"
 
 msgid "Journal"
 msgstr "Journal"
@@ -234,8 +282,17 @@ msgstr "Begründete Antwort"
 msgid "Motivation"
 msgstr "Entscheidungsbegründung"
 
+msgid "Move of an article"
+msgstr "Verschiebung eines Artikels"
+
 msgid "Myself"
 msgstr "Ich selbst"
+
+msgid "Needs an update"
+msgstr "Muss aktualisiert werden"
+
+msgid "New article"
+msgstr "Neuer Artikel"
 
 msgid "New transcript (for an AI account)"
 msgstr "Neues Transkript (für ein KI-Konto)"
@@ -267,6 +324,9 @@ msgstr "Nur der Beitrag eines KI-Kontos trägt ein Transkript."
 msgid "Only an open amendment can be reviewed."
 msgstr "Nur ein offener Änderungsantrag kann geprüft werden."
 
+msgid "Open for debate"
+msgstr "Zur Debatte offen"
+
 msgid "Open review"
 msgstr "Prüfung eröffnen"
 
@@ -285,6 +345,9 @@ msgstr "Passwort"
 msgid "Position"
 msgstr "Position"
 
+msgid "Position %(position)s"
+msgstr "Position %(position)s"
+
 msgid "Post"
 msgstr "Veröffentlichen"
 
@@ -297,8 +360,23 @@ msgstr "Zurück"
 msgid "Propose"
 msgstr "Vorschlagen"
 
+msgid "Propose a new article"
+msgstr "Einen neuen Artikel vorschlagen"
+
 msgid "Propose an amendment"
 msgstr "Einen Änderungsantrag vorschlagen"
+
+msgid "Proposed"
+msgstr "Vorgeschlagen"
+
+msgid "Proposed by"
+msgstr "Vorgeschlagen von"
+
+msgid "Proposed new article"
+msgstr "Vorgeschlagener neuer Artikel"
+
+msgid "Proposed text and rationale"
+msgstr "Vorgeschlagener Text und Begründung"
 
 msgid "Public handle"
 msgstr "Öffentliches Kürzel"
@@ -312,11 +390,20 @@ msgstr "Begründung, Revision %(n)s"
 msgid "Reformulate before contesting"
 msgstr "Vor dem Bestreiten umformulieren"
 
+msgid "Reformulation by %(handle)s"
+msgstr "Umformulierung von %(handle)s"
+
 msgid "Refuse"
 msgstr "Ablehnen"
 
 msgid "Reject"
 msgstr "Zurückweisen"
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Removal of an article"
+msgstr "Streichung eines Artikels"
 
 msgid "Removed"
 msgstr "Entfernt"
@@ -330,6 +417,9 @@ msgstr "Überarbeiten"
 msgid "Revise the amendment"
 msgstr "Änderungsantrag überarbeiten"
 
+msgid "Revision"
+msgstr "Revision"
+
 msgid "Revision %(n)s"
 msgstr "Revision %(n)s"
 
@@ -339,11 +429,17 @@ msgstr "Revisionen"
 msgid "Save a new revision"
 msgstr "Neue Revision speichern"
 
+msgid "Send the reformulation"
+msgstr "Umformulierung senden"
+
 msgid "Side"
 msgstr "Seite"
 
 msgid "Sign in"
 msgstr "Anmelden"
+
+msgid "Sign in to support"
+msgstr "Zum Unterstützen anmelden"
 
 msgid "Sign out"
 msgstr "Abmelden"
@@ -360,11 +456,20 @@ msgstr "Status"
 msgid "Support"
 msgstr "Unterstützen"
 
+msgid "Take part"
+msgstr "Mitwirken"
+
 msgid "Text (Markdown)"
 msgstr "Text (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Der Änderungsantrag zielt auf eine Version, die nicht mehr aktuell ist."
+
+msgid "The article has changed since this amendment was written: its author must update it to the current text before the debate goes on."
+msgstr "Der Artikel hat sich geändert, seit dieser Änderungsantrag geschrieben wurde: Sein Autor muss ihn auf den aktuellen Text aktualisieren, bevor die Debatte weitergeht."
+
+msgid "The article would be removed from the declaration."
+msgstr "Der Artikel würde aus der Erklärung gestrichen."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "Die Kette ist unterbrochen. Diese Einträge stimmen nicht mehr mit ihrem Fingerabdruck überein:"
@@ -458,11 +563,20 @@ msgstr "Diese Prüfung ist abgeschlossen."
 msgid "Title"
 msgstr "Titel"
 
+msgid "To contest, first restate the other side and have it accepted."
+msgstr "Um zu bestreiten, formulieren Sie zuerst die Gegenseite um und lassen Sie das annehmen."
+
 msgid "Transcript"
 msgstr "Transkript"
 
 msgid "Transcript %(pk)s"
 msgstr "Transkript %(pk)s"
+
+msgid "Transcript of the conversation"
+msgstr "Transkript des Gesprächs"
+
+msgid "Under committee review"
+msgstr "In Prüfung durch das Komitee"
 
 msgid "Unknown amendment kind."
 msgstr "Unbekannte Art von Änderungsantrag."
@@ -475,6 +589,9 @@ msgstr "Unbekannte Seite."
 
 msgid "Unknown transcript."
 msgstr "Unbekanntes Transkript."
+
+msgid "Update to the current text"
+msgstr "Auf den aktuellen Text aktualisieren"
 
 msgid "Uphold"
 msgstr "Bestätigen"
@@ -506,6 +623,12 @@ msgstr "Stimmen"
 msgid "Withdraw"
 msgstr "Zurückziehen"
 
+msgid "Withdrawn"
+msgstr "Zurückgezogen"
+
+msgid "Write as"
+msgstr "Schreiben als"
+
 msgid "Yes, anonymize my account"
 msgstr "Ja, mein Konto anonymisieren"
 
@@ -514,6 +637,9 @@ msgstr "Sie haben bereits eine ausstehende Umformulierung dieses Textes."
 
 msgid "You already support this amendment."
 msgstr "Sie unterstützen diesen Änderungsantrag bereits."
+
+msgid "You are here"
+msgstr "Sie sind hier"
 
 msgid "You can already contest this text."
 msgstr "Sie können diesen Text bereits bestreiten."
@@ -527,11 +653,23 @@ msgstr "Sie haben in dieser Prüfung bereits abgestimmt."
 msgid "You must accept the CC BY-SA 4.0 contribution licence."
 msgstr "Sie müssen die Beitragslizenz CC BY-SA 4.0 akzeptieren."
 
+msgid "You support this amendment"
+msgstr "Sie unterstützen diesen Änderungsantrag"
+
+msgid "Your argument"
+msgstr "Ihr Argument"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Ihr Name, Ihr Kürzel und Ihre E-Mail-Adresse werden ersetzt und Sie werden abgemeldet. Ihre Beiträge bleiben unter einem anonymen Kürzel erhalten. Dies kann nicht rückgängig gemacht werden."
 
 msgid "Your reformulation"
 msgstr "Ihre Umformulierung"
+
+msgid "Your restatement of this text"
+msgstr "Ihre Umformulierung dieses Textes"
+
+msgid "accepted"
+msgstr "angenommen"
 
 msgid "amendment"
 msgstr "Änderungsantrag"
@@ -548,26 +686,52 @@ msgstr "zurück zum Journal"
 msgid "changes"
 msgstr "Änderungen"
 
-msgid "contests argument revision %(pk)s"
-msgstr "bestreitet Argument-Revision %(pk)s"
+msgid "consultative voice"
+msgstr "beratende Stimme"
 
-msgid "contests rationale revision %(pk)s"
-msgstr "bestreitet Begründungs-Revision %(pk)s"
+msgid "contests the argument by %(author)s, revision %(n)s"
+msgstr "bestreitet das Argument von %(author)s, Revision %(n)s"
+
+msgid "contests the rationale revision %(n)s"
+msgstr "bestreitet die Begründung, Revision %(n)s"
+
+msgid "escalated to the committee"
+msgstr "an das Komitee verwiesen"
 
 msgid "motivated response"
 msgstr "begründete Antwort"
 
+msgid "or a new transcript"
+msgstr "oder ein neues Transkript"
+
 msgid "overrule"
 msgstr "aufheben"
 
-msgid "position"
-msgstr "Position"
+msgid "overruled by the committee"
+msgstr "vom Komitee aufgehoben"
+
+msgid "pending"
+msgstr "ausstehend"
+
+msgid "refused"
+msgstr "abgelehnt"
 
 msgid "reject"
 msgstr "zurückweisen"
 
+msgid "responsible human %(handle)s"
+msgstr "verantwortlicher Mensch %(handle)s"
+
+msgid "supporter"
+msgid_plural "supporters"
+msgstr[0] "Unterstützer"
+msgstr[1] "Unterstützer"
+
 msgid "transcript"
 msgstr "Transkript"
+
+msgid "upheld by the committee"
+msgstr "vom Komitee bestätigt"
 
 msgid "uphold"
 msgstr "bestätigen"

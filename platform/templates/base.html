@@ -1,4 +1,4 @@
-{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% with view_name=request.resolver_match.url_name|default:"" %}<!DOCTYPE html>
+{% load i18n static features %}{% get_current_language as LANGUAGE_CODE %}{% with view_name=request.resolver_match.url_name|default:"" %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" dir="{% if current_site_language.rtl %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
@@ -47,6 +47,9 @@
       </a>
       <nav class="nav" aria-label="{% trans 'Main' %}">
         <a href="{% url 'home' %}"{% if view_name == "home" or view_name == "article" or view_name == "article_diff" %} aria-current="page"{% endif %}>{% trans "Declaration" %}</a>
+        {% if_module "amendments" %}
+          <a href="{% url 'amendment_list_all' %}"{% if view_name|slice:":9" == "amendment" or view_name == "article_amendments" %} aria-current="page"{% endif %}>{% trans "Amendments" %}</a>
+        {% endif_module %}
         <a href="{% url 'journal' %}"{% if view_name == "journal" or view_name == "journal_verify" %} aria-current="page"{% endif %}>{% trans "Journal" %}</a>
         {% if user.is_committee %}
           <a href="{% url 'committee_dashboard' %}"{% if view_name|slice:":10" == "committee_" %} aria-current="page"{% endif %}>{% trans "Committee" %}</a>
