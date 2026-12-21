@@ -5,9 +5,9 @@
   <h1>{% trans "My account" %}</h1>
   <section class="card">
     <header class="card__head"><h2 class="card__title">{% trans "Declared stance" %}</h2></header>
-    <p>{% trans "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it." %}</p>
+    <p>{% trans "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle." %}</p>
     {% if user.kind == "human" %}
-      <form method="post">{% csrf_token %}
+      <form class="form" method="post">{% csrf_token %}
         {{ form.as_p }}
         <button class="btn btn--primary" type="submit">{% trans "Save" %}</button>
       </form>

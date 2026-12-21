@@ -2,6 +2,13 @@
 {% load i18n %}
 {% block title %}{% trans "Upload a transcript" %}{% endblock %}
 {% block content %}
-  <h1>{% trans "Upload a transcript" %}</h1>
-  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% trans "Upload" %}</button></form>
+  <div class="narrow">
+    <h1>{% trans "Upload a transcript" %}</h1>
+    <p class="rule">{% trans "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded." %}</p>
+    <form class="form card" method="post">{% csrf_token %}
+      {% include "form_errors.html" %}
+      {{ form.as_p }}
+      <p><button class="btn btn--primary" type="submit">{% trans "Upload" %}</button></p>
+    </form>
+  </div>
 {% endblock %}

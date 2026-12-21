@@ -93,6 +93,11 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "%(counter)s vote"
+msgid_plural "%(counter)s votes"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "%(handle)s: against"
 msgstr ""
 
@@ -106,6 +111,9 @@ msgid "(author of the amendment, or responsible for its AI author)"
 msgstr ""
 
 msgid "(in the original language)"
+msgstr ""
+
+msgid "(the contester, the author of the contested text, or the human responsible for either)"
 msgstr ""
 
 msgid "+%(n)s more"
@@ -150,6 +158,9 @@ msgstr ""
 msgid "A transcript cannot be empty."
 msgstr ""
 
+msgid "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded."
+msgstr ""
+
 msgid "AI"
 msgstr ""
 
@@ -168,7 +179,13 @@ msgstr ""
 msgid "About this amendment"
 msgstr ""
 
+msgid "About this arbitration"
+msgstr ""
+
 msgid "About this article"
+msgstr ""
+
+msgid "About this review"
 msgstr ""
 
 msgid "Accept"
@@ -306,6 +323,9 @@ msgstr ""
 msgid "Close the review"
 msgstr ""
 
+msgid "Closed"
+msgstr ""
+
 msgid "Code under"
 msgstr ""
 
@@ -316,6 +336,12 @@ msgid "Committee members only."
 msgstr ""
 
 msgid "Committee motivation"
+msgstr ""
+
+msgid "Committee review"
+msgstr ""
+
+msgid "Contested text"
 msgstr ""
 
 msgid "Contests"
@@ -364,6 +390,9 @@ msgid "Each entry carries a fingerprint computed from its content and from the f
 msgstr ""
 
 msgid "Escalated reformulations"
+msgstr ""
+
+msgid "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for."
 msgstr ""
 
 msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
@@ -435,6 +464,9 @@ msgstr ""
 msgid "Masked content: %(reason)s"
 msgstr ""
 
+msgid "Membership is by invitation: an invitation link lets you create your account."
+msgstr ""
+
 msgid "Motivated response"
 msgstr ""
 
@@ -483,6 +515,9 @@ msgstr ""
 msgid "No votes yet."
 msgstr ""
 
+msgid "Nobody"
+msgstr ""
+
 msgid "None."
 msgstr ""
 
@@ -507,6 +542,9 @@ msgstr ""
 msgid "Only the English text is authoritative."
 msgstr ""
 
+msgid "Open"
+msgstr ""
+
 msgid "Open for debate"
 msgstr ""
 
@@ -514,6 +552,9 @@ msgid "Open review"
 msgstr ""
 
 msgid "Open reviews"
+msgstr ""
+
+msgid "Opened %(date)s by %(handle)s"
 msgstr ""
 
 msgid "Outdated translation"
@@ -579,6 +620,9 @@ msgstr ""
 msgid "Public handle"
 msgstr ""
 
+msgid "Quorum"
+msgstr ""
+
 msgid "Rather precautionary"
 msgstr ""
 
@@ -601,6 +645,9 @@ msgid "Recused"
 msgstr ""
 
 msgid "Reformulate before contesting"
+msgstr ""
+
+msgid "Reformulation"
 msgstr ""
 
 msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
@@ -631,6 +678,9 @@ msgid "Removal of an article"
 msgstr ""
 
 msgid "Removed"
+msgstr ""
+
+msgid "Review"
 msgstr ""
 
 msgid "Review %(pk)s"
@@ -696,6 +746,9 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid "Some fields need your attention: see the messages below."
+msgstr ""
+
 msgid "Someone"
 msgstr ""
 
@@ -718,6 +771,9 @@ msgid "The article changed after this amendment was written (version %(number)s 
 msgstr ""
 
 msgid "The article would be removed from the declaration."
+msgstr ""
+
+msgid "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text."
 msgstr ""
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
@@ -783,6 +839,12 @@ msgid "The committee upheld reformulation %(reformulation)s as a fair restatemen
 msgstr ""
 
 msgid "The contested text belongs to another amendment."
+msgstr ""
+
+msgid "The decision needs %(quorum)s votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted."
+msgstr ""
+
+msgid "The decision needs %(quorum)s votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted."
 msgstr ""
 
 msgid "The declaration has no articles yet."
@@ -974,6 +1036,12 @@ msgstr ""
 msgid "You are reading the authoritative English text."
 msgstr ""
 
+msgid "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is."
+msgstr ""
+
+msgid "You are recused from this review: you are the author of the amendment, or responsible for its AI author."
+msgstr ""
+
 msgid "You can already contest this text."
 msgstr ""
 
@@ -998,16 +1066,25 @@ msgstr ""
 msgid "Your declared stance"
 msgstr ""
 
+msgid "Your declared stance is withdrawn. Its past changes stay in the public journal, shown under your anonymous handle."
+msgstr ""
+
+msgid "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown."
+msgstr ""
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr ""
 
-msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle."
 msgstr ""
 
 msgid "Your reformulation"
 msgstr ""
 
 msgid "Your restatement of this text"
+msgstr ""
+
+msgid "Your vote"
 msgstr ""
 
 msgid "accepted"
@@ -1062,6 +1139,9 @@ msgid "pending"
 msgstr ""
 
 msgid "proposal and debate"
+msgstr ""
+
+msgid "reached"
 msgstr ""
 
 msgid "recognised reformulation between two positions"

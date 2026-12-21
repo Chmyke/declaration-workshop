@@ -1,35 +1,59 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n amendment_tags %}
 {% block title %}{% blocktrans with pk=review.pk %}Review {{ pk }}{% endblocktrans %}{% endblock %}
+{% block page_class %}page--detail{% endblock %}
 {% block content %}
+  {% if is_member %}<ol class="crumbs" aria-label="{% trans 'You are here' %}"><li><a href="{% url 'committee_dashboard' %}">{% trans "Committee" %}</a></li></ol>{% endif %}
+  <p class="caps">{% trans "Committee review" %}</p>
   <h1>{% blocktrans with pk=review.pk %}Review {{ pk }}{% endblocktrans %}</h1>
-  <p><a href="{% url 'amendment_detail' amendment.pk %}">{{ amendment }}</a></p>
-  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
-  <h2>{% trans "Votes" %}</h2>
-  <ul>
-    {% for vote in votes %}
-      <li>{{ vote.member.public_handle }}: {% if vote.approve %}{% trans "approve" %}{% else %}{% trans "reject" %}{% endif %}</li>
-    {% empty %}<li>{% trans "No votes yet." %}</li>{% endfor %}
-  </ul>
+  <p><a href="{% url 'amendment_detail' amendment.pk %}">{% include "committee/_amendment_title.html" %}</a></p>
+  {% for message in errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
+
   {% if response %}
-    <h2>{% trans "Motivated response" %}</h2>
-    <p><strong>{{ response.decision }}</strong></p>
-    <p>{{ response.motivation }}</p>
-    <p>{% trans "Signed by" %}
-      {% for signatory in response.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <section class="card decision">
+      <header class="card__head">
+        <h2 class="card__title">{% trans "Motivated response" %}</h2>
+        {% if response.decision == "adopted" %}<span class="badge badge--ok">{% trans "Adopted by the committee" %}</span>{% else %}<span class="badge badge--contested">{% trans "Rejected by the committee" %}</span>{% endif %}
+      </header>
+      <div class="prose"><p>{{ response.motivation|linebreaksbr }}{% include "original_language.html" %}</p></div>
+      <p class="meta">{% trans "Signed by" %}
+        {% for signatory in response.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    </section>
   {% elif review.is_open and is_member %}
     {% if can_vote %}
-      <form method="post" action="{% url 'committee_vote' review.pk %}">{% csrf_token %}
-        <button type="submit" name="approve" value="1">{% trans "Approve" %}</button>
-        <button type="submit" name="approve" value="0">{% trans "Reject" %}</button>
+      <section class="card">
+        <h2 class="card__title">{% trans "Your vote" %}</h2>
+        <form class="card__actions" method="post" action="{% url 'committee_vote' review.pk %}">{% csrf_token %}
+          <button class="btn btn--primary" type="submit" name="approve" value="1">{% trans "Approve" %}</button>
+          <button class="btn" type="submit" name="approve" value="0">{% trans "Reject" %}</button>
+        </form>
+      </section>
+      <form class="form card" method="post" action="{% url 'committee_close' review.pk %}">{% csrf_token %}
+        <h2 class="card__title">{% trans "Close the review" %}</h2>
+        <p class="rule">{% blocktrans %}The decision needs {{ quorum }} votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted.{% endblocktrans %}</p>
+        <p>
+          <label for="motivation">{% trans "Motivation" %}</label>
+          <textarea name="motivation" id="motivation" required></textarea>
+        </p>
+        <p><button class="btn btn--primary" type="submit">{% trans "Close the review" %}</button></p>
       </form>
-    {% endif %}
-    {% if can_vote %}
-      <form method="post" action="{% url 'committee_close' review.pk %}">{% csrf_token %}
-        <label for="motivation">{% trans "Motivation" %}</label>
-        <textarea name="motivation" id="motivation" required></textarea>
-        <button type="submit">{% trans "Close the review" %}</button>
-      </form>
+    {% elif is_recused %}
+      <p class="notice">{% trans "You are recused from this review: you are the author of the amendment, or responsible for its AI author." %}</p>
     {% endif %}
   {% endif %}
+{% endblock %}
+{% block aside %}
+  <aside class="aside" aria-label="{% trans 'About this review' %}">
+    <section>
+      <h2>{% trans "Status" %}</h2>
+      <dl class="facts">
+        <dt>{% trans "Review" %}</dt>
+        <dd>{% if review.is_open %}<span class="facts__status">{% trans "Open" %}</span>{% else %}{% trans "Closed" %}{% endif %}<br><span class="meta">{% blocktrans with date=review.opened_at|date:"Y-m-d" handle=review.opened_by.public_handle %}Opened {{ date }} by {{ handle }}{% endblocktrans %}</span></dd>
+        <dt>{% trans "Amendment" %}</dt>
+        <dd>{% state_badge amendment.state %}</dd>
+        {% trans "(author of the amendment, or responsible for its AI author)" as reason %}
+        {% include "committee/_votes.html" with vote_kind="review" recused_reason=reason %}
+      </dl>
+    </section>
+  </aside>
 {% endblock %}

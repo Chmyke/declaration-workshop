@@ -1241,6 +1241,89 @@ del {
   margin-block-start: var(--s2);
 }
 
+/* ---------- Forms, accounts and committee ---------- */
+
+/* A short page: sign in, invitation, upload, anonymization. */
+.narrow {
+  max-inline-size: 36rem;
+}
+
+/* A server-rendered form (Django `as_p`): one field per paragraph, label above. */
+.form {
+  display: grid;
+  gap: var(--s3);
+}
+
+.form p {
+  display: grid;
+  gap: var(--s1);
+  justify-items: start;
+  margin: 0;
+}
+
+.form h2 {
+  margin: 0;
+}
+
+.form input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]),
+.form select {
+  inline-size: 100%;
+}
+
+/* A checkbox sits on the line of its label. */
+.form p:has(> input[type="checkbox"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.form .helptext {
+  color: var(--dim);
+  font-size: var(--fs-sm);
+}
+
+.errorlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--contest);
+  font-weight: 600;
+}
+
+.transcript {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.committee-section + .committee-section {
+  margin-block-start: var(--s6);
+}
+
+.amendment-row__action {
+  margin: 0;
+}
+
+.decision {
+  margin-block-start: var(--s5);
+}
+
+/* Votes cast against the quorum, in the status column. */
+.quorum {
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.votes li {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Footer ---------- */
 
 .foot {

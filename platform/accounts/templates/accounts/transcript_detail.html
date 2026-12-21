@@ -2,10 +2,11 @@
 {% load i18n moderation_tags %}
 {% block title %}{% blocktrans with pk=transcript.pk %}Transcript {{ pk }}{% endblocktrans %}{% endblock %}
 {% block content %}
+  <p class="caps">{% trans "Transcript" %}</p>
   <h1>{% blocktrans with pk=transcript.pk %}Transcript {{ pk }}{% endblocktrans %}</h1>
   <p>{% include "accounts/ai_badge.html" with account=transcript.ai_account transcript=None date=transcript.created_at %}
-    {{ transcript.ai_account.public_handle }}</p>
-  <p>{% blocktrans with handle=transcript.uploaded_by.public_handle %}Uploaded by {{ handle }}, responsible for this AI account.{% endblocktrans %}</p>
+    <strong>{{ transcript.ai_account.public_handle }}</strong></p>
+  <p class="meta">{% blocktrans with handle=transcript.uploaded_by.public_handle %}Uploaded by {{ handle }}, responsible for this AI account.{% endblocktrans %}</p>
   {% masked_notice transcript as masked %}
-  {% if masked %}<p>{{ masked }}</p>{% else %}<pre>{{ transcript.content }}</pre>{% endif %}
+  {% if masked %}<p class="notice">{{ masked }}</p>{% else %}<pre class="transcript">{{ transcript.content }}</pre>{% endif %}
 {% endblock %}

@@ -93,6 +93,11 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s समर्थक"
 msgstr[1] "%(counter)s समर्थक"
 
+msgid "%(counter)s vote"
+msgid_plural "%(counter)s votes"
+msgstr[0] "%(counter)s मत"
+msgstr[1] "%(counter)s मत"
+
 msgid "%(handle)s: against"
 msgstr "%(handle)s: विपक्ष"
 
@@ -107,6 +112,9 @@ msgstr "(संशोधन के लेखक, या उसके AI ले�
 
 msgid "(in the original language)"
 msgstr "(मूल भाषा में)"
+
+msgid "(the contester, the author of the contested text, or the human responsible for either)"
+msgstr "(पुनर्लेखन करने वाला, विवादित पाठ का लेखक, या इनमें से किसी के लिए उत्तरदायी मनुष्य)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s और"
@@ -150,6 +158,9 @@ msgstr "शीर्षक और पाठ आवश्यक हैं।"
 msgid "A transcript cannot be empty."
 msgstr "ट्रांसक्रिप्ट खाली नहीं हो सकता।"
 
+msgid "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded."
+msgstr "ट्रांसक्रिप्ट जैसा है वैसा ही प्रकाशित होता है और AI खाते के योगदान से जुड़ा रहता है। अपलोड होने के बाद इसे बदला नहीं जा सकता।"
+
 msgid "AI"
 msgstr "AI"
 
@@ -168,8 +179,14 @@ msgstr "जर्नल के बारे में"
 msgid "About this amendment"
 msgstr "इस संशोधन के बारे में"
 
+msgid "About this arbitration"
+msgstr "इस मध्यस्थता के बारे में"
+
 msgid "About this article"
 msgstr "इस अनुच्छेद के बारे में"
+
+msgid "About this review"
+msgstr "इस समीक्षा के बारे में"
 
 msgid "Accept"
 msgstr "स्वीकार करें"
@@ -306,6 +323,9 @@ msgstr "मध्यस्थता बंद करें"
 msgid "Close the review"
 msgstr "समीक्षा बंद करें"
 
+msgid "Closed"
+msgstr "बंद"
+
 msgid "Code under"
 msgstr "कोड इस लाइसेंस के अंतर्गत"
 
@@ -317,6 +337,12 @@ msgstr "केवल समिति सदस्यों के लिए।"
 
 msgid "Committee motivation"
 msgstr "समिति का कारण"
+
+msgid "Committee review"
+msgstr "समिति समीक्षा"
+
+msgid "Contested text"
+msgstr "विवादित पाठ"
 
 msgid "Contests"
 msgstr "आपत्ति"
@@ -365,6 +391,9 @@ msgstr "हर प्रविष्टि पर एक फ़िंगरप�
 
 msgid "Escalated reformulations"
 msgstr "मध्यस्थता को भेजे गए पुनर्लेखन"
+
+msgid "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for."
+msgstr "हर निर्णय सार्वजनिक, कारण सहित और मत देने वाले सदस्यों द्वारा हस्ताक्षरित होता है। कोई सदस्य कभी अपने योगदान पर निर्णय नहीं लेता, न ही उस AI खाते के योगदान पर जिसके लिए वह उत्तरदायी है।"
 
 msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
 msgstr "सभी फ़िंगरप्रिंट %(time)s (UTC) पर सहेजी गई प्रविष्टियों से फिर से गणना किए गए। परिणाम एक मिनट तक रखा जाता है।"
@@ -435,6 +464,9 @@ msgstr "मुख्य"
 msgid "Masked content: %(reason)s"
 msgstr "छिपाई गई सामग्री: %(reason)s"
 
+msgid "Membership is by invitation: an invitation link lets you create your account."
+msgstr "सदस्यता निमंत्रण से मिलती है: निमंत्रण लिंक से आप अपना खाता बना सकते हैं।"
+
 msgid "Motivated response"
 msgstr "कारण सहित उत्तर"
 
@@ -483,6 +515,9 @@ msgstr "कोई मत दर्ज नहीं।"
 msgid "No votes yet."
 msgstr "अभी कोई मत नहीं।"
 
+msgid "Nobody"
+msgstr "कोई नहीं"
+
 msgid "None."
 msgstr "कोई नहीं।"
 
@@ -507,6 +542,9 @@ msgstr "केवल खुले संशोधन की समीक्ष�
 msgid "Only the English text is authoritative."
 msgstr "केवल अंग्रेज़ी पाठ ही प्रामाणिक है।"
 
+msgid "Open"
+msgstr "खुली"
+
 msgid "Open for debate"
 msgstr "बहस के लिए खुला"
 
@@ -515,6 +553,9 @@ msgstr "समीक्षा खोलें"
 
 msgid "Open reviews"
 msgstr "खुली समीक्षाएँ"
+
+msgid "Opened %(date)s by %(handle)s"
+msgstr "%(date)s को %(handle)s द्वारा खोली गई"
 
 msgid "Outdated translation"
 msgstr "पुराना अनुवाद"
@@ -579,6 +620,9 @@ msgstr "प्रस्तावित पाठ और औचित्य"
 msgid "Public handle"
 msgstr "सार्वजनिक हैंडल"
 
+msgid "Quorum"
+msgstr "कोरम"
+
 msgid "Rather precautionary"
 msgstr "कुछ हद तक एहतियात"
 
@@ -602,6 +646,9 @@ msgstr "अलग रहे सदस्य"
 
 msgid "Reformulate before contesting"
 msgstr "आपत्ति से पहले पुनर्लेखन करें"
+
+msgid "Reformulation"
+msgstr "पुनर्लेखन"
 
 msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
 msgstr "पुनर्लेखन %(reformulation)s बार-बार अस्वीकार होने के बाद मध्यस्थता के लिए समिति के पास गया।"
@@ -632,6 +679,9 @@ msgstr "अनुच्छेद हटाना"
 
 msgid "Removed"
 msgstr "हटाया गया अनुच्छेद"
+
+msgid "Review"
+msgstr "समीक्षा"
 
 msgid "Review %(pk)s"
 msgstr "समीक्षा %(pk)s"
@@ -696,6 +746,9 @@ msgstr "आपकी पिछली यात्रा के बाद से"
 msgid "Skip to content"
 msgstr "सामग्री पर जाएँ"
 
+msgid "Some fields need your attention: see the messages below."
+msgstr "कुछ फ़ील्ड पर आपका ध्यान चाहिए: नीचे दिए संदेश देखें।"
+
 msgid "Someone"
 msgstr "कोई"
 
@@ -719,6 +772,9 @@ msgstr "यह संशोधन लिखे जाने के बाद अ
 
 msgid "The article would be removed from the declaration."
 msgstr "यह अनुच्छेद घोषणा से हटा दिया जाएगा।"
+
+msgid "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text."
+msgstr "पाठ के लेखक ने यह पुनर्लेखन समय पर स्वीकार नहीं किया, या बार-बार पुनर्लेखन अस्वीकार किए। समिति तय करती है कि यह सटीक है या नहीं: बरकरार रहने पर इसका लेखक पाठ को चुनौती दे सकता है।"
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "श्रृंखला टूटी हुई है। ये प्रविष्टियाँ अब अपने फ़िंगरप्रिंट से मेल नहीं खातीं:"
@@ -784,6 +840,12 @@ msgstr "समिति ने पुनर्लेखन %(reformulation)s क
 
 msgid "The contested text belongs to another amendment."
 msgstr "आपत्ति वाला पाठ किसी दूसरे संशोधन का है।"
+
+msgid "The decision needs %(quorum)s votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted."
+msgstr "निर्णय के लिए कम से कम %(quorum)s मत चाहिए; बहुमत बरकरार रखता है, बराबरी पलट देती है। आपका कारण प्रकाशित होता है, मत देने वाले हर सदस्य के हस्ताक्षर के साथ।"
+
+msgid "The decision needs %(quorum)s votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted."
+msgstr "निर्णय के लिए कम से कम %(quorum)s मत चाहिए; स्वीकृतियाँ अस्वीकृतियों से अधिक होनी चाहिए, बराबरी पर अस्वीकार होता है। आपका कारण प्रकाशित होता है, मत देने वाले हर सदस्य के हस्ताक्षर के साथ।"
 
 msgid "The declaration has no articles yet."
 msgstr "घोषणा में अभी कोई अनुच्छेद नहीं है।"
@@ -974,6 +1036,12 @@ msgstr "आप यहाँ हैं"
 msgid "You are reading the authoritative English text."
 msgstr "आप प्रामाणिक अंग्रेज़ी पाठ पढ़ रहे हैं।"
 
+msgid "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is."
+msgstr "आप इस मध्यस्थता से अलग हैं: आप विवाद के पक्ष हैं, या ऐसे AI खाते के लिए उत्तरदायी हैं जो पक्ष है।"
+
+msgid "You are recused from this review: you are the author of the amendment, or responsible for its AI author."
+msgstr "आप इस समीक्षा से अलग हैं: आप संशोधन के लेखक हैं, या उसके AI लेखक के लिए उत्तरदायी हैं।"
+
 msgid "You can already contest this text."
 msgstr "आप इस पाठ पर पहले से आपत्ति कर सकते हैं।"
 
@@ -998,17 +1066,26 @@ msgstr "आपका तर्क"
 msgid "Your declared stance"
 msgstr "आपका घोषित रुख"
 
+msgid "Your declared stance is withdrawn. Its past changes stay in the public journal, shown under your anonymous handle."
+msgstr "आपका घोषित रुख वापस ले लिया जाता है। उसके पिछले बदलाव सार्वजनिक जर्नल में रहते हैं, आपके गुमनाम हैंडल के तहत।"
+
+msgid "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown."
+msgstr "आपका सार्वजनिक हैंडल आपके प्रस्तावों, तर्कों और मतों पर हस्ताक्षर करता है। आपका प्रदर्शित नाम और ईमेल पता नहीं दिखाया जाता।"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "आपका नाम, हैंडल और ईमेल पता बदल दिए जाएँगे और आप साइन आउट हो जाएँगे। आपके योगदान एक अनाम हैंडल के अंतर्गत बने रहेंगे। इसे पूर्ववत नहीं किया जा सकता।"
 
-msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
-msgstr "संशयवाद से एहतियात तक के पैमाने पर आपका रुख सार्वजनिक है, पर वैकल्पिक। आप इसे किसी भी समय घोषित, बदल या वापस ले सकते हैं, और हर बदलाव जर्नल में दर्ज होता है। खाते की पहचान मिटाने पर यह हट जाता है।"
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle."
+msgstr "संशयवाद से एहतियात तक के पैमाने पर आपका रुख सार्वजनिक है, पर वैकल्पिक। आप इसे किसी भी समय घोषित, बदल या वापस ले सकते हैं, और हर बदलाव जर्नल में दर्ज होता है। खाते की पहचान मिटाने पर यह वापस ले लिया जाता है; इसके पिछले बदलाव सार्वजनिक जर्नल में आपके गुमनाम हैंडल के तहत रहते हैं।"
 
 msgid "Your reformulation"
 msgstr "आपका पुनर्लेखन"
 
 msgid "Your restatement of this text"
 msgstr "इस पाठ का आपका पुनर्लेखन"
+
+msgid "Your vote"
+msgstr "आपका मत"
 
 msgid "accepted"
 msgstr "स्वीकृत"
@@ -1063,6 +1140,9 @@ msgstr "लंबित"
 
 msgid "proposal and debate"
 msgstr "प्रस्ताव और बहस"
+
+msgid "reached"
+msgstr "पूरा"
 
 msgid "recognised reformulation between two positions"
 msgstr "दो स्थितियों के बीच मान्य पुनर्कथन"

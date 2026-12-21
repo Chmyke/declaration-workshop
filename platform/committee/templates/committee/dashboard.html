@@ -1,29 +1,50 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n moderation_tags amendment_tags debate_tags %}
 {% block title %}{% trans "Committee" %}{% endblock %}
 {% block content %}
   <h1>{% trans "Committee" %}</h1>
-  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
-  <h2>{% trans "Amendments open for review" %}</h2>
-  <ul>
-    {% for amendment in amendments %}
-      <li>
-        <a href="{% url 'amendment_detail' amendment.pk %}">{{ amendment }}</a>
-        <form method="post" action="{% url 'committee_open_review' amendment.pk %}">{% csrf_token %}
-          <button type="submit">{% trans "Open review" %}</button></form>
-      </li>
-    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
-  </ul>
-  <h2>{% trans "Open reviews" %}</h2>
-  <ul>
-    {% for review in reviews %}
-      <li><a href="{% url 'committee_review' review.pk %}">{{ review }}</a></li>
-    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
-  </ul>
-  <h2>{% trans "Escalated reformulations" %}</h2>
-  <ul>
-    {% for reformulation in reformulations %}
-      <li><a href="{% url 'committee_arbitration' reformulation.pk %}">{{ reformulation }}</a></li>
-    {% empty %}<li>{% trans "None." %}</li>{% endfor %}
-  </ul>
+  <p class="rule">{% trans "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for." %}</p>
+  {% for message in errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
+
+  <section class="committee-section">
+    <h2>{% trans "Amendments open for review" %}</h2>
+    <ul class="amendment-list">
+      {% for amendment in amendments %}
+        <li class="amendment-row">
+          <p class="amendment-row__head">{% state_badge amendment.state %} <span class="meta">{{ amendment.kind|kind_label }}</span></p>
+          <a class="amendment-row__title" href="{% url 'amendment_detail' amendment.pk %}">{% include "committee/_amendment_title.html" %}</a>
+          <p class="meta">{{ amendment.author.public_handle }}{% if amendment.author.kind == "ai" %} <span class="badge badge--ai">{% trans "AI" %}</span>{% endif %} · {{ amendment.created_at|date:"Y-m-d" }}</p>
+          <form class="amendment-row__action" method="post" action="{% url 'committee_open_review' amendment.pk %}">{% csrf_token %}
+            <button class="btn btn--small" type="submit">{% trans "Open review" %}</button></form>
+        </li>
+      {% empty %}<li class="amendment-row meta">{% trans "None." %}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="committee-section">
+    <h2>{% trans "Open reviews" %}</h2>
+    <ul class="amendment-list">
+      {% for review in reviews %}
+        <li class="amendment-row">
+          <a class="amendment-row__title" href="{% url 'committee_review' review.pk %}">{% blocktrans with pk=review.pk %}Review {{ pk }}{% endblocktrans %}</a>
+          <p>{% include "committee/_amendment_title.html" with amendment=review.amendment %}</p>
+          <p class="meta">{% blocktrans with date=review.opened_at|date:"Y-m-d" handle=review.opened_by.public_handle %}Opened {{ date }} by {{ handle }}{% endblocktrans %} · {% blocktrans count counter=review.vote_count %}{{ counter }} vote{% plural %}{{ counter }} votes{% endblocktrans %}</p>
+        </li>
+      {% empty %}<li class="amendment-row meta">{% trans "None." %}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="committee-section">
+    <h2>{% trans "Escalated reformulations" %}</h2>
+    <ul class="amendment-list">
+      {% for reformulation in reformulations %}
+        {% masked_notice reformulation as masked %}
+        <li class="amendment-row">
+          <p class="amendment-row__head">{% reformulation_badge reformulation.state %} <span class="meta">{{ reformulation.created_at|date:"Y-m-d" }}</span></p>
+          <a class="amendment-row__title" href="{% url 'committee_arbitration' reformulation.pk %}">{% blocktrans with handle=reformulation.contester.public_handle %}Reformulation by {{ handle }}{% endblocktrans %}</a>
+          <p class="amendment-row__why">{% if masked %}{{ masked }}{% else %}{{ reformulation.body|truncatewords:30 }}{% endif %}</p>
+        </li>
+      {% empty %}<li class="amendment-row meta">{% trans "None." %}</li>{% endfor %}
+    </ul>
+  </section>
 {% endblock %}

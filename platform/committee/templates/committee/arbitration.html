@@ -1,33 +1,69 @@
 {% extends "base.html" %}
-{% load i18n moderation_tags %}
+{% load i18n moderation_tags debate_tags %}
 {% block title %}{% trans "Arbitration" %}{% endblock %}
+{% block page_class %}page--detail{% endblock %}
 {% block content %}
-  <h1>{% trans "Arbitration" %}</h1>
-  <p>{{ reformulation }}</p>
   {% masked_notice reformulation as masked %}
-  <blockquote>{% if masked %}{{ masked }}{% else %}{{ reformulation.body }}{% endif %}</blockquote>
-  {% for message in errors %}<p role="alert">{{ message }}</p>{% endfor %}
-  <h2>{% trans "Votes" %}</h2>
-  <ul>
-    {% for vote in votes %}
-      <li>{{ vote.member.public_handle }}: {% if vote.uphold %}{% trans "uphold" %}{% else %}{% trans "overrule" %}{% endif %}</li>
-    {% empty %}<li>{% trans "No votes yet." %}</li>{% endfor %}
-  </ul>
+  {% masked_notice contested as contested_masked %}
+  {% if is_member %}<ol class="crumbs" aria-label="{% trans 'You are here' %}"><li><a href="{% url 'committee_dashboard' %}">{% trans "Committee" %}</a></li></ol>{% endif %}
+  <p class="caps">{% trans "Arbitration" %}</p>
+  <h1>{% blocktrans with handle=reformulation.contester.public_handle %}Reformulation by {{ handle }}{% endblocktrans %}</h1>
+  <p class="rule">{% trans "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text." %}</p>
+  <p><a href="{% url 'amendment_detail' debated.pk %}">{% include "committee/_amendment_title.html" with amendment=debated %}</a></p>
+  {% for message in errors %}<p class="notice notice--contested" role="alert">{{ message }}</p>{% endfor %}
+
+  <div class="compare">
+    <div class="compare__side compare__side--current">
+      <p class="caps">{% trans "Contested text" %}</p>
+      <blockquote class="compare__text">{% if contested_masked %}{{ contested_masked }}{% else %}{{ contested_text|linebreaksbr }}{% endif %}</blockquote>
+    </div>
+    <div class="compare__side compare__side--proposed">
+      <p class="caps">{% trans "Reformulation" %}</p>
+      <blockquote class="compare__text">{% if masked %}{{ masked }}{% else %}{{ reformulation.body|linebreaksbr }}{% endif %}</blockquote>
+    </div>
+  </div>
+
   {% if arbitration %}
-    <h2>{% trans "Decision" %}</h2>
-    <p><strong>{{ arbitration.decision }}</strong></p>
-    <p>{{ arbitration.motivation }}</p>
-    <p>{% trans "Signed by" %}
-      {% for signatory in arbitration.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <section class="card decision">
+      <header class="card__head">
+        <h2 class="card__title">{% trans "Decision" %}</h2>
+        {% reformulation_badge reformulation.state %}
+      </header>
+      <div class="prose"><p>{{ arbitration.motivation|linebreaksbr }}{% include "original_language.html" %}</p></div>
+      <p class="meta">{% trans "Signed by" %}
+        {% for signatory in arbitration.signatories.all %}{{ signatory.public_handle }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    </section>
   {% elif can_vote %}
-    <form method="post" action="{% url 'committee_arbitration_vote' reformulation.pk %}">{% csrf_token %}
-      <button type="submit" name="uphold" value="1">{% trans "Uphold" %}</button>
-      <button type="submit" name="uphold" value="0">{% trans "Overrule" %}</button>
+    <section class="card">
+      <h2 class="card__title">{% trans "Your vote" %}</h2>
+      <form class="card__actions" method="post" action="{% url 'committee_arbitration_vote' reformulation.pk %}">{% csrf_token %}
+        <button class="btn btn--primary" type="submit" name="uphold" value="1">{% trans "Uphold" %}</button>
+        <button class="btn" type="submit" name="uphold" value="0">{% trans "Overrule" %}</button>
+      </form>
+    </section>
+    <form class="form card" method="post" action="{% url 'committee_arbitration_close' reformulation.pk %}">{% csrf_token %}
+      <h2 class="card__title">{% trans "Close the arbitration" %}</h2>
+      <p class="rule">{% blocktrans %}The decision needs {{ quorum }} votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted.{% endblocktrans %}</p>
+      <p>
+        <label for="motivation">{% trans "Motivation" %}</label>
+        <textarea name="motivation" id="motivation" required></textarea>
+      </p>
+      <p><button class="btn btn--primary" type="submit">{% trans "Close the arbitration" %}</button></p>
     </form>
-    <form method="post" action="{% url 'committee_arbitration_close' reformulation.pk %}">{% csrf_token %}
-      <label for="motivation">{% trans "Motivation" %}</label>
-      <textarea name="motivation" id="motivation" required></textarea>
-      <button type="submit">{% trans "Close the arbitration" %}</button>
-    </form>
+  {% elif is_recused %}
+    <p class="notice">{% trans "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is." %}</p>
   {% endif %}
+{% endblock %}
+{% block aside %}
+  <aside class="aside" aria-label="{% trans 'About this arbitration' %}">
+    <section>
+      <h2>{% trans "Status" %}</h2>
+      <dl class="facts">
+        <dt>{% trans "Reformulation" %}</dt>
+        <dd>{% reformulation_badge reformulation.state %}<br><span class="meta">{{ reformulation.created_at|date:"Y-m-d" }}</span></dd>
+        {% trans "(the contester, the author of the contested text, or the human responsible for either)" as reason %}
+        {% include "committee/_votes.html" with vote_kind="arbitration" recused_reason=reason %}
+      </dl>
+    </section>
+  </aside>
 {% endblock %}

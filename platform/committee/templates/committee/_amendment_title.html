@@ -1,0 +1,1 @@
+{% load i18n moderation_tags %}{% masked_notice amendment as masked %}{% with latest=amendment.latest_revision target=amendment.target_version %}{% blocktrans with pk=amendment.pk %}Amendment {{ pk }}{% endblocktrans %}{% if not masked and latest.proposed_title %}: {{ latest.proposed_title }}{% elif target %}: {{ target.title }}{% endif %}{% endwith %}

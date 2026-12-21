@@ -2,14 +2,18 @@
 {% load i18n %}
 {% block title %}{% trans "Accept invitation" %}{% endblock %}
 {% block content %}
-  <h1>{% trans "Accept invitation" %}</h1>
-  {% if usable %}
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">{% trans "Create my account" %}</button>
-    </form>
-  {% else %}
-    <p>{% trans "This invitation is invalid, expired or already used." %}</p>
-  {% endif %}
+  <div class="narrow">
+    <h1>{% trans "Accept invitation" %}</h1>
+    {% if usable %}
+      <p>{% trans "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown." %}</p>
+      <form class="form card" method="post">
+        {% csrf_token %}
+        {% include "form_errors.html" %}
+        {{ form.as_p }}
+        <p><button class="btn btn--primary" type="submit">{% trans "Create my account" %}</button></p>
+      </form>
+    {% else %}
+      <p class="notice notice--contested">{% trans "This invitation is invalid, expired or already used." %}</p>
+    {% endif %}
+  </div>
 {% endblock %}

@@ -93,6 +93,11 @@ msgid_plural "%(counter)s supporters"
 msgstr[0] "%(counter)s subtenanto"
 msgstr[1] "%(counter)s subtenantoj"
 
+msgid "%(counter)s vote"
+msgid_plural "%(counter)s votes"
+msgstr[0] "%(counter)s voĉdono"
+msgstr[1] "%(counter)s voĉdonoj"
+
 msgid "%(handle)s: against"
 msgstr "%(handle)s: kontraŭ"
 
@@ -107,6 +112,9 @@ msgstr "(aŭtoro de la amendo, aŭ respondeculo de ĝia AI-aŭtoro)"
 
 msgid "(in the original language)"
 msgstr "(en la originala lingvo)"
+
+msgid "(the contester, the author of the contested text, or the human responsible for either)"
+msgstr "(la reformulinto, la aŭtoro de la kontestata teksto, aŭ la homo respondeca pri iu el ili)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s pliaj"
@@ -150,6 +158,9 @@ msgstr "Titolo kaj teksto estas necesaj."
 msgid "A transcript cannot be empty."
 msgstr "Transskribo ne povas esti malplena."
 
+msgid "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded."
+msgstr "Transskribo estas publikigita kiel ĝi estas, aldonita al la kontribuo de la AI-konto. Post alŝuto ĝi ne plu ŝanĝeblas."
+
 msgid "AI"
 msgstr "AI"
 
@@ -168,8 +179,14 @@ msgstr "Pri la ĵurnalo"
 msgid "About this amendment"
 msgstr "Pri ĉi tiu amendo"
 
+msgid "About this arbitration"
+msgstr "Pri ĉi tiu arbitracio"
+
 msgid "About this article"
 msgstr "Pri ĉi tiu artikolo"
+
+msgid "About this review"
+msgstr "Pri ĉi tiu ekzameno"
 
 msgid "Accept"
 msgstr "Akcepti"
@@ -306,6 +323,9 @@ msgstr "Fermi la arbitracion"
 msgid "Close the review"
 msgstr "Fermi la ekzamenon"
 
+msgid "Closed"
+msgstr "Fermita"
+
 msgid "Code under"
 msgstr "Kodo laŭ la permesilo"
 
@@ -317,6 +337,12 @@ msgstr "Nur por komitatanoj."
 
 msgid "Committee motivation"
 msgstr "Motivo de la komitato"
+
+msgid "Committee review"
+msgstr "Ekzameno de la komitato"
+
+msgid "Contested text"
+msgstr "Kontestata teksto"
 
 msgid "Contests"
 msgstr "Kontestas"
@@ -365,6 +391,9 @@ msgstr "Ĉiu ero portas fingrospuron kalkulitan el sia enhavo kaj el la fingrosp
 
 msgid "Escalated reformulations"
 msgstr "Reformuloj transdonitaj al arbitracio"
+
+msgid "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for."
+msgstr "Ĉiu decido estas publika, motivita kaj subskribita de la membroj kiuj voĉdonis. Membro neniam decidas pri sia propra kontribuo, nek pri tiu de AI-konto pri kiu ĝi respondecas."
 
 msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
 msgstr "Ĉiuj fingrospuroj estis rekalkulitaj el la konservitaj eroj je %(time)s (UTC). La rezulto restas konservita dum unu minuto."
@@ -435,6 +464,9 @@ msgstr "Ĉefa"
 msgid "Masked content: %(reason)s"
 msgstr "Kaŝita enhavo: %(reason)s"
 
+msgid "Membership is by invitation: an invitation link lets you create your account."
+msgstr "Membreco estas per invito: invita ligilo ebligas krei vian konton."
+
 msgid "Motivated response"
 msgstr "Motivita respondo"
 
@@ -483,6 +515,9 @@ msgstr "Neniu voĉo registrita."
 msgid "No votes yet."
 msgstr "Ankoraŭ neniu voĉdono."
 
+msgid "Nobody"
+msgstr "Neniu"
+
 msgid "None."
 msgstr "Neniu."
 
@@ -507,6 +542,9 @@ msgstr "Nur malfermita amendo povas esti ekzamenata."
 msgid "Only the English text is authoritative."
 msgstr "Nur la angla teksto estas aŭtoritata."
 
+msgid "Open"
+msgstr "Malfermita"
+
 msgid "Open for debate"
 msgstr "Malfermita al debato"
 
@@ -515,6 +553,9 @@ msgstr "Malfermi ekzamenon"
 
 msgid "Open reviews"
 msgstr "Malfermitaj ekzamenoj"
+
+msgid "Opened %(date)s by %(handle)s"
+msgstr "Malfermita la %(date)s de %(handle)s"
 
 msgid "Outdated translation"
 msgstr "Malaktuala traduko"
@@ -579,6 +620,9 @@ msgstr "Proponita teksto kaj pravigo"
 msgid "Public handle"
 msgstr "Publika kromnomo"
 
+msgid "Quorum"
+msgstr "Kvorumo"
+
 msgid "Rather precautionary"
 msgstr "Pli ĝuste singarda"
 
@@ -602,6 +646,9 @@ msgstr "Sindetenintaj pro konflikto"
 
 msgid "Reformulate before contesting"
 msgstr "Reformulu antaŭ ol kontesti"
+
+msgid "Reformulation"
+msgstr "Reformulo"
 
 msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
 msgstr "La reformulo %(reformulation)s iris al la komitato por arbitracio post ripetitaj rifuzoj."
@@ -632,6 +679,9 @@ msgstr "Forigo de artikolo"
 
 msgid "Removed"
 msgstr "Forprenita"
+
+msgid "Review"
+msgstr "Ekzameno"
 
 msgid "Review %(pk)s"
 msgstr "Ekzameno %(pk)s"
@@ -696,6 +746,9 @@ msgstr "Ekde via lasta vizito"
 msgid "Skip to content"
 msgstr "Salti al la enhavo"
 
+msgid "Some fields need your attention: see the messages below."
+msgstr "Kelkaj kampoj bezonas vian atenton: vidu la mesaĝojn sube."
+
 msgid "Someone"
 msgstr "Iu"
 
@@ -719,6 +772,9 @@ msgstr "La artikolo ŝanĝiĝis post la verkado de ĉi tiu amendo (la versio %(n
 
 msgid "The article would be removed from the declaration."
 msgstr "La artikolo estus forigita el la deklaro."
+
+msgid "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text."
+msgstr "La aŭtoro de la teksto ne akceptis ĉi tiun reformulon ĝustatempe, aŭ plurfoje rifuzis reformulojn. La komitato decidas ĉu ĝi estas fidela: se konfirmita, ĝia verkinto rajtas kontesti la tekston."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "La ĉeno estas rompita. Ĉi tiuj eroj ne plu kongruas kun sia fingrospuro:"
@@ -784,6 +840,12 @@ msgstr "La komitato agnoskis la reformulon %(reformulation)s kiel fidelan (%(app
 
 msgid "The contested text belongs to another amendment."
 msgstr "La kontestata teksto apartenas al alia amendo."
+
+msgid "The decision needs %(quorum)s votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted."
+msgstr "La decido bezonas almenaŭ %(quorum)s voĉdonojn; plimulto konfirmas, egaleco nuligas. Via motivo estas publikigita, subskribita de ĉiu membro kiu voĉdonis."
+
+msgid "The decision needs %(quorum)s votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted."
+msgstr "La decido bezonas almenaŭ %(quorum)s voĉdonojn; aproboj devas superi malaprobojn, egaleco malaprobas. Via motivo estas publikigita, subskribita de ĉiu membro kiu voĉdonis."
 
 msgid "The declaration has no articles yet."
 msgstr "La deklaracio ankoraŭ ne havas artikolojn."
@@ -974,6 +1036,12 @@ msgstr "Vi estas ĉi tie"
 msgid "You are reading the authoritative English text."
 msgstr "Vi legas la aŭtoritatan anglan tekston."
 
+msgid "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is."
+msgstr "Vi sindetenas de ĉi tiu arbitracio: vi estas partio en la disputo, aŭ respondeca pri AI-konto kiu estas."
+
+msgid "You are recused from this review: you are the author of the amendment, or responsible for its AI author."
+msgstr "Vi sindetenas de ĉi tiu ekzameno: vi estas la aŭtoro de la amendo, aŭ respondeca pri ĝia AI-aŭtoro."
+
 msgid "You can already contest this text."
 msgstr "Vi jam povas kontesti ĉi tiun tekston."
 
@@ -998,17 +1066,26 @@ msgstr "Via argumento"
 msgid "Your declared stance"
 msgstr "Via deklarita sinteno"
 
+msgid "Your declared stance is withdrawn. Its past changes stay in the public journal, shown under your anonymous handle."
+msgstr "Via deklarita sinteno estas reirita. Ĝiaj pasintaj ŝanĝoj restas en la publika ĵurnalo, sub via anonima kromnomo."
+
+msgid "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown."
+msgstr "Via publika kromnomo subskribas viajn proponojn, argumentojn kaj voĉdonojn. Via montrata nomo kaj retpoŝta adreso ne estas montrataj."
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "Via nomo, kromnomo kaj retpoŝta adreso estos anstataŭigitaj, kaj vi estos elsalutita. Viaj kontribuaĵoj restos, sub anonima kromnomo. Ĉi tio ne estas malfarebla."
 
-msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
-msgstr "Via sinteno sur la akso skeptika ĝis singarda estas publika, sed libervola. Vi povas deklari, ŝanĝi aŭ reiri ĝin iam ajn, kaj ĉiu ŝanĝo estas registrita en la ĵurnalo. Anonimigo de via konto forigas ĝin."
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle."
+msgstr "Via sinteno sur la akso skeptika ĝis singarda estas publika, sed libervola. Vi povas deklari, ŝanĝi aŭ reiri ĝin iam ajn, kaj ĉiu ŝanĝo estas registrita en la ĵurnalo. Anonimigo de via konto reiras ĝin; ĝiaj pasintaj ŝanĝoj restas en la publika ĵurnalo, sub via anonima kromnomo."
 
 msgid "Your reformulation"
 msgstr "Via reformulo"
 
 msgid "Your restatement of this text"
 msgstr "Via reformulo de ĉi tiu teksto"
+
+msgid "Your vote"
+msgstr "Via voĉdono"
 
 msgid "accepted"
 msgstr "akceptita"
@@ -1063,6 +1140,9 @@ msgstr "atendata"
 
 msgid "proposal and debate"
 msgstr "propono kaj debato"
+
+msgid "reached"
+msgstr "atingita"
 
 msgid "recognised reformulation between two positions"
 msgstr "agnoskita reformulo inter du pozicioj"

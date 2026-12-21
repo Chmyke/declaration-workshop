@@ -1,0 +1,13 @@
+{% load i18n %}{% with cast=votes|length %}
+<dt>{% trans "Quorum" %}</dt>
+<dd><span class="quorum">{{ cast }} / {{ quorum }}</span>{% if cast >= quorum %} <span class="badge badge--ok">{% trans "reached" %}</span>{% endif %}</dd>
+<dt>{% trans "Votes" %}</dt>
+<dd>
+  <ul class="inline-list votes">
+    {% for vote in votes %}<li>{{ vote.member.public_handle }}: {% if vote_kind == "arbitration" %}{% if vote.uphold %}{% trans "uphold" %}{% else %}{% trans "overrule" %}{% endif %}{% else %}{% if vote.approve %}{% trans "approve" %}{% else %}{% trans "reject" %}{% endif %}{% endif %}</li>
+    {% empty %}<li class="meta">{% trans "No votes yet." %}</li>{% endfor %}
+  </ul>
+</dd>
+<dt>{% trans "Recused" %}</dt>
+<dd>{% if recused %}{{ recused|join:", " }} <span class="meta">{{ recused_reason }}</span>{% else %}<span class="meta">{% trans "Nobody" %}</span>{% endif %}</dd>
+{% endwith %}

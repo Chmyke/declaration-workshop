@@ -2,11 +2,15 @@
 {% load i18n %}
 {% block title %}{% trans "Log in" %}{% endblock %}
 {% block content %}
-  <h1>{% trans "Log in" %}</h1>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit">{% trans "Log in" %}</button>
-  </form>
+  <div class="narrow">
+    <h1>{% trans "Log in" %}</h1>
+    <form class="form card" method="post">
+      {% csrf_token %}
+      {% include "form_errors.html" %}
+      {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <p><button class="btn btn--primary" type="submit">{% trans "Log in" %}</button></p>
+    </form>
+    <p class="rule">{% trans "Membership is by invitation: an invitation link lets you create your account." %}</p>
+  </div>
 {% endblock %}

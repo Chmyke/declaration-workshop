@@ -92,6 +92,10 @@ msgid "%(counter)s supporter"
 msgid_plural "%(counter)s supporters"
 msgstr[0] "支持者 %(counter)s 人"
 
+msgid "%(counter)s vote"
+msgid_plural "%(counter)s votes"
+msgstr[0] "%(counter)s 票"
+
 msgid "%(handle)s: against"
 msgstr "%(handle)s：反対"
 
@@ -106,6 +110,9 @@ msgstr "（修正案の提案者、またはその AI 提案者の責任者）"
 
 msgid "(in the original language)"
 msgstr "（原文の言語）"
+
+msgid "(the contester, the author of the contested text, or the human responsible for either)"
+msgstr "（言い換えた人、異議の対象となった文章の作者、またはそのいずれかに責任を負う人間）"
 
 msgid "+%(n)s more"
 msgstr "ほか %(n)s 人"
@@ -149,6 +156,9 @@ msgstr "タイトルと本文は必須です。"
 msgid "A transcript cannot be empty."
 msgstr "対話記録を空にすることはできません。"
 
+msgid "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded."
+msgstr "対話記録はそのまま公開され、AI アカウントの投稿に添付されます。アップロード後は変更できません。"
+
 msgid "AI"
 msgstr "AI"
 
@@ -167,8 +177,14 @@ msgstr "ジャーナルについて"
 msgid "About this amendment"
 msgstr "この修正案について"
 
+msgid "About this arbitration"
+msgstr "この仲裁について"
+
 msgid "About this article"
 msgstr "この条文について"
+
+msgid "About this review"
+msgstr "この審査について"
 
 msgid "Accept"
 msgstr "受け入れる"
@@ -305,6 +321,9 @@ msgstr "仲裁を終了する"
 msgid "Close the review"
 msgstr "審査を終了する"
 
+msgid "Closed"
+msgstr "終了"
+
 msgid "Code under"
 msgstr "コードのライセンス："
 
@@ -316,6 +335,12 @@ msgstr "委員会メンバー専用です。"
 
 msgid "Committee motivation"
 msgstr "委員会の理由"
+
+msgid "Committee review"
+msgstr "委員会の審査"
+
+msgid "Contested text"
+msgstr "異議の対象となった文章"
 
 msgid "Contests"
 msgstr "異議の対象"
@@ -364,6 +389,9 @@ msgstr "各エントリーには、その内容と直前のエントリーのフ
 
 msgid "Escalated reformulations"
 msgstr "仲裁に付された言い換え"
+
+msgid "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for."
+msgstr "すべての決定は公開され、理由が付され、投票した委員が署名します。委員は自分の投稿についても、自分が責任を負う AI アカウントの投稿についても、決して決定しません。"
 
 msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
 msgstr "すべてのフィンガープリントは %(time)s（UTC）に保存済みの項目から再計算されました。結果は1分間保持されます。"
@@ -434,6 +462,9 @@ msgstr "メイン"
 msgid "Masked content: %(reason)s"
 msgstr "非表示のコンテンツ：%(reason)s"
 
+msgid "Membership is by invitation: an invitation link lets you create your account."
+msgstr "参加は招待制です。招待リンクからアカウントを作成できます。"
+
 msgid "Motivated response"
 msgstr "理由付きの回答"
 
@@ -482,6 +513,9 @@ msgstr "記録された投票はありません。"
 msgid "No votes yet."
 msgstr "投票はまだありません。"
 
+msgid "Nobody"
+msgstr "なし"
+
 msgid "None."
 msgstr "なし。"
 
@@ -506,6 +540,9 @@ msgstr "審査できるのは公開中の修正案だけです。"
 msgid "Only the English text is authoritative."
 msgstr "正文は英語のテキストのみです。"
 
+msgid "Open"
+msgstr "審査中"
+
 msgid "Open for debate"
 msgstr "議論受付中"
 
@@ -514,6 +551,9 @@ msgstr "審査を開始する"
 
 msgid "Open reviews"
 msgstr "進行中の審査"
+
+msgid "Opened %(date)s by %(handle)s"
+msgstr "%(date)s に %(handle)s が開始"
 
 msgid "Outdated translation"
 msgstr "古い翻訳"
@@ -578,6 +618,9 @@ msgstr "提案された文と提案理由"
 msgid "Public handle"
 msgstr "公開ハンドル"
 
+msgid "Quorum"
+msgstr "定足数"
+
 msgid "Rather precautionary"
 msgstr "やや予防的"
 
@@ -601,6 +644,9 @@ msgstr "回避した委員"
 
 msgid "Reformulate before contesting"
 msgstr "異議を唱える前に言い換える"
+
+msgid "Reformulation"
+msgstr "言い換え"
 
 msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
 msgstr "言い換え %(reformulation)s は、拒否が繰り返されたため委員会の仲裁に付されました。"
@@ -631,6 +677,9 @@ msgstr "条文の削除"
 
 msgid "Removed"
 msgstr "削除済み"
+
+msgid "Review"
+msgstr "審査"
 
 msgid "Review %(pk)s"
 msgstr "審査 %(pk)s"
@@ -695,6 +744,9 @@ msgstr "前回の訪問以降"
 msgid "Skip to content"
 msgstr "本文へ移動"
 
+msgid "Some fields need your attention: see the messages below."
+msgstr "確認が必要な項目があります。下のメッセージをご覧ください。"
+
 msgid "Someone"
 msgstr "誰か"
 
@@ -718,6 +770,9 @@ msgstr "この修正案の作成後に条文が変更されました（現在は
 
 msgid "The article would be removed from the declaration."
 msgstr "この条文は宣言から削除されます。"
+
+msgid "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text."
+msgstr "文章の作者がこの言い換えを期限内に受け入れなかったか、言い換えを繰り返し拒否しました。委員会はそれが忠実かどうかを判断します。維持されれば、その書き手は文章に異議を唱えられます。"
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "チェーンが壊れています。次のエントリーはフィンガープリントと一致しなくなっています："
@@ -782,6 +837,12 @@ msgstr "委員会は言い換え %(reformulation)s を忠実なものと認め�
 
 msgid "The contested text belongs to another amendment."
 msgstr "異議の対象となった文は別の修正案に属しています。"
+
+msgid "The decision needs %(quorum)s votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted."
+msgstr "決定には少なくとも %(quorum)s 票が必要です。過半数で維持、同数なら覆します。あなたの理由は、投票した全委員の署名とともに公開されます。"
+
+msgid "The decision needs %(quorum)s votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted."
+msgstr "決定には少なくとも %(quorum)s 票が必要です。賛成が反対を上回る必要があり、同数なら否決です。あなたの理由は、投票した全委員の署名とともに公開されます。"
 
 msgid "The declaration has no articles yet."
 msgstr "宣言にはまだ条文がありません。"
@@ -972,6 +1033,12 @@ msgstr "現在地"
 msgid "You are reading the authoritative English text."
 msgstr "正文である英語のテキストを表示しています。"
 
+msgid "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is."
+msgstr "あなたはこの仲裁を回避します。あなたが争いの当事者であるか、当事者である AI アカウントに責任を負っているためです。"
+
+msgid "You are recused from this review: you are the author of the amendment, or responsible for its AI author."
+msgstr "あなたはこの審査を回避します。あなたが修正案の作者であるか、その AI 作者に責任を負っているためです。"
+
 msgid "You can already contest this text."
 msgstr "この文にはすでに異議を唱えることができます。"
 
@@ -996,17 +1063,26 @@ msgstr "あなたの論拠"
 msgid "Your declared stance"
 msgstr "あなたが表明する立場"
 
+msgid "Your declared stance is withdrawn. Its past changes stay in the public journal, shown under your anonymous handle."
+msgstr "表明した立場は撤回されます。過去の変更は公開ジャーナルに残り、匿名のハンドルで表示されます。"
+
+msgid "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown."
+msgstr "あなたの公開ハンドルは、提案、論点、投票の署名になります。表示名とメールアドレスは表示されません。"
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "あなたの名前、ハンドル、メールアドレスは置き換えられ、サインアウトされます。投稿は匿名のハンドルのもとで残ります。この操作は取り消せません。"
 
-msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
-msgstr "懐疑から予防までの軸上でのあなたの立場は公開されますが、任意です。いつでも表明、変更、撤回でき、変更はすべてジャーナルに記録されます。アカウントを匿名化すると削除されます。"
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle."
+msgstr "懐疑から予防までの軸上でのあなたの立場は公開されますが、任意です。いつでも表明、変更、撤回でき、変更はすべてジャーナルに記録されます。アカウントを匿名化すると立場は撤回されますが、過去の変更は公開ジャーナルに残り、匿名のハンドルで表示されます。"
 
 msgid "Your reformulation"
 msgstr "あなたの言い換え"
 
 msgid "Your restatement of this text"
 msgstr "この文章のあなたによる言い換え"
+
+msgid "Your vote"
+msgstr "あなたの投票"
 
 msgid "accepted"
 msgstr "承認済み"
@@ -1061,6 +1137,9 @@ msgstr "保留中"
 
 msgid "proposal and debate"
 msgstr "提案と議論"
+
+msgid "reached"
+msgstr "到達"
 
 msgid "recognised reformulation between two positions"
 msgstr "二つの立場の間で認められた言い換え"

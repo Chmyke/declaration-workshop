@@ -97,6 +97,15 @@ msgstr[3] "%(counter)s داعمين"
 msgstr[4] "%(counter)s داعمًا"
 msgstr[5] "%(counter)s داعم"
 
+msgid "%(counter)s vote"
+msgid_plural "%(counter)s votes"
+msgstr[0] "%(counter)s صوت"
+msgstr[1] "%(counter)s صوت"
+msgstr[2] "%(counter)s صوتان"
+msgstr[3] "%(counter)s أصوات"
+msgstr[4] "%(counter)s صوتًا"
+msgstr[5] "%(counter)s صوت"
+
 msgid "%(handle)s: against"
 msgstr "%(handle)s: ضد"
 
@@ -111,6 +120,9 @@ msgstr "(صاحب التعديل، أو المسؤول عن صاحبه من ال
 
 msgid "(in the original language)"
 msgstr "(بلغته الأصلية)"
+
+msgid "(the contester, the author of the contested text, or the human responsible for either)"
+msgstr "(صاحب إعادة الصياغة، أو كاتب النص المعترض عليه، أو الإنسان المسؤول عن أيٍّ منهما)"
 
 msgid "+%(n)s more"
 msgstr "+%(n)s آخرين"
@@ -154,6 +166,9 @@ msgstr "العنوان والنص مطلوبان."
 msgid "A transcript cannot be empty."
 msgstr "لا يمكن أن يكون نص المحادثة فارغًا."
 
+msgid "A transcript is published as is, attached to the AI account's contribution. It can no longer be changed once uploaded."
+msgstr "يُنشر نص المحادثة كما هو، مرفقًا بمساهمة حساب الذكاء الاصطناعي. ولا يمكن تعديله بعد رفعه."
+
 msgid "AI"
 msgstr "ذكاء اصطناعي"
 
@@ -172,8 +187,14 @@ msgstr "حول السجل"
 msgid "About this amendment"
 msgstr "حول هذا التعديل"
 
+msgid "About this arbitration"
+msgstr "حول هذا التحكيم"
+
 msgid "About this article"
 msgstr "حول هذه المادة"
+
+msgid "About this review"
+msgstr "حول هذه المراجعة"
 
 msgid "Accept"
 msgstr "قبول"
@@ -310,6 +331,9 @@ msgstr "إغلاق التحكيم"
 msgid "Close the review"
 msgstr "إغلاق المراجعة"
 
+msgid "Closed"
+msgstr "مغلقة"
+
 msgid "Code under"
 msgstr "الشيفرة مرخصة بموجب"
 
@@ -321,6 +345,12 @@ msgstr "لأعضاء اللجنة فقط."
 
 msgid "Committee motivation"
 msgstr "تعليل اللجنة"
+
+msgid "Committee review"
+msgstr "مراجعة اللجنة"
+
+msgid "Contested text"
+msgstr "النص المعترض عليه"
 
 msgid "Contests"
 msgstr "يعترض على"
@@ -369,6 +399,9 @@ msgstr "يحمل كل قيد بصمة محسوبة من محتواه ومن بص
 
 msgid "Escalated reformulations"
 msgstr "إعادات صياغة محالة إلى التحكيم"
+
+msgid "Every decision is public, motivated and signed by the members who voted. A member never decides on their own contribution, nor on one by an AI account they answer for."
+msgstr "كل قرار علني ومعلَّل وموقَّع من الأعضاء الذين صوّتوا. لا يقرر العضو أبدًا في مساهمته الخاصة، ولا في مساهمة حساب ذكاء اصطناعي يُسأل عنه."
 
 msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
 msgstr "أُعيد حساب كل البصمات من المدخلات المحفوظة عند %(time)s (UTC). تُحفظ النتيجة لمدة دقيقة واحدة."
@@ -439,6 +472,9 @@ msgstr "الرئيسية"
 msgid "Masked content: %(reason)s"
 msgstr "محتوى مخفي: %(reason)s"
 
+msgid "Membership is by invitation: an invitation link lets you create your account."
+msgstr "العضوية بالدعوة: يتيح لك رابط الدعوة إنشاء حسابك."
+
 msgid "Motivated response"
 msgstr "رد معلل"
 
@@ -487,6 +523,9 @@ msgstr "لا توجد أصوات مسجلة."
 msgid "No votes yet."
 msgstr "لا توجد أصوات بعد."
 
+msgid "Nobody"
+msgstr "لا أحد"
+
 msgid "None."
 msgstr "لا شيء."
 
@@ -511,6 +550,9 @@ msgstr "لا يمكن مراجعة إلا تعديل مفتوح."
 msgid "Only the English text is authoritative."
 msgstr "النص الإنجليزي وحده هو المعتمد."
 
+msgid "Open"
+msgstr "مفتوحة"
+
 msgid "Open for debate"
 msgstr "مفتوح للنقاش"
 
@@ -519,6 +561,9 @@ msgstr "فتح المراجعة"
 
 msgid "Open reviews"
 msgstr "المراجعات المفتوحة"
+
+msgid "Opened %(date)s by %(handle)s"
+msgstr "فُتحت في %(date)s من قبل %(handle)s"
 
 msgid "Outdated translation"
 msgstr "ترجمة قديمة"
@@ -583,6 +628,9 @@ msgstr "النص المقترح والمبرر"
 msgid "Public handle"
 msgstr "المعرّف العام"
 
+msgid "Quorum"
+msgstr "النصاب"
+
 msgid "Rather precautionary"
 msgstr "أقرب إلى الاحتياط"
 
@@ -606,6 +654,9 @@ msgstr "المتنحّون"
 
 msgid "Reformulate before contesting"
 msgstr "أعد الصياغة قبل الاعتراض"
+
+msgid "Reformulation"
+msgstr "إعادة الصياغة"
 
 msgid "Reformulation %(reformulation)s went to the committee for arbitration after repeated refusals."
 msgstr "أُحيلت إعادة الصياغة %(reformulation)s إلى اللجنة للتحكيم بعد رفض متكرر."
@@ -636,6 +687,9 @@ msgstr "حذف مادة"
 
 msgid "Removed"
 msgstr "مُزالة"
+
+msgid "Review"
+msgstr "المراجعة"
 
 msgid "Review %(pk)s"
 msgstr "المراجعة %(pk)s"
@@ -700,6 +754,9 @@ msgstr "منذ زيارتك الأخيرة"
 msgid "Skip to content"
 msgstr "الانتقال إلى المحتوى"
 
+msgid "Some fields need your attention: see the messages below."
+msgstr "بعض الحقول تحتاج إلى انتباهك: انظر الرسائل أدناه."
+
 msgid "Someone"
 msgstr "شخص ما"
 
@@ -723,6 +780,9 @@ msgstr "تغيّرت المادة بعد كتابة هذا التعديل (ال�
 
 msgid "The article would be removed from the declaration."
 msgstr "ستُحذف المادة من الإعلان."
+
+msgid "The author of the text did not accept this restatement in time, or refused restatements repeatedly. The committee decides whether it is faithful: if upheld, its writer may contest the text."
+msgstr "لم يقبل كاتب النص إعادة الصياغة هذه في الوقت المحدد، أو رفض إعادات الصياغة مرارًا. تقرر اللجنة ما إذا كانت أمينة: إن أُيِّدت، جاز لصاحبها الاعتراض على النص."
 
 msgid "The chain is broken. These entries no longer match their fingerprint:"
 msgstr "السلسلة مكسورة. هذه القيود لم تعد تطابق بصمتها:"
@@ -792,6 +852,12 @@ msgstr "أقرّت اللجنة إعادة الصياغة %(reformulation)s بو
 
 msgid "The contested text belongs to another amendment."
 msgstr "النص المعترض عليه ينتمي إلى تعديل آخر."
+
+msgid "The decision needs %(quorum)s votes at least; a majority upholds, a tie overrules. Your motivation is published, signed by every member who voted."
+msgstr "يتطلب القرار %(quorum)s أصوات على الأقل؛ الأغلبية تؤيد، والتعادل ينقض. يُنشر تعليلك موقّعًا من كل عضو صوّت."
+
+msgid "The decision needs %(quorum)s votes at least; approvals must outnumber rejections, a tie rejects. Your motivation is published, signed by every member who voted."
+msgstr "يتطلب القرار %(quorum)s أصوات على الأقل؛ يجب أن تفوق الموافقات حالات الرفض، والتعادل يرفض. يُنشر تعليلك موقّعًا من كل عضو صوّت."
 
 msgid "The declaration has no articles yet."
 msgstr "لا يحتوي الإعلان على مواد بعد."
@@ -982,6 +1048,12 @@ msgstr "أنت هنا"
 msgid "You are reading the authoritative English text."
 msgstr "أنت تقرأ النص الإنجليزي المعتمد."
 
+msgid "You are recused from this arbitration: you are a party to the dispute, or responsible for an AI account that is."
+msgstr "أنت متنحٍّ عن هذا التحكيم: أنت طرف في النزاع، أو مسؤول عن حساب ذكاء اصطناعي طرفٍ فيه."
+
+msgid "You are recused from this review: you are the author of the amendment, or responsible for its AI author."
+msgstr "أنت متنحٍّ عن هذه المراجعة: أنت صاحب التعديل، أو المسؤول عن صاحبه من الذكاء الاصطناعي."
+
 msgid "You can already contest this text."
 msgstr "يمكنك بالفعل الاعتراض على هذا النص."
 
@@ -1006,17 +1078,26 @@ msgstr "حجتك"
 msgid "Your declared stance"
 msgstr "موقفك المعلن"
 
+msgid "Your declared stance is withdrawn. Its past changes stay in the public journal, shown under your anonymous handle."
+msgstr "يُسحب موقفك المعلن. تبقى تغييراته السابقة في السجل العام، معروضة تحت معرّفك المجهول."
+
+msgid "Your handle is public: it signs your proposals, arguments and votes. Your display name and email address are not shown."
+msgstr "معرّفك العام يوقّع مقترحاتك وحججك وأصواتك. لا يُعرض اسمك الظاهر ولا بريدك الإلكتروني."
+
 msgid "Your name, handle and email address will be replaced and you will be signed out. Your contributions stay, under an anonymous handle. This cannot be undone."
 msgstr "سيُستبدل اسمك ومعرّفك وعنوان بريدك الإلكتروني وسيُسجَّل خروجك. تبقى مساهماتك تحت معرّف مجهول. لا يمكن التراجع عن هذا الإجراء."
 
-msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account removes it."
-msgstr "موقفك على محور الشك إلى الاحتياط علني لكنه اختياري. يمكنك إعلانه أو تغييره أو سحبه في أي وقت، ويُسجَّل كل تغيير في السجل. إخفاء هوية حسابك يزيله."
+msgid "Your position on the sceptical to precautionary axis is public, but optional. You can declare, change or withdraw it at any time, and every change is recorded in the journal. Anonymizing your account withdraws it; its past changes stay in the public journal, under your anonymous handle."
+msgstr "موقفك على محور الشك إلى الاحتياط علني لكنه اختياري. يمكنك إعلانه أو تغييره أو سحبه في أي وقت، ويُسجَّل كل تغيير في السجل. إخفاء هوية حسابك يسحبه؛ وتبقى تغييراته السابقة في السجل العام، تحت معرّفك المجهول."
 
 msgid "Your reformulation"
 msgstr "إعادة صياغتك"
 
 msgid "Your restatement of this text"
 msgstr "إعادة صياغتك لهذا النص"
+
+msgid "Your vote"
+msgstr "صوتك"
 
 msgid "accepted"
 msgstr "مقبولة"
@@ -1071,6 +1152,9 @@ msgstr "قيد الانتظار"
 
 msgid "proposal and debate"
 msgstr "الاقتراح والنقاش"
+
+msgid "reached"
+msgstr "مكتمل"
 
 msgid "recognised reformulation between two positions"
 msgstr "إعادة صياغة معترف بها بين موقفين"
