@@ -54,7 +54,8 @@ communication : tout ce qui s'est passé doit être lisible, clairement et élé
   marquées « traduction automatique, à relire » tant qu'un locuteur ne les a pas validées, et
   corrigeables par la communauté sur GitHub (fichiers `.po`).
 - **Le texte de la déclaration** est publié en traductions **non officielles** dans les mêmes
-  langues, produites par l'IA à chaque adoption, signalées comme telles, avec un lien vers la
+  langues, produites par l'IA hors de la plateforme (aucune clé d'API ni service extérieur dans
+  le serveur) puis importées par une commande, à chaque adoption, signalées comme telles, avec un lien vers la
   version anglaise qui seule fait foi. Une traduction relue par un locuteur le dit.
 - **Les contributions** (arguments, motivations) s'affichent dans leur langue d'origine, marquées
   comme telles. Leur traduction à la demande viendra plus tard : elle demanderait un service
@@ -107,9 +108,7 @@ communication : tout ce qui s'est passé doit être lisible, clairement et élé
 
 **Fichiers statiques.** `static/css/tokens.css` (deux thèmes, repris de la maquette B et de sa
 déclinaison sombre), `static/css/site.css` (composants), `static/js/site.js` (animations
-d'événements, compteur qui roule, marque « nouveau »). Polices auto-hébergées sous licence
-libre (OFL), pour un rendu identique partout : une sans empattements pour l'interface et une à
-empattements pour la prose ; choix précis laissé au constructeur, à valider sur capture.
+d'événements, compteur qui roule, marque « nouveau »). Polices : voir les choix tranchés.
 
 **Position déclarée.** Un champ optionnel sur le compte : cinq crans (sceptique, plutôt
 sceptique, entre les deux, plutôt précaution, précaution), modifiable à tout moment depuis le
@@ -161,8 +160,10 @@ Pris seul, pour avancer ; chacun se change sans refonte.
 6. **Carte des positions** : contributeurs groupés par cran ; au-delà de quelques personnes
    par cran, un compteur remplace les noms, la liste complète reste sous la carte.
 7. **Thème sombre** : valeurs conçues par le constructeur à partir de B, contraste vérifié à
-   4,5 par un test. **Polices** : fichiers woff2 sous licence OFL dans le dépôt, repli sur les
-   polices du système si un fichier manque.
+   4,5 par un test. **Polices** : piles de polices du système pour commencer (interface :
+   `system-ui` ; prose : Charter, Georgia, Sitka, serif), ce qui couvre toutes les écritures
+   sans téléchargement ; des polices libres auto-hébergées pourront remplacer ces piles plus
+   tard, après accord (leur téléchargement est une action à valider).
 8. **Détecteur d'interface** : `Méthode/modeles/interface/check-interface.ps1`, copié dans
    `tools/` et lancé par `tools/check.py` avec PowerShell (présent sous Windows et sur les
    machines de la CI GitHub).
