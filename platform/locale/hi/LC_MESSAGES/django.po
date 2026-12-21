@@ -57,6 +57,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI खाता"
 
+msgid "About the journal"
+msgstr "जर्नल के बारे में"
+
+msgid "About this article"
+msgstr "इस अनुच्छेद के बारे में"
+
 msgid "Accept"
 msgstr "स्वीकार करें"
 
@@ -65,6 +71,12 @@ msgstr "निमंत्रण स्वीकार करें"
 
 msgid "Acting as"
 msgstr "इस रूप में कार्य करें"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "प्लेटफ़ॉर्म पर की गई कार्रवाइयाँ यहाँ क्रम से दर्ज की जाती हैं, और प्रविष्टियाँ कभी दोबारा नहीं लिखी जातीं।"
+
+msgid "Added"
+msgstr "जोड़ा गया"
 
 msgid "Amendment %(pk)s"
 msgstr "संशोधन %(pk)s"
@@ -114,11 +126,17 @@ msgstr "अनुच्छेद"
 msgid "Cancel"
 msgstr "रद्द करें"
 
+msgid "Chain check"
+msgstr "श्रृंखला की जाँच"
+
 msgid "Change"
 msgstr "बदलें"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "संस्करण %(a)s और संस्करण %(b)s के बीच बदलाव"
+
+msgid "Check the chain"
+msgstr "श्रृंखला जाँचें"
 
 msgid "Close the arbitration"
 msgstr "मध्यस्थता बंद करें"
@@ -159,11 +177,23 @@ msgstr "घोषणा"
 msgid "Declaration workshop"
 msgstr "घोषणा कार्यशाला"
 
+msgid "Deleted"
+msgstr "हटाया गया"
+
 msgid "Display name"
 msgstr "प्रदर्शित नाम"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "हर प्रविष्टि पर एक फ़िंगरप्रिंट होता है, जो उसकी सामग्री और पिछली प्रविष्टि के फ़िंगरप्रिंट से गणना किया जाता है: किसी भी पिछली प्रविष्टि को बदलने से श्रृंखला टूट जाती है।"
+
 msgid "Escalated reformulations"
 msgstr "मध्यस्थता को भेजे गए पुनर्लेखन"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "सभी फ़िंगरप्रिंट अभी-अभी संग्रहीत प्रविष्टियों से फिर से गणना किए गए हैं।"
+
+msgid "Every recorded change"
+msgstr "सभी दर्ज बदलाव"
 
 msgid "History"
 msgstr "इतिहास"
@@ -173,6 +203,9 @@ msgstr "मनुष्य"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "मैं स्वीकार करता/करती हूँ कि मेरे योगदान CC BY-SA 4.0 के अंतर्गत प्रकाशित होंगे"
+
+msgid "In force"
+msgstr "लागू"
 
 msgid "Journal"
 msgstr "लॉग"
@@ -243,6 +276,9 @@ msgstr "खुली समीक्षाएँ"
 msgid "Overrule"
 msgstr "पलटें"
 
+msgid "Pages"
+msgstr "पृष्ठ"
+
 msgid "Password"
 msgstr "पासवर्ड"
 
@@ -282,6 +318,9 @@ msgstr "अस्वीकार करें"
 msgid "Reject"
 msgstr "ख़ारिज करें"
 
+msgid "Removed"
+msgstr "हटाया गया अनुच्छेद"
+
 msgid "Review %(pk)s"
 msgstr "समीक्षा %(pk)s"
 
@@ -315,6 +354,9 @@ msgstr "हस्ताक्षरकर्ता"
 msgid "Skip to content"
 msgstr "सामग्री पर जाएँ"
 
+msgid "Status"
+msgstr "स्थिति"
+
 msgid "Support"
 msgstr "समर्थन करें"
 
@@ -323,6 +365,14 @@ msgstr "पाठ (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "संशोधन एक ऐसे संस्करण को लक्षित करता है जो अब वर्तमान नहीं है।"
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "श्रृंखला टूटी हुई है। ये प्रविष्टियाँ अब अपने फ़िंगरप्रिंट से मेल नहीं खातीं:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "श्रृंखला सुरक्षित है: %(counter)s प्रविष्टि जाँची गई।"
+msgstr[1] "श्रृंखला सुरक्षित है: %(counter)s प्रविष्टियाँ जाँची गईं।"
 
 msgid "The committee did not approve the masking."
 msgstr "समिति ने छिपाने को अनुमोदित नहीं किया।"
@@ -441,6 +491,12 @@ msgstr "%(handle)s द्वारा अपलोड किया गया, �
 msgid "Use propose_founding for a founding amendment."
 msgstr "संस्थापक संशोधन के लिए propose_founding का उपयोग करें।"
 
+msgid "Version"
+msgstr "संस्करण"
+
+msgid "Version %(number)s"
+msgstr "संस्करण %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "संस्करण %(number)s, %(date)s"
 
@@ -485,6 +541,9 @@ msgstr "अनुमोदन"
 
 msgid "back to the article"
 msgstr "अनुच्छेद पर वापस"
+
+msgid "back to the journal"
+msgstr "जर्नल पर वापस जाएँ"
 
 msgid "changes"
 msgstr "बदलाव"

@@ -57,6 +57,12 @@ msgstr "IA"
 msgid "AI account"
 msgstr "Conta de IA"
 
+msgid "About the journal"
+msgstr "Sobre o registro"
+
+msgid "About this article"
+msgstr "Sobre este artigo"
+
 msgid "Accept"
 msgstr "Aceitar"
 
@@ -65,6 +71,12 @@ msgstr "Aceitar o convite"
 
 msgid "Acting as"
 msgstr "Agir como"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "As ações na plataforma são registradas aqui, em ordem, e as entradas nunca são reescritas."
+
+msgid "Added"
+msgstr "Adicionado"
 
 msgid "Amendment %(pk)s"
 msgstr "Emenda %(pk)s"
@@ -114,11 +126,17 @@ msgstr "Artigos"
 msgid "Cancel"
 msgstr "Cancelar"
 
+msgid "Chain check"
+msgstr "Verificação da cadeia"
+
 msgid "Change"
 msgstr "Mudar"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Alterações entre a versão %(a)s e a versão %(b)s"
+
+msgid "Check the chain"
+msgstr "Verificar a cadeia"
 
 msgid "Close the arbitration"
 msgstr "Encerrar a arbitragem"
@@ -159,11 +177,23 @@ msgstr "Declaração"
 msgid "Declaration workshop"
 msgstr "Oficina da declaração"
 
+msgid "Deleted"
+msgstr "Excluído"
+
 msgid "Display name"
 msgstr "Nome apresentado"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "Cada entrada traz uma impressão calculada a partir do seu conteúdo e da impressão da entrada anterior: alterar qualquer entrada passada rompe a cadeia."
+
 msgid "Escalated reformulations"
 msgstr "Reformulações levadas a arbitragem"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "Todas as impressões acabam de ser recalculadas a partir das entradas armazenadas."
+
+msgid "Every recorded change"
+msgstr "Todas as alterações registradas"
 
 msgid "History"
 msgstr "Histórico"
@@ -173,6 +203,9 @@ msgstr "Humano"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Aceito que as minhas contribuições sejam publicadas sob a licença CC BY-SA 4.0"
+
+msgid "In force"
+msgstr "Em vigor"
 
 msgid "Journal"
 msgstr "Diário"
@@ -243,6 +276,9 @@ msgstr "Revisões abertas"
 msgid "Overrule"
 msgstr "Revogar"
 
+msgid "Pages"
+msgstr "Páginas"
+
 msgid "Password"
 msgstr "Palavra-passe"
 
@@ -282,6 +318,9 @@ msgstr "Recusar"
 msgid "Reject"
 msgstr "Rejeitar"
 
+msgid "Removed"
+msgstr "Retirado"
+
 msgid "Review %(pk)s"
 msgstr "Revisão %(pk)s"
 
@@ -315,6 +354,9 @@ msgstr "Assinado por"
 msgid "Skip to content"
 msgstr "Saltar para o conteúdo"
 
+msgid "Status"
+msgstr "Estado"
+
 msgid "Support"
 msgstr "Apoiar"
 
@@ -323,6 +365,14 @@ msgstr "Texto (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "A emenda visa uma versão que já não é a atual."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "A cadeia está rompida. Estas entradas não correspondem mais à sua impressão:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "A cadeia está intacta: %(counter)s entrada verificada."
+msgstr[1] "A cadeia está intacta: %(counter)s entradas verificadas."
 
 msgid "The committee did not approve the masking."
 msgstr "O comité não aprovou a ocultação."
@@ -441,6 +491,12 @@ msgstr "Carregada por %(handle)s, responsável por esta conta de IA."
 msgid "Use propose_founding for a founding amendment."
 msgstr "Use propose_founding para uma emenda fundadora."
 
+msgid "Version"
+msgstr "Versão"
+
+msgid "Version %(number)s"
+msgstr "Versão %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "Versão %(number)s, %(date)s"
 
@@ -485,6 +541,9 @@ msgstr "aprovar"
 
 msgid "back to the article"
 msgstr "voltar ao artigo"
+
+msgid "back to the journal"
+msgstr "voltar ao registro"
 
 msgid "changes"
 msgstr "alterações"

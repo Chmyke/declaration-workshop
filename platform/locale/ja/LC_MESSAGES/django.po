@@ -56,6 +56,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI アカウント"
 
+msgid "About the journal"
+msgstr "ジャーナルについて"
+
+msgid "About this article"
+msgstr "この条文について"
+
 msgid "Accept"
 msgstr "受け入れる"
 
@@ -64,6 +70,12 @@ msgstr "招待を受ける"
 
 msgid "Acting as"
 msgstr "行動主体"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "プラットフォーム上の操作はここに順番に記録され、エントリーが書き換えられることはありません。"
+
+msgid "Added"
+msgstr "追加"
 
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
@@ -113,11 +125,17 @@ msgstr "条文"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgid "Chain check"
+msgstr "チェーンの検証"
+
 msgid "Change"
 msgstr "変更"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "バージョン %(a)s とバージョン %(b)s の差分"
+
+msgid "Check the chain"
+msgstr "チェーンを検証する"
 
 msgid "Close the arbitration"
 msgstr "仲裁を終了する"
@@ -158,11 +176,23 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言ワークショップ"
 
+msgid "Deleted"
+msgstr "削除"
+
 msgid "Display name"
 msgstr "表示名"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "各エントリーには、その内容と直前のエントリーのフィンガープリントから計算されたフィンガープリントが付いています。過去のエントリーを変更するとチェーンが壊れます。"
+
 msgid "Escalated reformulations"
 msgstr "仲裁に付された言い換え"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "保存されたエントリーからすべてのフィンガープリントを再計算しました。"
+
+msgid "Every recorded change"
+msgstr "記録されたすべての変更"
 
 msgid "History"
 msgstr "履歴"
@@ -172,6 +202,9 @@ msgstr "人間"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "私の投稿が CC BY-SA 4.0 ライセンスで公開されることに同意します"
+
+msgid "In force"
+msgstr "有効"
 
 msgid "Journal"
 msgstr "記録"
@@ -242,6 +275,9 @@ msgstr "進行中の審査"
 msgid "Overrule"
 msgstr "覆す"
 
+msgid "Pages"
+msgstr "ページ"
+
 msgid "Password"
 msgstr "パスワード"
 
@@ -281,6 +317,9 @@ msgstr "断る"
 msgid "Reject"
 msgstr "却下する"
 
+msgid "Removed"
+msgstr "削除済み"
+
 msgid "Review %(pk)s"
 msgstr "審査 %(pk)s"
 
@@ -314,6 +353,9 @@ msgstr "署名者"
 msgid "Skip to content"
 msgstr "本文へ移動"
 
+msgid "Status"
+msgstr "ステータス"
+
 msgid "Support"
 msgstr "支持する"
 
@@ -322,6 +364,13 @@ msgstr "本文（Markdown）"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "この修正案は、現在のものではなくなったバージョンを対象としています。"
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "チェーンが壊れています。次のエントリーはフィンガープリントと一致しなくなっています："
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "チェーンは無傷です：%(counter)s 件のエントリーを検証しました。"
 
 msgid "The committee did not approve the masking."
 msgstr "委員会は非表示を承認しませんでした。"
@@ -440,6 +489,12 @@ msgstr "この AI アカウントの責任者 %(handle)s がアップロード�
 msgid "Use propose_founding for a founding amendment."
 msgstr "創設修正案には propose_founding を使用してください。"
 
+msgid "Version"
+msgstr "版"
+
+msgid "Version %(number)s"
+msgstr "第 %(number)s 版"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "バージョン %(number)s、%(date)s"
 
@@ -484,6 +539,9 @@ msgstr "承認"
 
 msgid "back to the article"
 msgstr "条文に戻る"
+
+msgid "back to the journal"
+msgstr "ジャーナルに戻る"
 
 msgid "changes"
 msgstr "差分"

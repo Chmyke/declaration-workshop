@@ -49,7 +49,7 @@ def test_public_views_are_open_to_anonymous(client):
     assert client.get("/articles/a/").status_code == 200
     response = client.get("/articles/a/diff/1/2/")
     assert response.status_code == 200
-    assert "-two" in response.content.decode()
+    assert '<del class="diff-del">two</del>' in response.content.decode()
 
 
 def test_unknown_article_or_version_is_404(client):

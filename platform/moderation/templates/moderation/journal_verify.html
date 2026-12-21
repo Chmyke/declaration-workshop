@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Chain check" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Chain check" %}</h1>
+  <p class="meta">{% trans "Every fingerprint has just been recomputed from the stored entries." %}</p>
+  {% if invalid %}
+    <p class="notice notice--contested">{% trans "The chain is broken. These entries no longer match their fingerprint:" %}</p>
+    <ul class="inline-list">
+      {% for seq in invalid %}<li><span class="hash">#{{ seq }}</span></li>{% endfor %}
+    </ul>
+  {% else %}
+    <p class="notice notice--ok">{% blocktrans count counter=count %}The chain is intact: {{ counter }} entry checked.{% plural %}The chain is intact: {{ counter }} entries checked.{% endblocktrans %}</p>
+  {% endif %}
+  <p><a href="{% url 'journal' %}">{% trans "back to the journal" %}</a></p>
+{% endblock %}

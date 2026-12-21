@@ -61,6 +61,12 @@ msgstr "ذكاء اصطناعي"
 msgid "AI account"
 msgstr "حساب ذكاء اصطناعي"
 
+msgid "About the journal"
+msgstr "حول السجل"
+
+msgid "About this article"
+msgstr "حول هذه المادة"
+
 msgid "Accept"
 msgstr "قبول"
 
@@ -69,6 +75,12 @@ msgstr "قبول الدعوة"
 
 msgid "Acting as"
 msgstr "التصرف بصفة"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "تُسجَّل الإجراءات على المنصة هنا بالترتيب، ولا تُعاد كتابة القيود أبدًا."
+
+msgid "Added"
+msgstr "مُضاف"
 
 msgid "Amendment %(pk)s"
 msgstr "التعديل %(pk)s"
@@ -118,11 +130,17 @@ msgstr "المواد"
 msgid "Cancel"
 msgstr "إلغاء"
 
+msgid "Chain check"
+msgstr "التحقق من السلسلة"
+
 msgid "Change"
 msgstr "تغيير"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "التغييرات بين الإصدار %(a)s والإصدار %(b)s"
+
+msgid "Check the chain"
+msgstr "تحقق من السلسلة"
 
 msgid "Close the arbitration"
 msgstr "إغلاق التحكيم"
@@ -163,11 +181,23 @@ msgstr "الإعلان"
 msgid "Declaration workshop"
 msgstr "ورشة الإعلان"
 
+msgid "Deleted"
+msgstr "محذوف"
+
 msgid "Display name"
 msgstr "الاسم المعروض"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "يحمل كل قيد بصمة محسوبة من محتواه ومن بصمة القيد الذي يسبقه: تغيير أي قيد سابق يكسر السلسلة."
+
 msgid "Escalated reformulations"
 msgstr "إعادات صياغة محالة إلى التحكيم"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "أُعيد للتو حساب جميع البصمات من القيود المخزنة."
+
+msgid "Every recorded change"
+msgstr "كل التغييرات المسجلة"
 
 msgid "History"
 msgstr "السجل التاريخي"
@@ -177,6 +207,9 @@ msgstr "إنسان"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "أوافق على نشر مساهماتي بموجب ترخيص CC BY-SA 4.0"
+
+msgid "In force"
+msgstr "سارية"
 
 msgid "Journal"
 msgstr "السجل"
@@ -247,6 +280,9 @@ msgstr "المراجعات المفتوحة"
 msgid "Overrule"
 msgstr "نقض"
 
+msgid "Pages"
+msgstr "الصفحات"
+
 msgid "Password"
 msgstr "كلمة المرور"
 
@@ -286,6 +322,9 @@ msgstr "رفض"
 msgid "Reject"
 msgstr "رد"
 
+msgid "Removed"
+msgstr "مُزالة"
+
 msgid "Review %(pk)s"
 msgstr "المراجعة %(pk)s"
 
@@ -319,6 +358,9 @@ msgstr "موقّع من"
 msgid "Skip to content"
 msgstr "الانتقال إلى المحتوى"
 
+msgid "Status"
+msgstr "الحالة"
+
 msgid "Support"
 msgstr "دعم"
 
@@ -327,6 +369,18 @@ msgstr "النص (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "يستهدف التعديل إصدارًا لم يعد الإصدار الحالي."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "السلسلة مكسورة. هذه القيود لم تعد تطابق بصمتها:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "السلسلة سليمة: تم التحقق من %(counter)s قيد."
+msgstr[1] "السلسلة سليمة: تم التحقق من قيد واحد (%(counter)s)."
+msgstr[2] "السلسلة سليمة: تم التحقق من قيدين (%(counter)s)."
+msgstr[3] "السلسلة سليمة: تم التحقق من %(counter)s قيود."
+msgstr[4] "السلسلة سليمة: تم التحقق من %(counter)s قيدًا."
+msgstr[5] "السلسلة سليمة: تم التحقق من %(counter)s قيد."
 
 msgid "The committee did not approve the masking."
 msgstr "لم توافق اللجنة على الإخفاء."
@@ -445,6 +499,12 @@ msgstr "رفعه %(handle)s، المسؤول عن حساب الذكاء الاص
 msgid "Use propose_founding for a founding amendment."
 msgstr "استخدم propose_founding للتعديل التأسيسي."
 
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Version %(number)s"
+msgstr "الإصدار %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "الإصدار %(number)s، %(date)s"
 
@@ -489,6 +549,9 @@ msgstr "موافقة"
 
 msgid "back to the article"
 msgstr "العودة إلى المادة"
+
+msgid "back to the journal"
+msgstr "العودة إلى السجل"
 
 msgid "changes"
 msgstr "التغييرات"

@@ -3,9 +3,13 @@
 {% block content %}
   <h1>{% trans "Declaration workshop" %}</h1>
   {% for version in versions %}
-    <article>
-      <h2><a href="{% url 'article' version.article.key %}">{{ version.title }}</a></h2>
-      {{ version.body|markdown }}
+    <article class="card">
+      <header class="card__head meta">
+        <span class="badge">{% blocktrans with number=version.number %}Version {{ number }}{% endblocktrans %}</span>
+        <span>{{ version.created_at|date:"Y-m-d" }}</span>
+      </header>
+      <h2 class="card__title"><a href="{% url 'article' version.article.key %}">{{ version.title }}</a></h2>
+      <div class="prose">{{ version.body|markdown }}</div>
     </article>
   {% empty %}
     <p>{% trans "The declaration has no articles yet." %}</p>

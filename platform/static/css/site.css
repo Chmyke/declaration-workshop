@@ -515,6 +515,129 @@ del {
   text-decoration-color: var(--dim);
 }
 
+/* ---------- Reading pages: text, article, differences, journal ---------- */
+
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+}
+
+.card__title {
+  margin: var(--s2) 0 var(--s3);
+}
+
+.card .prose > :last-child {
+  margin-block-end: 0;
+}
+
+.notice {
+  padding: var(--s2) var(--s3);
+  border-inline-start: 3px solid var(--line-strong);
+  background: var(--card);
+}
+
+.notice--ok {
+  border-inline-start-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.notice--contested {
+  border-inline-start-color: var(--contest);
+  background: var(--contest-soft);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts__status {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.history,
+.journal-list,
+.inline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  padding-block: var(--s2);
+  border-block-start: 1px solid var(--line);
+}
+
+.history li:first-child {
+  border-block-start: 0;
+}
+
+.diff-text {
+  white-space: pre-wrap;
+}
+
+.diff-legend {
+  display: flex;
+  gap: var(--s3);
+}
+
+.journal-list li {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr) auto;
+  gap: var(--s3);
+  padding-block: var(--s3);
+  border-block-start: 1px solid var(--line);
+}
+
+.journal-list li:first-child {
+  border-block-start: 0;
+}
+
+.journal-list p {
+  margin: 0;
+}
+
+.journal-list__seq {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.journal-list__payload {
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.pager {
+  display: flex;
+  gap: var(--s2);
+  margin-block-start: var(--s4);
+}
+
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-block-end: var(--s3);
+}
+
 /* ---------- Footer ---------- */
 
 .foot {

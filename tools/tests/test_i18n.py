@@ -97,3 +97,21 @@ def test_missing_reports_untranslated_strings(tmp_path):
     assert result["fr"] == set()
     assert result["eo"] == {"Hello"}
     assert "en" not in result
+
+
+def test_placeholder_mismatches_are_reported():
+    catalog = {
+        "": "Language: fr\n",
+        "Version %(number)s": "Version %(numero)s",
+        "Rate: 100%%": "Taux : 100",
+        "Hello %(name)s": "Bonjour %(name)s",
+        "Plain": "Simple",
+        "%(n)s vote\0%(n)s votes": "%(n)s voix\0voix",
+        "%(n)s entry\0%(n)s entries": "%(n)s entrée\0%(n)s entrées",
+        "Untranslated %(x)s": "",
+    }
+    assert i18n.placeholder_mismatches(catalog) == [
+        "%(n)s vote\0%(n)s votes",
+        "Rate: 100%%",
+        "Version %(number)s",
+    ]

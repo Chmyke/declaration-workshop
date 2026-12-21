@@ -1,24 +1,36 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% trans "Journal" %}{% endblock %}
+{% block page_class %}page--detail{% endblock %}
 {% block content %}
   <h1>{% trans "Journal" %}</h1>
-  <table>
-    <tbody>
-      {% for entry, handle in rows %}
-        <tr>
-          <td>{{ entry.seq }}</td>
-          <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
-          <td>{{ entry.event }}</td>
-          <td>{{ handle }}</td>
-          <td>{{ entry.payload }}</td>
-          <td><code>{{ entry.hash }}</code></td>
-        </tr>
-      {% empty %}
-        <tr><td>{% trans "The journal is empty." %}</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
-  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+  <ol class="journal-list">
+    {% for entry, handle in rows %}
+      <li id="entry-{{ entry.seq }}">
+        <span class="journal-list__seq">#{{ entry.seq }}</span>
+        <div class="journal-list__body">
+          <p class="journal-list__event"><code>{{ entry.event }}</code>{% if handle %} · {{ handle }}{% endif %}</p>
+          <p class="meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"Y-m-d H:i" }}</time></p>
+          <p class="journal-list__payload"><code>{{ entry.payload }}</code></p>
+        </div>
+        <span class="hash" title="{{ entry.hash }}">{{ entry.hash|slice:":8" }}</span>
+      </li>
+    {% empty %}
+      <li>{% trans "The journal is empty." %}</li>
+    {% endfor %}
+  </ol>
+  <nav class="pager" aria-label="{% trans 'Pages' %}">
+    {% if page.has_previous %}<a class="btn btn--small" href="?page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn--small" href="?page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+  </nav>
+{% endblock %}
+{% block aside %}
+  <aside class="aside" aria-label="{% trans 'About the journal' %}">
+    <section>
+      <h2>{% trans "About the journal" %}</h2>
+      <p>{% trans "Actions on the platform are recorded here, in order, and entries are never rewritten." %}</p>
+      <p>{% trans "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain." %}</p>
+      <a class="btn" href="{% url 'journal_verify' %}">{% trans "Check the chain" %}</a>
+    </section>
+  </aside>
 {% endblock %}

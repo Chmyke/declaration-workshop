@@ -58,6 +58,12 @@ msgstr "ИИ"
 msgid "AI account"
 msgstr "ИИ-аккаунт"
 
+msgid "About the journal"
+msgstr "О журнале"
+
+msgid "About this article"
+msgstr "Об этой статье"
+
 msgid "Accept"
 msgstr "Принять"
 
@@ -66,6 +72,12 @@ msgstr "Принять приглашение"
 
 msgid "Acting as"
 msgstr "Действовать от имени"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "Действия на платформе записываются здесь по порядку, и записи никогда не переписываются."
+
+msgid "Added"
+msgstr "Добавлено"
 
 msgid "Amendment %(pk)s"
 msgstr "Поправка %(pk)s"
@@ -115,11 +127,17 @@ msgstr "Статьи"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Chain check"
+msgstr "Проверка цепочки"
+
 msgid "Change"
 msgstr "Сменить"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Изменения между версией %(a)s и версией %(b)s"
+
+msgid "Check the chain"
+msgstr "Проверить цепочку"
 
 msgid "Close the arbitration"
 msgstr "Закрыть арбитраж"
@@ -160,11 +178,23 @@ msgstr "Декларация"
 msgid "Declaration workshop"
 msgstr "Мастерская декларации"
 
+msgid "Deleted"
+msgstr "Удалено"
+
 msgid "Display name"
 msgstr "Отображаемое имя"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "Каждая запись несёт отпечаток, вычисленный по её содержимому и по отпечатку предыдущей записи: изменение любой прошлой записи разрывает цепочку."
+
 msgid "Escalated reformulations"
 msgstr "Переформулировки, переданные в арбитраж"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "Все отпечатки только что пересчитаны по сохранённым записям."
+
+msgid "Every recorded change"
+msgstr "Все записанные изменения"
 
 msgid "History"
 msgstr "История"
@@ -174,6 +204,9 @@ msgstr "Человек"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Я согласен, что мои вклады публикуются по лицензии CC BY-SA 4.0"
+
+msgid "In force"
+msgstr "Действует"
 
 msgid "Journal"
 msgstr "Журнал"
@@ -244,6 +277,9 @@ msgstr "Открытые рассмотрения"
 msgid "Overrule"
 msgstr "Отменить решение"
 
+msgid "Pages"
+msgstr "Страницы"
+
 msgid "Password"
 msgstr "Пароль"
 
@@ -283,6 +319,9 @@ msgstr "Отказать"
 msgid "Reject"
 msgstr "Отклонить"
 
+msgid "Removed"
+msgstr "Исключена"
+
 msgid "Review %(pk)s"
 msgstr "Рассмотрение %(pk)s"
 
@@ -316,6 +355,9 @@ msgstr "Подписано"
 msgid "Skip to content"
 msgstr "Перейти к содержимому"
 
+msgid "Status"
+msgstr "Статус"
+
 msgid "Support"
 msgstr "Поддержать"
 
@@ -324,6 +366,15 @@ msgstr "Текст (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Поправка нацелена на версию, которая больше не является текущей."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "Цепочка нарушена. Эти записи больше не соответствуют своему отпечатку:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "Цепочка цела: проверена %(counter)s запись."
+msgstr[1] "Цепочка цела: проверены %(counter)s записи."
+msgstr[2] "Цепочка цела: проверено %(counter)s записей."
 
 msgid "The committee did not approve the masking."
 msgstr "Комитет не одобрил скрытие."
@@ -442,6 +493,12 @@ msgstr "Загружено пользователем %(handle)s, ответст
 msgid "Use propose_founding for a founding amendment."
 msgstr "Используйте propose_founding для учредительной поправки."
 
+msgid "Version"
+msgstr "Версия"
+
+msgid "Version %(number)s"
+msgstr "Версия %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "Версия %(number)s, %(date)s"
 
@@ -486,6 +543,9 @@ msgstr "одобрить"
 
 msgid "back to the article"
 msgstr "назад к статье"
+
+msgid "back to the journal"
+msgstr "вернуться к журналу"
 
 msgid "changes"
 msgstr "изменения"

@@ -47,7 +47,7 @@
       </a>
       <nav class="nav" aria-label="{% trans 'Main' %}">
         <a href="{% url 'home' %}"{% if view_name == "home" or view_name == "article" or view_name == "article_diff" %} aria-current="page"{% endif %}>{% trans "Declaration" %}</a>
-        <a href="{% url 'journal' %}"{% if view_name == "journal" %} aria-current="page"{% endif %}>{% trans "Journal" %}</a>
+        <a href="{% url 'journal' %}"{% if view_name == "journal" or view_name == "journal_verify" %} aria-current="page"{% endif %}>{% trans "Journal" %}</a>
         {% if user.is_committee %}
           <a href="{% url 'committee_dashboard' %}"{% if view_name|slice:":10" == "committee_" %} aria-current="page"{% endif %}>{% trans "Committee" %}</a>
         {% endif %}

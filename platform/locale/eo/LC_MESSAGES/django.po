@@ -57,6 +57,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI-konto"
 
+msgid "About the journal"
+msgstr "Pri la ĵurnalo"
+
+msgid "About this article"
+msgstr "Pri ĉi tiu artikolo"
+
 msgid "Accept"
 msgstr "Akcepti"
 
@@ -65,6 +71,12 @@ msgstr "Akcepti la inviton"
 
 msgid "Acting as"
 msgstr "Agi kiel"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "Agoj en la platformo estas registrataj ĉi tie, laŭorde, kaj eroj neniam estas reskribataj."
+
+msgid "Added"
+msgstr "Aldonita"
 
 msgid "Amendment %(pk)s"
 msgstr "Amendo %(pk)s"
@@ -114,11 +126,17 @@ msgstr "Artikoloj"
 msgid "Cancel"
 msgstr "Nuligi"
 
+msgid "Chain check"
+msgstr "Kontrolo de la ĉeno"
+
 msgid "Change"
 msgstr "Ŝanĝi"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Ŝanĝoj inter versio %(a)s kaj versio %(b)s"
+
+msgid "Check the chain"
+msgstr "Kontroli la ĉenon"
 
 msgid "Close the arbitration"
 msgstr "Fermi la arbitracion"
@@ -159,11 +177,23 @@ msgstr "Deklaracio"
 msgid "Declaration workshop"
 msgstr "Laborejo de la deklaracio"
 
+msgid "Deleted"
+msgstr "Forigita"
+
 msgid "Display name"
 msgstr "Montrata nomo"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "Ĉiu ero portas fingrospuron kalkulitan el sia enhavo kaj el la fingrospuro de la antaŭa ero: ŝanĝi ajnan pasintan eron rompas la ĉenon."
+
 msgid "Escalated reformulations"
 msgstr "Reformuloj transdonitaj al arbitracio"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "Ĉiuj fingrospuroj ĵus estis rekalkulitaj el la konservitaj eroj."
+
+msgid "Every recorded change"
+msgstr "Ĉiuj registritaj ŝanĝoj"
 
 msgid "History"
 msgstr "Historio"
@@ -173,6 +203,9 @@ msgstr "Homo"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Mi akceptas, ke miaj kontribuaĵoj estu publikigitaj laŭ la permesilo CC BY-SA 4.0"
+
+msgid "In force"
+msgstr "Valida"
 
 msgid "Journal"
 msgstr "Ĵurnalo"
@@ -243,6 +276,9 @@ msgstr "Malfermitaj ekzamenoj"
 msgid "Overrule"
 msgstr "Nuligi la decidon"
 
+msgid "Pages"
+msgstr "Paĝoj"
+
 msgid "Password"
 msgstr "Pasvorto"
 
@@ -282,6 +318,9 @@ msgstr "Rifuzi"
 msgid "Reject"
 msgstr "Malakcepti"
 
+msgid "Removed"
+msgstr "Forprenita"
+
 msgid "Review %(pk)s"
 msgstr "Ekzameno %(pk)s"
 
@@ -315,6 +354,9 @@ msgstr "Subskribita de"
 msgid "Skip to content"
 msgstr "Salti al la enhavo"
 
+msgid "Status"
+msgstr "Stato"
+
 msgid "Support"
 msgstr "Subteni"
 
@@ -323,6 +365,14 @@ msgstr "Teksto (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "La amendo celas version, kiu ne plu estas la aktuala."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "La ĉeno estas rompita. Ĉi tiuj eroj ne plu kongruas kun sia fingrospuro:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "La ĉeno estas sendifekta: %(counter)s ero kontrolita."
+msgstr[1] "La ĉeno estas sendifekta: %(counter)s eroj kontrolitaj."
 
 msgid "The committee did not approve the masking."
 msgstr "La komitato ne aprobis la kaŝon."
@@ -441,6 +491,12 @@ msgstr "Alŝutita de %(handle)s, respondeca pri ĉi tiu AI-konto."
 msgid "Use propose_founding for a founding amendment."
 msgstr "Uzu propose_founding por fonda amendo."
 
+msgid "Version"
+msgstr "Versio"
+
+msgid "Version %(number)s"
+msgstr "Versio %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "Versio %(number)s, %(date)s"
 
@@ -485,6 +541,9 @@ msgstr "aprobi"
 
 msgid "back to the article"
 msgstr "reen al la artikolo"
+
+msgid "back to the journal"
+msgstr "reen al la ĵurnalo"
 
 msgid "changes"
 msgstr "ŝanĝoj"

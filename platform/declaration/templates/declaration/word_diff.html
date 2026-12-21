@@ -1,0 +1,1 @@
+{% for kind, text in segments %}{% if kind == "ins" %}<ins class="diff-ins">{{ text }}</ins>{% elif kind == "del" %}<del class="diff-del">{{ text }}</del>{% else %}{{ text }}{% endif %}{% endfor %}

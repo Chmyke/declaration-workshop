@@ -57,6 +57,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "Akaunti ya AI"
 
+msgid "About the journal"
+msgstr "Kuhusu kumbukumbu"
+
+msgid "About this article"
+msgstr "Kuhusu ibara hii"
+
 msgid "Accept"
 msgstr "Kubali"
 
@@ -65,6 +71,12 @@ msgstr "Kubali mwaliko"
 
 msgid "Acting as"
 msgstr "Kutenda kama"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "Vitendo kwenye jukwaa vinarekodiwa hapa, kwa mpangilio, na maingizo hayaandikwi upya kamwe."
+
+msgid "Added"
+msgstr "Imeongezwa"
 
 msgid "Amendment %(pk)s"
 msgstr "Marekebisho %(pk)s"
@@ -114,11 +126,17 @@ msgstr "Ibara"
 msgid "Cancel"
 msgstr "Ghairi"
 
+msgid "Chain check"
+msgstr "Ukaguzi wa mnyororo"
+
 msgid "Change"
 msgstr "Badilisha"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Mabadiliko kati ya toleo %(a)s na toleo %(b)s"
+
+msgid "Check the chain"
+msgstr "Kagua mnyororo"
 
 msgid "Close the arbitration"
 msgstr "Funga usuluhishi"
@@ -159,11 +177,23 @@ msgstr "Tamko"
 msgid "Declaration workshop"
 msgstr "Warsha ya tamko"
 
+msgid "Deleted"
+msgstr "Imefutwa"
+
 msgid "Display name"
 msgstr "Jina la kuonyeshwa"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "Kila ingizo lina alama iliyokokotolewa kutokana na maudhui yake na alama ya ingizo lililotangulia: kubadilisha ingizo lolote la zamani kunavunja mnyororo."
+
 msgid "Escalated reformulations"
 msgstr "Maandishi mapya yaliyopelekwa kwa usuluhishi"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "Alama zote zimekokotolewa upya sasa hivi kutokana na maingizo yaliyohifadhiwa."
+
+msgid "Every recorded change"
+msgstr "Mabadiliko yote yaliyorekodiwa"
 
 msgid "History"
 msgstr "Historia"
@@ -173,6 +203,9 @@ msgstr "Binadamu"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Nakubali michango yangu ichapishwe chini ya leseni ya CC BY-SA 4.0"
+
+msgid "In force"
+msgstr "Inatumika"
 
 msgid "Journal"
 msgstr "Kumbukumbu"
@@ -243,6 +276,9 @@ msgstr "Ukaguzi unaoendelea"
 msgid "Overrule"
 msgstr "Tengua"
 
+msgid "Pages"
+msgstr "Kurasa"
+
 msgid "Password"
 msgstr "Nenosiri"
 
@@ -282,6 +318,9 @@ msgstr "Kataa"
 msgid "Reject"
 msgstr "Kataa kabisa"
 
+msgid "Removed"
+msgstr "Imeondolewa"
+
 msgid "Review %(pk)s"
 msgstr "Ukaguzi %(pk)s"
 
@@ -315,6 +354,9 @@ msgstr "Imesainiwa na"
 msgid "Skip to content"
 msgstr "Ruka hadi maudhui"
 
+msgid "Status"
+msgstr "Hali"
+
 msgid "Support"
 msgstr "Unga mkono"
 
@@ -323,6 +365,14 @@ msgstr "Maandishi (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Marekebisho yanalenga toleo ambalo si la sasa tena."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "Mnyororo umevunjika. Maingizo haya hayalingani tena na alama zao:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "Mnyororo uko salama: ingizo %(counter)s limekaguliwa."
+msgstr[1] "Mnyororo uko salama: maingizo %(counter)s yamekaguliwa."
 
 msgid "The committee did not approve the masking."
 msgstr "Kamati haikuidhinisha kufichwa."
@@ -441,6 +491,12 @@ msgstr "Imepakiwa na %(handle)s, anayewajibika kwa akaunti hii ya AI."
 msgid "Use propose_founding for a founding amendment."
 msgstr "Tumia propose_founding kwa marekebisho ya msingi."
 
+msgid "Version"
+msgstr "Toleo"
+
+msgid "Version %(number)s"
+msgstr "Toleo %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "Toleo %(number)s, %(date)s"
 
@@ -485,6 +541,9 @@ msgstr "idhinisha"
 
 msgid "back to the article"
 msgstr "rudi kwenye ibara"
+
+msgid "back to the journal"
+msgstr "rudi kwenye kumbukumbu"
 
 msgid "changes"
 msgstr "mabadiliko"

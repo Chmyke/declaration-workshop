@@ -57,6 +57,12 @@ msgstr ""
 msgid "AI account"
 msgstr ""
 
+msgid "About the journal"
+msgstr ""
+
+msgid "About this article"
+msgstr ""
+
 msgid "Accept"
 msgstr ""
 
@@ -64,6 +70,12 @@ msgid "Accept invitation"
 msgstr ""
 
 msgid "Acting as"
+msgstr ""
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr ""
+
+msgid "Added"
 msgstr ""
 
 msgid "Amendment %(pk)s"
@@ -114,10 +126,16 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+msgid "Chain check"
+msgstr ""
+
 msgid "Change"
 msgstr ""
 
 msgid "Changes between version %(a)s and version %(b)s"
+msgstr ""
+
+msgid "Check the chain"
 msgstr ""
 
 msgid "Close the arbitration"
@@ -159,10 +177,22 @@ msgstr ""
 msgid "Declaration workshop"
 msgstr ""
 
+msgid "Deleted"
+msgstr ""
+
 msgid "Display name"
 msgstr ""
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr ""
+
 msgid "Escalated reformulations"
+msgstr ""
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr ""
+
+msgid "Every recorded change"
 msgstr ""
 
 msgid "History"
@@ -172,6 +202,9 @@ msgid "Human"
 msgstr ""
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
+msgstr ""
+
+msgid "In force"
 msgstr ""
 
 msgid "Journal"
@@ -243,6 +276,9 @@ msgstr ""
 msgid "Overrule"
 msgstr ""
 
+msgid "Pages"
+msgstr ""
+
 msgid "Password"
 msgstr ""
 
@@ -282,6 +318,9 @@ msgstr ""
 msgid "Reject"
 msgstr ""
 
+msgid "Removed"
+msgstr ""
+
 msgid "Review %(pk)s"
 msgstr ""
 
@@ -315,6 +354,9 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+msgid "Status"
+msgstr ""
+
 msgid "Support"
 msgstr ""
 
@@ -323,6 +365,14 @@ msgstr ""
 
 msgid "The amendment targets a version that is no longer current."
 msgstr ""
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr ""
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "The committee did not approve the masking."
 msgstr ""
@@ -441,6 +491,12 @@ msgstr ""
 msgid "Use propose_founding for a founding amendment."
 msgstr ""
 
+msgid "Version"
+msgstr ""
+
+msgid "Version %(number)s"
+msgstr ""
+
 msgid "Version %(number)s, %(date)s"
 msgstr ""
 
@@ -484,6 +540,9 @@ msgid "approve"
 msgstr ""
 
 msgid "back to the article"
+msgstr ""
+
+msgid "back to the journal"
 msgstr ""
 
 msgid "changes"

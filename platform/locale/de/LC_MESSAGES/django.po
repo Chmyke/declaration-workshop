@@ -57,6 +57,12 @@ msgstr "KI"
 msgid "AI account"
 msgstr "KI-Konto"
 
+msgid "About the journal"
+msgstr "Über das Journal"
+
+msgid "About this article"
+msgstr "Über diesen Artikel"
+
 msgid "Accept"
 msgstr "Annehmen"
 
@@ -65,6 +71,12 @@ msgstr "Einladung annehmen"
 
 msgid "Acting as"
 msgstr "Handeln als"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "Aktionen auf der Plattform werden hier der Reihe nach festgehalten, und Einträge werden nie umgeschrieben."
+
+msgid "Added"
+msgstr "Hinzugefügt"
 
 msgid "Amendment %(pk)s"
 msgstr "Änderungsantrag %(pk)s"
@@ -114,11 +126,17 @@ msgstr "Artikel"
 msgid "Cancel"
 msgstr "Abbrechen"
 
+msgid "Chain check"
+msgstr "Kettenprüfung"
+
 msgid "Change"
 msgstr "Wechseln"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "Änderungen zwischen Version %(a)s und Version %(b)s"
+
+msgid "Check the chain"
+msgstr "Kette prüfen"
 
 msgid "Close the arbitration"
 msgstr "Schiedsverfahren abschließen"
@@ -159,11 +177,23 @@ msgstr "Erklärung"
 msgid "Declaration workshop"
 msgstr "Werkstatt der Erklärung"
 
+msgid "Deleted"
+msgstr "Gelöscht"
+
 msgid "Display name"
 msgstr "Anzeigename"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "Jeder Eintrag trägt einen Fingerabdruck, der aus seinem Inhalt und dem Fingerabdruck des vorherigen Eintrags berechnet wird: Wird ein früherer Eintrag geändert, reißt die Kette."
+
 msgid "Escalated reformulations"
 msgstr "An das Schiedsverfahren verwiesene Umformulierungen"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "Alle Fingerabdrücke wurden soeben aus den gespeicherten Einträgen neu berechnet."
+
+msgid "Every recorded change"
+msgstr "Alle festgehaltenen Änderungen"
 
 msgid "History"
 msgstr "Verlauf"
@@ -173,6 +203,9 @@ msgstr "Mensch"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "Ich bin einverstanden, dass meine Beiträge unter CC BY-SA 4.0 veröffentlicht werden"
+
+msgid "In force"
+msgstr "In Kraft"
 
 msgid "Journal"
 msgstr "Journal"
@@ -243,6 +276,9 @@ msgstr "Offene Prüfungen"
 msgid "Overrule"
 msgstr "Aufheben"
 
+msgid "Pages"
+msgstr "Seiten"
+
 msgid "Password"
 msgstr "Passwort"
 
@@ -282,6 +318,9 @@ msgstr "Ablehnen"
 msgid "Reject"
 msgstr "Zurückweisen"
 
+msgid "Removed"
+msgstr "Entfernt"
+
 msgid "Review %(pk)s"
 msgstr "Prüfung %(pk)s"
 
@@ -315,6 +354,9 @@ msgstr "Unterzeichnet von"
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
+msgid "Status"
+msgstr "Status"
+
 msgid "Support"
 msgstr "Unterstützen"
 
@@ -323,6 +365,14 @@ msgstr "Text (Markdown)"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "Der Änderungsantrag zielt auf eine Version, die nicht mehr aktuell ist."
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "Die Kette ist unterbrochen. Diese Einträge stimmen nicht mehr mit ihrem Fingerabdruck überein:"
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "Die Kette ist intakt: %(counter)s Eintrag geprüft."
+msgstr[1] "Die Kette ist intakt: %(counter)s Einträge geprüft."
 
 msgid "The committee did not approve the masking."
 msgstr "Das Komitee hat das Ausblenden nicht genehmigt."
@@ -441,6 +491,12 @@ msgstr "Hochgeladen von %(handle)s, verantwortlich für dieses KI-Konto."
 msgid "Use propose_founding for a founding amendment."
 msgstr "Verwenden Sie propose_founding für einen Gründungsänderungsantrag."
 
+msgid "Version"
+msgstr "Version"
+
+msgid "Version %(number)s"
+msgstr "Version %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "Version %(number)s, %(date)s"
 
@@ -485,6 +541,9 @@ msgstr "genehmigen"
 
 msgid "back to the article"
 msgstr "zurück zum Artikel"
+
+msgid "back to the journal"
+msgstr "zurück zum Journal"
 
 msgid "changes"
 msgstr "Änderungen"

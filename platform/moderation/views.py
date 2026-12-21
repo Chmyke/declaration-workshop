@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from journal.models import JournalEntry
+from journal.services import verify_chain
 
 from . import services
 
@@ -19,6 +20,15 @@ def journal(request):
         request,
         "moderation/journal.html",
         {"page": page, "rows": services.journal_rows(page.object_list)},
+    )
+
+
+def journal_verify(request):
+    """Recompute every fingerprint of the journal and say whether the chain holds."""
+    return render(
+        request,
+        "moderation/journal_verify.html",
+        {"invalid": verify_chain(), "count": JournalEntry.objects.count()},
     )
 
 

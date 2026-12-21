@@ -31,6 +31,8 @@ def diff(request, key, a, b):
     article = get_object_or_404(Article, key=key)
     version_a = get_object_or_404(article.versions, number=a)
     version_b = get_object_or_404(article.versions, number=b)
+    title_diff = services.word_diff(version_a.title, version_b.title)
+    body_diff = services.word_diff(version_a.body, version_b.body)
     return render(
         request,
         "declaration/diff.html",
@@ -38,6 +40,8 @@ def diff(request, key, a, b):
             "article": article,
             "a": version_a,
             "b": version_b,
-            "lines": services.diff_versions(version_a, version_b),
+            "title_diff": title_diff,
+            "body_diff": body_diff,
+            "unchanged": all(kind == "eq" for kind, _ in title_diff + body_diff),
         },
     )

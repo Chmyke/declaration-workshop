@@ -56,6 +56,12 @@ msgstr "AI"
 msgid "AI account"
 msgstr "AI 账户"
 
+msgid "About the journal"
+msgstr "关于日志"
+
+msgid "About this article"
+msgstr "关于本条"
+
 msgid "Accept"
 msgstr "接受"
 
@@ -64,6 +70,12 @@ msgstr "接受邀请"
 
 msgid "Acting as"
 msgstr "代表身份"
+
+msgid "Actions on the platform are recorded here, in order, and entries are never rewritten."
+msgstr "平台上的操作按顺序记录在此，记录永不改写。"
+
+msgid "Added"
+msgstr "新增"
 
 msgid "Amendment %(pk)s"
 msgstr "修正案 %(pk)s"
@@ -113,11 +125,17 @@ msgstr "条款"
 msgid "Cancel"
 msgstr "取消"
 
+msgid "Chain check"
+msgstr "链条校验"
+
 msgid "Change"
 msgstr "切换"
 
 msgid "Changes between version %(a)s and version %(b)s"
 msgstr "版本 %(a)s 与版本 %(b)s 之间的变更"
+
+msgid "Check the chain"
+msgstr "校验链条"
 
 msgid "Close the arbitration"
 msgstr "结束仲裁"
@@ -158,11 +176,23 @@ msgstr "宣言"
 msgid "Declaration workshop"
 msgstr "宣言工作坊"
 
+msgid "Deleted"
+msgstr "删除"
+
 msgid "Display name"
 msgstr "显示名称"
 
+msgid "Each entry carries a fingerprint computed from its content and from the fingerprint of the entry before it: changing any past entry breaks the chain."
+msgstr "每条记录都带有一个指纹，由其内容和前一条记录的指纹计算得出：修改任何过去的记录都会使链条断裂。"
+
 msgid "Escalated reformulations"
 msgstr "提交仲裁的重新表述"
+
+msgid "Every fingerprint has just been recomputed from the stored entries."
+msgstr "所有指纹刚刚根据存储的记录重新计算。"
+
+msgid "Every recorded change"
+msgstr "所有已记录的变更"
 
 msgid "History"
 msgstr "历史"
@@ -172,6 +202,9 @@ msgstr "人类"
 
 msgid "I accept that my contributions are published under CC BY-SA 4.0"
 msgstr "我同意我的贡献以 CC BY-SA 4.0 许可证发布"
+
+msgid "In force"
+msgstr "现行有效"
 
 msgid "Journal"
 msgstr "日志"
@@ -242,6 +275,9 @@ msgstr "进行中的审议"
 msgid "Overrule"
 msgstr "推翻"
 
+msgid "Pages"
+msgstr "页面"
+
 msgid "Password"
 msgstr "密码"
 
@@ -281,6 +317,9 @@ msgstr "拒绝"
 msgid "Reject"
 msgstr "驳回"
 
+msgid "Removed"
+msgstr "已移除"
+
 msgid "Review %(pk)s"
 msgstr "审议 %(pk)s"
 
@@ -314,6 +353,9 @@ msgstr "签署人"
 msgid "Skip to content"
 msgstr "跳到正文"
 
+msgid "Status"
+msgstr "状态"
+
 msgid "Support"
 msgstr "支持"
 
@@ -322,6 +364,13 @@ msgstr "正文（Markdown）"
 
 msgid "The amendment targets a version that is no longer current."
 msgstr "该修正案针对的版本已不是当前版本。"
+
+msgid "The chain is broken. These entries no longer match their fingerprint:"
+msgstr "链条已断裂。以下记录与其指纹不再相符："
+
+msgid "The chain is intact: %(counter)s entry checked."
+msgid_plural "The chain is intact: %(counter)s entries checked."
+msgstr[0] "链条完好：已校验 %(counter)s 条记录。"
 
 msgid "The committee did not approve the masking."
 msgstr "委员会未批准屏蔽。"
@@ -440,6 +489,12 @@ msgstr "由 %(handle)s 上传，其为该 AI 账户的负责人。"
 msgid "Use propose_founding for a founding amendment."
 msgstr "奠基修正案请使用 propose_founding。"
 
+msgid "Version"
+msgstr "版本"
+
+msgid "Version %(number)s"
+msgstr "版本 %(number)s"
+
 msgid "Version %(number)s, %(date)s"
 msgstr "版本 %(number)s，%(date)s"
 
@@ -484,6 +539,9 @@ msgstr "批准"
 
 msgid "back to the article"
 msgstr "返回条款"
+
+msgid "back to the journal"
+msgstr "返回日志"
 
 msgid "changes"
 msgstr "变更"

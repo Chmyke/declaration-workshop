@@ -2,7 +2,8 @@
 
     python tools/i18n.py extract   # sync every django.po with the strings found in the code
     python tools/i18n.py compile   # write every django.mo from its django.po
-    python tools/i18n.py check     # fail on a missing translation, a stale .po or a stale .mo
+    python tools/i18n.py check     # fail on a missing translation, mismatched placeholders,
+                                   # a stale .po or a stale .mo
 
 A catalog maps msgid to msgstr. A plural entry uses the GNU .mo convention: its key is
 "singular\\0plural" and its value the forms joined by "\\0". The key "" holds the header.
@@ -253,6 +254,26 @@ def _is_translated(key: str, value: str) -> bool:
     return all(form != "" for form in value.split("\0"))
 
 
+PLACEHOLDER = re.compile(r"%\(\w+\)s|%%")
+
+
+def _placeholders(text: str) -> set[str]:
+    return set(PLACEHOLDER.findall(text))
+
+
+def placeholder_mismatches(catalog: dict[str, str]) -> list[str]:
+    """Translated msgids whose msgstr (or a plural form) has not the same placeholders as the
+    msgid; a plural entry is compared with the placeholders of both msgid forms."""
+    found = []
+    for key, value in catalog.items():
+        if not key or not value.strip("\0"):
+            continue
+        expected = set().union(*(_placeholders(form) for form in key.split("\0")))
+        if any(form and _placeholders(form) != expected for form in value.split("\0")):
+            found.append(key)
+    return sorted(found)
+
+
 def missing(root: Path, locale_dir: Path) -> dict[str, set[str]]:
     """Untranslated msgids per language code, the source language excluded."""
     msgids = extract(root)
@@ -310,6 +331,8 @@ def problems() -> list[str]:
         mo = path.with_suffix(".mo")
         if not mo.exists() or mo.read_bytes() != mo_bytes(catalog):
             found.append(f"{language.code}: django.mo stale (run compile)")
+        for msgid in placeholder_mismatches(catalog):
+            found.append(f"{language.code}: placeholders differ in {msgid!r}")
     for code, untranslated in missing(PLATFORM, LOCALE).items():
         for msgid in sorted(untranslated):
             found.append(f"{code}: untranslated {msgid!r}")
