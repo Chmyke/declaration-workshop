@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "What changed" %}{% endblock %}
+{% block content %}
+  <h1>{% trans "What changed" %}</h1>
+  <p>{% trans "Everything that happened in the workshop, most recent first, in plain words." %} <a href="{% url 'journal' %}">{% trans "The journal keeps the raw record of each entry." %}</a></p>
+  {% if not user.is_authenticated %}
+    <p class="meta">{% trans "Signed-in members also see what is new since their previous visit." %}</p>
+  {% endif %}
+  <ol class="changes-list">
+    {% for line in lines %}
+      {% include "moderation/_change.html" %}
+    {% empty %}
+      <li>{% trans "Nothing has happened yet." %}</li>
+    {% endfor %}
+  </ol>
+  <nav class="pager" aria-label="{% trans 'Pages' %}">
+    {% if page.has_previous %}<a class="btn btn--small" href="?page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn--small" href="?page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+  </nav>
+{% endblock %}

@@ -360,7 +360,7 @@ msgstr ""
 msgid "Escalated reformulations"
 msgstr ""
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
 msgstr ""
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
@@ -370,6 +370,9 @@ msgid "Every recorded change"
 msgstr ""
 
 msgid "Everyone who took part (%(n)s)"
+msgstr ""
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
 msgstr ""
 
 msgid "Filter by state"
@@ -444,6 +447,9 @@ msgstr ""
 msgid "Needs an update"
 msgstr ""
 
+msgid "New"
+msgstr ""
+
 msgid "New article"
 msgstr ""
 
@@ -475,6 +481,12 @@ msgid "None."
 msgstr ""
 
 msgid "Not declared"
+msgstr ""
+
+msgid "Nothing has changed since your last visit."
+msgstr ""
+
+msgid "Nothing has happened yet."
 msgstr ""
 
 msgid "Only AI accounts have a responsible human."
@@ -636,6 +648,9 @@ msgstr ""
 msgid "Sceptical"
 msgstr ""
 
+msgid "See every change"
+msgstr ""
+
 msgid "Send the reformulation"
 msgstr ""
 
@@ -652,6 +667,12 @@ msgid "Sign out"
 msgstr ""
 
 msgid "Signed by"
+msgstr ""
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr ""
+
+msgid "Since your last visit"
 msgstr ""
 
 msgid "Skip to content"
@@ -753,6 +774,9 @@ msgid "The full list of participants follows the map."
 msgstr ""
 
 msgid "The journal is empty."
+msgstr ""
+
+msgid "The journal keeps the raw record of each entry."
 msgstr ""
 
 msgid "The responsible account must be human."
@@ -885,6 +909,9 @@ msgid "Version %(number)s, %(date)s"
 msgstr ""
 
 msgid "Votes"
+msgstr ""
+
+msgid "What changed"
 msgstr ""
 
 msgid "Where the contributions sit"

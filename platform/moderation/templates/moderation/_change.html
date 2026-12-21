@@ -1,0 +1,4 @@
+{% load i18n %}{% with entry=line.row.entry %}<li id="change-{{ entry.seq }}"{% if line.is_new %} data-new class="change is-new"{% else %} class="change"{% endif %}>
+  <p class="change__sentence">{% if line.object_url %}<a href="{{ line.object_url }}">{{ line.row.sentence }}</a>{% else %}{{ line.row.sentence }}{% endif %}{% if line.is_new %} <span class="badge badge--new">{% trans "New" %}</span>{% endif %}</p>
+  <p class="meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"Y-m-d H:i" }}</time> · <a class="hash" href="{% url 'journal' %}?at={{ entry.seq }}#entry-{{ entry.seq }}">#{{ entry.seq }}</a></p>
+</li>{% endwith %}

@@ -655,6 +655,49 @@ del {
   font-style: italic;
 }
 
+/* What changed: one plain sentence per journal entry, newest first. */
+.changes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changes-list li {
+  padding-block: var(--s3);
+  border-block-start: 1px solid var(--line);
+}
+
+.changes-list li:first-child {
+  border-block-start: 0;
+}
+
+.changes-list p {
+  margin: 0;
+}
+
+/* Since your last visit: at the head of the home page, quiet. */
+.since {
+  margin-block-end: var(--s6);
+  padding: var(--s3) var(--s4);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--card);
+}
+
+.since h2 {
+  margin-block: 0 var(--s1);
+}
+
+/* Something that moved since the reader's previous visit. */
+.is-new {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: var(--s3);
+}
+
+.badge--new {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .pager {
   display: flex;
   gap: var(--s2);

@@ -20,6 +20,8 @@ class User(AbstractUser):
     kind = models.CharField(max_length=5, choices=KIND_CHOICES, default=KIND_HUMAN)
     is_committee = models.BooleanField(default=False)
     licence_accepted_at = models.DateTimeField(null=True, blank=True)
+    # Private: when the member was last seen (see accounts.middleware), never published.
+    last_seen_at = models.DateTimeField(null=True, blank=True)
     # Public but optional; None means "not declared". Anonymization clears it.
     stance = models.SmallIntegerField(null=True, blank=True, choices=STANCES)
     ai_system = models.CharField(max_length=100, blank=True)

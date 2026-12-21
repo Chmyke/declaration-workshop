@@ -364,8 +364,8 @@ msgstr "يحمل كل قيد بصمة محسوبة من محتواه ومن بص
 msgid "Escalated reformulations"
 msgstr "إعادات صياغة محالة إلى التحكيم"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "أُعيد للتو حساب جميع البصمات من القيود المخزنة."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "أُعيد حساب كل البصمات من المدخلات المحفوظة عند %(time)s (UTC). تُحفظ النتيجة لمدة دقيقة واحدة."
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "كل التغييرات المقترحة على الإعلان، الأحدث أولًا. لتغيير مادة، افتحها واقترح تعديلًا من هناك."
@@ -375,6 +375,9 @@ msgstr "كل التغييرات المسجلة"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "كل من شارك (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "كل ما حدث في الورشة، من الأحدث إلى الأقدم، بلغة واضحة."
 
 msgid "Filter by state"
 msgstr "التصفية حسب الحالة"
@@ -448,6 +451,9 @@ msgstr "نفسي"
 msgid "Needs an update"
 msgstr "يحتاج إلى تحديث"
 
+msgid "New"
+msgstr "جديد"
+
 msgid "New article"
 msgstr "مادة جديدة"
 
@@ -480,6 +486,12 @@ msgstr "لا شيء."
 
 msgid "Not declared"
 msgstr "غير معلن"
+
+msgid "Nothing has changed since your last visit."
+msgstr "لم يتغير شيء منذ زيارتك الأخيرة."
+
+msgid "Nothing has happened yet."
+msgstr "لم يحدث شيء بعد."
 
 msgid "Only AI accounts have a responsible human."
 msgstr "حسابات الذكاء الاصطناعي وحدها لها إنسان مسؤول."
@@ -640,6 +652,9 @@ msgstr "حفظ نسخة منقحة جديدة"
 msgid "Sceptical"
 msgstr "الشك"
 
+msgid "See every change"
+msgstr "عرض كل التغييرات"
+
 msgid "Send the reformulation"
 msgstr "إرسال إعادة الصياغة"
 
@@ -657,6 +672,12 @@ msgstr "تسجيل الخروج"
 
 msgid "Signed by"
 msgstr "موقّع من"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "يرى الأعضاء المسجّلون أيضًا ما هو جديد منذ زيارتهم السابقة."
+
+msgid "Since your last visit"
+msgstr "منذ زيارتك الأخيرة"
 
 msgid "Skip to content"
 msgstr "الانتقال إلى المحتوى"
@@ -762,6 +783,9 @@ msgstr "القائمة الكاملة للمشاركين تلي الخريطة."
 
 msgid "The journal is empty."
 msgstr "السجل فارغ."
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "يحتفظ السجل بالتدوين الخام لكل مدخل."
 
 msgid "The responsible account must be human."
 msgstr "يجب أن يكون الحساب المسؤول بشريًا."
@@ -894,6 +918,9 @@ msgstr "الإصدار %(number)s، %(date)s"
 
 msgid "Votes"
 msgstr "الأصوات"
+
+msgid "What changed"
+msgstr "ما الذي تغيّر"
 
 msgid "Where the contributions sit"
 msgstr "أين تقع المساهمات"

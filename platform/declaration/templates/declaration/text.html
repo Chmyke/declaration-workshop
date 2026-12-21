@@ -2,10 +2,25 @@
 {% load i18n markdown %}
 {% block content %}
   <h1>{% trans "Declaration workshop" %}</h1>
+  {% if previous_visit %}
+    <section class="since" aria-labelledby="since-title">
+      <h2 id="since-title">{% trans "Since your last visit" %}</h2>
+      <p class="meta"><time datetime="{{ previous_visit|date:'c' }}">{{ previous_visit|date:"Y-m-d H:i" }}</time></p>
+      {% if since %}
+        <ol class="changes-list">
+          {% for line in since %}{% include "moderation/_change.html" %}{% endfor %}
+        </ol>
+      {% else %}
+        <p>{% trans "Nothing has changed since your last visit." %}</p>
+      {% endif %}
+      <p><a href="{% url 'changes' %}">{% trans "See every change" %}</a></p>
+    </section>
+  {% endif %}
   {% for version in versions %}
-    <article class="card">
+    <article{% if previous_visit and version.created_at > previous_visit %} data-new class="card is-new"{% else %} class="card"{% endif %}>
       <header class="card__head meta">
         <span class="badge">{% blocktrans with number=version.number %}Version {{ number }}{% endblocktrans %}</span>
+        {% if previous_visit and version.created_at > previous_visit %}<span class="badge badge--new">{% trans "New" %}</span>{% endif %}
         <span>{{ version.created_at|date:"Y-m-d" }}</span>
       </header>
       <h2 class="card__title"><a href="{% url 'article' version.article.key %}">{{ version.title }}</a></h2>

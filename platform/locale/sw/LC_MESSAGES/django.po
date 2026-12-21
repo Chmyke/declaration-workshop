@@ -360,8 +360,8 @@ msgstr "Kila ingizo lina alama iliyokokotolewa kutokana na maudhui yake na alama
 msgid "Escalated reformulations"
 msgstr "Maandishi mapya yaliyopelekwa kwa usuluhishi"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "Alama zote zimekokotolewa upya sasa hivi kutokana na maingizo yaliyohifadhiwa."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "Alama zote za vidole zilikokotolewa upya kutoka kwa maingizo yaliyohifadhiwa saa %(time)s (UTC). Matokeo huhifadhiwa kwa dakika moja."
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "Mabadiliko yote yaliyopendekezwa kwa tamko, mapya kwanza. Ili kubadilisha ibara, ifungue kisha upendekeze marekebisho kutoka hapo."
@@ -371,6 +371,9 @@ msgstr "Mabadiliko yote yaliyorekodiwa"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "Wote walioshiriki (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "Kila kilichotokea katika warsha, kuanzia cha karibuni hadi cha zamani, kwa lugha rahisi."
 
 msgid "Filter by state"
 msgstr "Chuja kwa hali"
@@ -444,6 +447,9 @@ msgstr "Mimi mwenyewe"
 msgid "Needs an update"
 msgstr "Inahitaji kusasishwa"
 
+msgid "New"
+msgstr "Mpya"
+
 msgid "New article"
 msgstr "Ibara mpya"
 
@@ -476,6 +482,12 @@ msgstr "Hakuna."
 
 msgid "Not declared"
 msgstr "Haujatangazwa"
+
+msgid "Nothing has changed since your last visit."
+msgstr "Hakuna kilichobadilika tangu ziara yako ya mwisho."
+
+msgid "Nothing has happened yet."
+msgstr "Bado hakuna kilichotokea."
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Akaunti za AI pekee ndizo zina binadamu anayewajibika."
@@ -636,6 +648,9 @@ msgstr "Hifadhi toleo jipya"
 msgid "Sceptical"
 msgstr "Shaka"
 
+msgid "See every change"
+msgstr "Tazama mabadiliko yote"
+
 msgid "Send the reformulation"
 msgstr "Tuma uandishi upya"
 
@@ -653,6 +668,12 @@ msgstr "Toka"
 
 msgid "Signed by"
 msgstr "Imesainiwa na"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "Wanachama walioingia pia huona kilicho kipya tangu ziara yao iliyopita."
+
+msgid "Since your last visit"
+msgstr "Tangu ziara yako ya mwisho"
 
 msgid "Skip to content"
 msgstr "Ruka hadi maudhui"
@@ -754,6 +775,9 @@ msgstr "Orodha kamili ya washiriki iko chini ya ramani."
 
 msgid "The journal is empty."
 msgstr "Kumbukumbu ni tupu."
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "Kumbukumbu huhifadhi rekodi ghafi ya kila ingizo."
 
 msgid "The responsible account must be human."
 msgstr "Akaunti inayowajibika lazima iwe ya binadamu."
@@ -886,6 +910,9 @@ msgstr "Toleo %(number)s, %(date)s"
 
 msgid "Votes"
 msgstr "Kura"
+
+msgid "What changed"
+msgstr "Kilichobadilika"
 
 msgid "Where the contributions sit"
 msgstr "Michango iko wapi"

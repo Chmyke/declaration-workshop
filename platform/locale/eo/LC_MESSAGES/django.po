@@ -360,8 +360,8 @@ msgstr "Ĉiu ero portas fingrospuron kalkulitan el sia enhavo kaj el la fingrosp
 msgid "Escalated reformulations"
 msgstr "Reformuloj transdonitaj al arbitracio"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "Ĉiuj fingrospuroj ĵus estis rekalkulitaj el la konservitaj eroj."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "Ĉiuj fingrospuroj estis rekalkulitaj el la konservitaj eroj je %(time)s (UTC). La rezulto restas konservita dum unu minuto."
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "Ĉiuj proponitaj ŝanĝoj al la deklaro, la plej novaj unue. Por ŝanĝi artikolon, malfermu ĝin kaj proponu amendon de tie."
@@ -371,6 +371,9 @@ msgstr "Ĉiuj registritaj ŝanĝoj"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "Ĉiuj, kiuj partoprenis (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "Ĉio, kio okazis en la laborejo, de la plej nova al la plej malnova, en klara lingvo."
 
 msgid "Filter by state"
 msgstr "Filtri laŭ stato"
@@ -444,6 +447,9 @@ msgstr "Mi mem"
 msgid "Needs an update"
 msgstr "Bezonas ĝisdatigon"
 
+msgid "New"
+msgstr "Nova"
+
 msgid "New article"
 msgstr "Nova artikolo"
 
@@ -476,6 +482,12 @@ msgstr "Neniu."
 
 msgid "Not declared"
 msgstr "Ne deklarita"
+
+msgid "Nothing has changed since your last visit."
+msgstr "Nenio ŝanĝiĝis ekde via lasta vizito."
+
+msgid "Nothing has happened yet."
+msgstr "Ankoraŭ nenio okazis."
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Nur AI-kontoj havas respondecan homon."
@@ -636,6 +648,9 @@ msgstr "Konservi novan revizion"
 msgid "Sceptical"
 msgstr "Skeptika"
 
+msgid "See every change"
+msgstr "Vidi ĉiujn ŝanĝojn"
+
 msgid "Send the reformulation"
 msgstr "Sendi la reformulon"
 
@@ -653,6 +668,12 @@ msgstr "Elsaluti"
 
 msgid "Signed by"
 msgstr "Subskribita de"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "Ensalutintaj membroj ankaŭ vidas, kio estas nova ekde ilia antaŭa vizito."
+
+msgid "Since your last visit"
+msgstr "Ekde via lasta vizito"
 
 msgid "Skip to content"
 msgstr "Salti al la enhavo"
@@ -754,6 +775,9 @@ msgstr "La kompleta listo de partoprenantoj sekvas la mapon."
 
 msgid "The journal is empty."
 msgstr "La ĵurnalo estas malplena."
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "La ĵurnalo konservas la krudan registron de ĉiu ero."
 
 msgid "The responsible account must be human."
 msgstr "La responseca konto devas esti homa."
@@ -886,6 +910,9 @@ msgstr "Versio %(number)s, %(date)s"
 
 msgid "Votes"
 msgstr "Voĉdonoj"
+
+msgid "What changed"
+msgstr "Kio ŝanĝiĝis"
 
 msgid "Where the contributions sit"
 msgstr "Kie troviĝas la kontribuoj"

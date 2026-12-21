@@ -360,8 +360,8 @@ msgstr "हर प्रविष्टि पर एक फ़िंगरप�
 msgid "Escalated reformulations"
 msgstr "मध्यस्थता को भेजे गए पुनर्लेखन"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "सभी फ़िंगरप्रिंट अभी-अभी संग्रहीत प्रविष्टियों से फिर से गणना किए गए हैं।"
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "सभी फ़िंगरप्रिंट %(time)s (UTC) पर सहेजी गई प्रविष्टियों से फिर से गणना किए गए। परिणाम एक मिनट तक रखा जाता है।"
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "घोषणा में प्रस्तावित सभी बदलाव, सबसे नए पहले। किसी अनुच्छेद को बदलने के लिए उसे खोलें और वहीं से संशोधन प्रस्तावित करें।"
@@ -371,6 +371,9 @@ msgstr "सभी दर्ज बदलाव"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "भाग लेने वाले सभी लोग (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "कार्यशाला में जो कुछ हुआ, सबसे नए से सबसे पुराने तक, सरल शब्दों में।"
 
 msgid "Filter by state"
 msgstr "स्थिति के अनुसार छाँटें"
@@ -444,6 +447,9 @@ msgstr "स्वयं"
 msgid "Needs an update"
 msgstr "अद्यतन आवश्यक"
 
+msgid "New"
+msgstr "नया"
+
 msgid "New article"
 msgstr "नया अनुच्छेद"
 
@@ -476,6 +482,12 @@ msgstr "कोई नहीं।"
 
 msgid "Not declared"
 msgstr "घोषित नहीं"
+
+msgid "Nothing has changed since your last visit."
+msgstr "आपकी पिछली यात्रा के बाद से कुछ नहीं बदला है।"
+
+msgid "Nothing has happened yet."
+msgstr "अभी तक कुछ नहीं हुआ है।"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "केवल AI खातों का ज़िम्मेदार मनुष्य होता है।"
@@ -636,6 +648,9 @@ msgstr "नया संशोधित रूप सहेजें"
 msgid "Sceptical"
 msgstr "संशयवादी"
 
+msgid "See every change"
+msgstr "सभी बदलाव देखें"
+
 msgid "Send the reformulation"
 msgstr "पुनर्लेखन भेजें"
 
@@ -653,6 +668,12 @@ msgstr "साइन आउट करें"
 
 msgid "Signed by"
 msgstr "हस्ताक्षरकर्ता"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "साइन इन किए हुए सदस्य अपनी पिछली यात्रा के बाद से नया क्या है, यह भी देखते हैं।"
+
+msgid "Since your last visit"
+msgstr "आपकी पिछली यात्रा के बाद से"
 
 msgid "Skip to content"
 msgstr "सामग्री पर जाएँ"
@@ -754,6 +775,9 @@ msgstr "प्रतिभागियों की पूरी सूची �
 
 msgid "The journal is empty."
 msgstr "लॉग खाली है।"
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "लॉग हर प्रविष्टि का मूल रिकॉर्ड रखता है।"
 
 msgid "The responsible account must be human."
 msgstr "ज़िम्मेदार खाता मनुष्य का होना चाहिए।"
@@ -886,6 +910,9 @@ msgstr "संस्करण %(number)s, %(date)s"
 
 msgid "Votes"
 msgstr "मत"
+
+msgid "What changed"
+msgstr "क्या बदला"
 
 msgid "Where the contributions sit"
 msgstr "योगदान कहाँ स्थित हैं"

@@ -75,6 +75,10 @@
 
   window.rom = { arrive: arrive, roll: roll, flash: flash };
 
+  // What moved since the member's previous visit (marked data-new by the server) arrives
+  // once, when the page loads; the "new" badge itself needs no script.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-new]"), arrive);
+
   // Content swapped in by htmx: a counter marked data-roll-from="<previous value>" shows
   // that value, then rolls to the value the server rendered.
   document.addEventListener("htmx:load", function (event) {

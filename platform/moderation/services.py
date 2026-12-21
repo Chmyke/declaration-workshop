@@ -20,6 +20,7 @@ from declaration.models import Article
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from journal.models import JournalEntry
 from journal.narrate import sentence
@@ -226,3 +227,50 @@ def journal_rows(entries) -> list[JournalRow]:
         JournalRow(entry, handles[entry.actor_handle], sentence(entry, handles))
         for entry in entries
     ]
+
+
+# Public pages of the objects a journal entry can name, by payload field or masked type.
+_OBJECT_PAGES = {"amendment": "amendment_detail", "transcript": "transcript_detail"}
+_MASKED_PAGES = {
+    "amendments.amendment": "amendment_detail",
+    "accounts.transcript": "transcript_detail",
+}
+
+
+def object_url(entry: JournalEntry) -> str | None:
+    """The public page of what `entry` is about, or None when it has none (arguments and
+    reformulations are read on their amendment's page, which the entry does not name)."""
+    payload = entry.payload
+    if entry.event == "moderation.masked":
+        name, pk = _MASKED_PAGES.get(payload.get("content_type")), payload.get("id")
+    else:
+        field = next((field for field in _OBJECT_PAGES if field in payload), None)
+        name, pk = _OBJECT_PAGES.get(field), payload.get(field)
+    if name is None or not isinstance(pk, int):
+        return None
+    return reverse(name, args=[pk])
+
+
+class ChangeLine(NamedTuple):
+    row: JournalRow
+    object_url: str | None
+    is_new: bool  # recorded after the reader's previous visit
+
+
+def change_lines(entries, previous_visit) -> list[ChangeLine]:
+    """Journal entries as lines of "what changed"; with no previous visit nothing is new."""
+    return [
+        ChangeLine(
+            row,
+            object_url(row.entry),
+            previous_visit is not None and row.entry.created_at > previous_visit,
+        )
+        for row in journal_rows(entries)
+    ]
+
+
+def changes_since(moment, limit: int) -> list[ChangeLine]:
+    """The `limit` latest changes recorded after `moment`, newest first. They are all new to
+    the reader, so none is marked."""
+    entries = JournalEntry.objects.filter(created_at__gt=moment).order_by("-seq")[:limit]
+    return change_lines(entries, None)

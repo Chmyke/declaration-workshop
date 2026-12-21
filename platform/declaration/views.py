@@ -1,14 +1,24 @@
+from accounts.middleware import previous_visit
 from django.shortcuts import get_object_or_404, render
 from features.services import require_module
+from moderation.services import changes_since
 
 from . import services
 from .models import Article
 from .why import explain_version
 
+SINCE_LIMIT = 10
+
 
 @require_module("declaration")
 def text(request):
-    return render(request, "declaration/text.html", {"versions": services.current_text()})
+    """The declaration in force; for a returning member, what changed since their last visit
+    first, and the articles changed since then marked new."""
+    context = {"versions": services.current_text()}
+    previous = previous_visit(request)
+    if previous is not None:
+        context["since"] = changes_since(previous, SINCE_LIMIT)
+    return render(request, "declaration/text.html", context)
 
 
 @require_module("declaration")

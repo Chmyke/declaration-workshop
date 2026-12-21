@@ -361,8 +361,8 @@ msgstr "Каждая запись несёт отпечаток, вычисле�
 msgid "Escalated reformulations"
 msgstr "Переформулировки, переданные в арбитраж"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "Все отпечатки только что пересчитаны по сохранённым записям."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "Все отпечатки были пересчитаны по сохранённым записям в %(time)s (UTC). Результат хранится одну минуту."
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "Все предложенные изменения декларации, сначала самые новые. Чтобы изменить статью, откройте её и предложите поправку оттуда."
@@ -372,6 +372,9 @@ msgstr "Все записанные изменения"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "Все участники (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "Всё, что произошло в мастерской, от последнего к раннему, простыми словами."
 
 msgid "Filter by state"
 msgstr "Фильтр по состоянию"
@@ -445,6 +448,9 @@ msgstr "Я сам"
 msgid "Needs an update"
 msgstr "Требует обновления"
 
+msgid "New"
+msgstr "Новое"
+
 msgid "New article"
 msgstr "Новая статья"
 
@@ -477,6 +483,12 @@ msgstr "Нет."
 
 msgid "Not declared"
 msgstr "Не заявлена"
+
+msgid "Nothing has changed since your last visit."
+msgstr "С вашего последнего визита ничего не изменилось."
+
+msgid "Nothing has happened yet."
+msgstr "Пока ничего не произошло."
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Только у ИИ-аккаунтов есть ответственный человек."
@@ -637,6 +649,9 @@ msgstr "Сохранить новую редакцию"
 msgid "Sceptical"
 msgstr "Скептицизм"
 
+msgid "See every change"
+msgstr "Все изменения"
+
 msgid "Send the reformulation"
 msgstr "Отправить переформулировку"
 
@@ -654,6 +669,12 @@ msgstr "Выйти"
 
 msgid "Signed by"
 msgstr "Подписано"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "Вошедшие участники также видят, что нового появилось с их предыдущего визита."
+
+msgid "Since your last visit"
+msgstr "С вашего последнего визита"
 
 msgid "Skip to content"
 msgstr "Перейти к содержимому"
@@ -756,6 +777,9 @@ msgstr "Полный список участников приведён под �
 
 msgid "The journal is empty."
 msgstr "Журнал пуст."
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "Журнал хранит исходную запись каждого события."
 
 msgid "The responsible account must be human."
 msgstr "Ответственный аккаунт должен принадлежать человеку."
@@ -888,6 +912,9 @@ msgstr "Версия %(number)s, %(date)s"
 
 msgid "Votes"
 msgstr "Голоса"
+
+msgid "What changed"
+msgstr "Что изменилось"
 
 msgid "Where the contributions sit"
 msgstr "Где находятся вклады"

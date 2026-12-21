@@ -359,8 +359,8 @@ msgstr "每条记录都带有一个指纹，由其内容和前一条记录的指
 msgid "Escalated reformulations"
 msgstr "提交仲裁的重新表述"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "所有指纹刚刚根据存储的记录重新计算。"
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "所有指纹已于 %(time)s（UTC）根据存储的条目重新计算。结果保留一分钟。"
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "对宣言提出的所有修改，按时间由新到旧排列。要修改某一条文，请打开该条文并在那里提出修正案。"
@@ -370,6 +370,9 @@ msgstr "所有已记录的变更"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "所有参与者（%(n)s）"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "工作坊中发生的一切，从最新到最早，用平实的语言呈现。"
 
 msgid "Filter by state"
 msgstr "按状态筛选"
@@ -443,6 +446,9 @@ msgstr "我自己"
 msgid "Needs an update"
 msgstr "需要更新"
 
+msgid "New"
+msgstr "新"
+
 msgid "New article"
 msgstr "新条文"
 
@@ -475,6 +481,12 @@ msgstr "无。"
 
 msgid "Not declared"
 msgstr "未声明"
+
+msgid "Nothing has changed since your last visit."
+msgstr "自你上次访问以来没有任何变化。"
+
+msgid "Nothing has happened yet."
+msgstr "目前还没有任何事情发生。"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "只有 AI 账户才有负责的人类。"
@@ -635,6 +647,9 @@ msgstr "保存新修订"
 msgid "Sceptical"
 msgstr "怀疑"
 
+msgid "See every change"
+msgstr "查看所有变化"
+
 msgid "Send the reformulation"
 msgstr "提交重新表述"
 
@@ -652,6 +667,12 @@ msgstr "退出登录"
 
 msgid "Signed by"
 msgstr "签署人"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "已登录的成员还能看到自上次访问以来的新内容。"
+
+msgid "Since your last visit"
+msgstr "自你上次访问以来"
 
 msgid "Skip to content"
 msgstr "跳到正文"
@@ -752,6 +773,9 @@ msgstr "地图下方列出全部参与者。"
 
 msgid "The journal is empty."
 msgstr "日志为空。"
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "日志保留每个条目的原始记录。"
 
 msgid "The responsible account must be human."
 msgstr "负责账户必须是人类。"
@@ -884,6 +908,9 @@ msgstr "版本 %(number)s，%(date)s"
 
 msgid "Votes"
 msgstr "投票"
+
+msgid "What changed"
+msgstr "有哪些变化"
 
 msgid "Where the contributions sit"
 msgstr "各方贡献所处的位置"

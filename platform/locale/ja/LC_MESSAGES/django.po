@@ -359,8 +359,8 @@ msgstr "各エントリーには、その内容と直前のエントリーのフ
 msgid "Escalated reformulations"
 msgstr "仲裁に付された言い換え"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "保存されたエントリーからすべてのフィンガープリントを再計算しました。"
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "すべてのフィンガープリントは %(time)s（UTC）に保存済みの項目から再計算されました。結果は1分間保持されます。"
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "宣言に提案されたすべての変更を新しい順に示します。条文を変更するには、その条文を開いてそこから修正案を提案してください。"
@@ -370,6 +370,9 @@ msgstr "記録されたすべての変更"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "参加したすべての人（%(n)s）"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "ワークショップで起きたすべてのことを、新しい順に、わかりやすい言葉で。"
 
 msgid "Filter by state"
 msgstr "状態で絞り込む"
@@ -443,6 +446,9 @@ msgstr "自分"
 msgid "Needs an update"
 msgstr "更新が必要"
 
+msgid "New"
+msgstr "新着"
+
 msgid "New article"
 msgstr "新しい条文"
 
@@ -475,6 +481,12 @@ msgstr "なし。"
 
 msgid "Not declared"
 msgstr "未表明"
+
+msgid "Nothing has changed since your last visit."
+msgstr "前回の訪問以降、変更はありません。"
+
+msgid "Nothing has happened yet."
+msgstr "まだ何も起きていません。"
 
 msgid "Only AI accounts have a responsible human."
 msgstr "責任者となる人間を持つのは AI アカウントだけです。"
@@ -635,6 +647,9 @@ msgstr "新しい改訂を保存する"
 msgid "Sceptical"
 msgstr "懐疑的"
 
+msgid "See every change"
+msgstr "すべての変更を見る"
+
 msgid "Send the reformulation"
 msgstr "言い換えを送る"
 
@@ -652,6 +667,12 @@ msgstr "サインアウト"
 
 msgid "Signed by"
 msgstr "署名者"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "ログインしているメンバーには、前回の訪問以降の新着も表示されます。"
+
+msgid "Since your last visit"
+msgstr "前回の訪問以降"
 
 msgid "Skip to content"
 msgstr "本文へ移動"
@@ -752,6 +773,9 @@ msgstr "参加者の全一覧は地図の下にあります。"
 
 msgid "The journal is empty."
 msgstr "記録は空です。"
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "記録には各項目の生の記録が残されています。"
 
 msgid "The responsible account must be human."
 msgstr "責任者のアカウントは人間でなければなりません。"
@@ -884,6 +908,9 @@ msgstr "バージョン %(number)s、%(date)s"
 
 msgid "Votes"
 msgstr "投票"
+
+msgid "What changed"
+msgstr "変更点"
 
 msgid "Where the contributions sit"
 msgstr "各貢献の位置"

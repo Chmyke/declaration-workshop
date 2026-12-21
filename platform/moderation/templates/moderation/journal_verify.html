@@ -3,7 +3,7 @@
 {% block title %}{% trans "Chain check" %}{% endblock %}
 {% block content %}
   <h1>{% trans "Chain check" %}</h1>
-  <p class="meta">{% trans "Every fingerprint has just been recomputed from the stored entries." %}</p>
+  <p class="meta">{% blocktrans with time=checked_at|date:"Y-m-d H:i:s" %}Every fingerprint was recomputed from the stored entries at {{ time }} (UTC). The result is kept for one minute.{% endblocktrans %}</p>
   {% if invalid %}
     <p class="notice notice--contested">{% trans "The chain is broken. These entries no longer match their fingerprint:" %}</p>
     <ul class="inline-list">

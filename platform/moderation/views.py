@@ -1,13 +1,19 @@
+from accounts.middleware import previous_visit
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
-from journal.models import JournalEntry
-from journal.services import verify_chain
+from django.utils import timezone
+from journal.models import JournalEntry, JournalHead
+from journal.services import HEAD_PK, verify_chain
 
 from . import services
 
 PAGE_SIZE = 100
+CHANGES_PAGE_SIZE = 50
+# The public chain check rehashes the whole journal: its result is kept this long, per head.
+VERIFY_CACHE_SECONDS = 60
 
 
 def _page_of(seq: str | None) -> int | None:
@@ -30,13 +36,43 @@ def journal(request):
     )
 
 
-def journal_verify(request):
-    """Recompute every fingerprint of the journal and say whether the chain holds."""
+def changes(request):
+    """What changed: the journal read in plain words, most recent first. Lines recorded after
+    the reader's previous visit are marked new."""
+    page = Paginator(JournalEntry.objects.order_by("-seq"), CHANGES_PAGE_SIZE).get_page(
+        request.GET.get("page")
+    )
     return render(
         request,
-        "moderation/journal_verify.html",
-        {"invalid": verify_chain(), "count": JournalEntry.objects.count()},
+        "moderation/changes.html",
+        {
+            "page": page,
+            "lines": services.change_lines(page.object_list, previous_visit(request)),
+        },
     )
+
+
+def _chain_check() -> dict:
+    """The chain check, recomputed when the journal head moved or after
+    VERIFY_CACHE_SECONDS (tampering with past entries does not move the head)."""
+    last_seq, last_hash = JournalHead.objects.filter(pk=HEAD_PK).values_list(
+        "last_seq", "last_hash"
+    ).first() or (0, "")
+    key = f"journal-verify:{last_seq}:{last_hash}"
+    result = cache.get(key)
+    if result is None:
+        result = {
+            "invalid": verify_chain(),
+            "count": JournalEntry.objects.count(),
+            "checked_at": timezone.now(),
+        }
+        cache.set(key, result, VERIFY_CACHE_SECONDS)
+    return result
+
+
+def journal_verify(request):
+    """Recompute every fingerprint of the journal and say whether the chain holds."""
+    return render(request, "moderation/journal_verify.html", _chain_check())
 
 
 @login_required

@@ -360,8 +360,8 @@ msgstr "Cada entrada lleva una huella calculada a partir de su contenido y de la
 msgid "Escalated reformulations"
 msgstr "Reformulaciones elevadas a arbitraje"
 
-msgid "Every fingerprint has just been recomputed from the stored entries."
-msgstr "Todas las huellas se acaban de recalcular a partir de las entradas guardadas."
+msgid "Every fingerprint was recomputed from the stored entries at %(time)s (UTC). The result is kept for one minute."
+msgstr "Todas las huellas se recalcularon a partir de las entradas guardadas a las %(time)s (UTC). El resultado se conserva durante un minuto."
 
 msgid "Every proposed change to the declaration, newest first. To change an article, open it and propose an amendment from there."
 msgstr "Todos los cambios propuestos a la declaración, de los más recientes a los más antiguos. Para cambiar un artículo, ábralo y proponga una enmienda desde allí."
@@ -371,6 +371,9 @@ msgstr "Todos los cambios registrados"
 
 msgid "Everyone who took part (%(n)s)"
 msgstr "Todas las personas que participaron (%(n)s)"
+
+msgid "Everything that happened in the workshop, most recent first, in plain words."
+msgstr "Todo lo que ha ocurrido en el taller, de lo más reciente a lo más antiguo, en lenguaje claro."
 
 msgid "Filter by state"
 msgstr "Filtrar por estado"
@@ -444,6 +447,9 @@ msgstr "Yo mismo"
 msgid "Needs an update"
 msgstr "Requiere actualización"
 
+msgid "New"
+msgstr "Nuevo"
+
 msgid "New article"
 msgstr "Nuevo artículo"
 
@@ -476,6 +482,12 @@ msgstr "Ninguno."
 
 msgid "Not declared"
 msgstr "No declarada"
+
+msgid "Nothing has changed since your last visit."
+msgstr "Nada ha cambiado desde su última visita."
+
+msgid "Nothing has happened yet."
+msgstr "Todavía no ha ocurrido nada."
 
 msgid "Only AI accounts have a responsible human."
 msgstr "Solo las cuentas de IA tienen un humano responsable."
@@ -636,6 +648,9 @@ msgstr "Guardar una nueva revisión"
 msgid "Sceptical"
 msgstr "Escéptica"
 
+msgid "See every change"
+msgstr "Ver todos los cambios"
+
 msgid "Send the reformulation"
 msgstr "Enviar la reformulación"
 
@@ -653,6 +668,12 @@ msgstr "Cerrar sesión"
 
 msgid "Signed by"
 msgstr "Firmado por"
+
+msgid "Signed-in members also see what is new since their previous visit."
+msgstr "Los miembros que han iniciado sesión también ven lo nuevo desde su visita anterior."
+
+msgid "Since your last visit"
+msgstr "Desde su última visita"
 
 msgid "Skip to content"
 msgstr "Ir al contenido"
@@ -754,6 +775,9 @@ msgstr "La lista completa de participantes sigue al mapa."
 
 msgid "The journal is empty."
 msgstr "El diario está vacío."
+
+msgid "The journal keeps the raw record of each entry."
+msgstr "El diario conserva el registro original de cada entrada."
 
 msgid "The responsible account must be human."
 msgstr "La cuenta responsable debe ser humana."
@@ -886,6 +910,9 @@ msgstr "Versión %(number)s, %(date)s"
 
 msgid "Votes"
 msgstr "Votos"
+
+msgid "What changed"
+msgstr "Qué ha cambiado"
 
 msgid "Where the contributions sit"
 msgstr "Dónde se sitúan las contribuciones"

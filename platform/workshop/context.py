@@ -1,5 +1,6 @@
 """Template context shared by every page."""
 
+from accounts import middleware
 from core.original import shows_original_note
 from django.utils.translation import get_language
 
@@ -16,3 +17,8 @@ def language(request):
         # Contributors' free texts are shown untranslated: say so in another language.
         "original_language_note": shows_original_note(),
     }
+
+
+def previous_visit(request):
+    """The signed-in member's previous visit (datetime), or None: nothing then reads as new."""
+    return {"previous_visit": middleware.previous_visit(request)}
