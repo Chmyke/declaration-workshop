@@ -843,20 +843,11 @@ del {
   border-block-start-color: var(--accent);
 }
 
-.card--pro {
-  border-block-start-color: var(--ok);
-}
-
-.card--pro > .card__head .tag {
-  color: var(--ok);
-}
-
+/* For and against weigh the same: one neutral treatment, told apart by their label only
+   (state colours belong to states, never to a side of the debate). */
+.card--pro,
 .card--con {
-  border-block-start-color: var(--contest);
-}
-
-.card--con > .card__head .tag {
-  color: var(--contest);
+  border-block-start-color: var(--line-strong);
 }
 
 .arguments {

@@ -6,12 +6,12 @@
     {% blocktrans with a=a.number b=b.number %}Changes between version {{ a }} and version {{ b }}{% endblocktrans %}
     · <a href="{% url 'article' article.key %}">{% trans "back to the article" %}</a>
   </p>
-  <h1{% if previous_visit and b.created_at > previous_visit %} data-cascade{% endif %}>{% include "declaration/word_diff.html" with segments=title_diff %}</h1>
+  <h1{% if replaced_since_visit %} data-cascade{% endif %}>{% include "declaration/word_diff.html" with segments=title_diff %}</h1>
   <p class="meta diff-legend"><ins class="diff-ins">{% trans "Added" %}</ins> <del class="diff-del">{% trans "Deleted" %}</del></p>
   {% if unchanged %}
     <p>{% trans "No differences." %}</p>
   {% endif %}
-  <div class="prose diff-text"{% if previous_visit and b.created_at > previous_visit %} data-cascade{% endif %}>{% include "declaration/word_diff.html" with segments=body_diff %}</div>
+  <div class="prose diff-text"{% if replaced_since_visit %} data-cascade{% endif %}>{% include "declaration/word_diff.html" with segments=body_diff %}</div>
   {% if why %}
     <section class="why-section">
       <h2>{% trans "Why this change" %}</h2>

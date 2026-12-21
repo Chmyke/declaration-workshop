@@ -65,6 +65,7 @@ def diff(request, key, a, b):
     version_b = get_object_or_404(article.versions, number=b)
     title_diff = services.word_diff(version_a.title, version_b.title)
     body_diff = services.word_diff(version_a.body, version_b.body)
+    previous = previous_visit(request)
     return render(
         request,
         "declaration/diff.html",
@@ -75,6 +76,8 @@ def diff(request, key, a, b):
             "title_diff": title_diff,
             "body_diff": body_diff,
             "unchanged": all(kind == "eq" for kind, _ in title_diff + body_diff),
+            # The newer version replaced the older one since the member's previous visit.
+            "replaced_since_visit": previous is not None and version_b.created_at > previous,
             # The why of the newer version, when the two are consecutive.
             "why": explain_version(version_b) if b == a + 1 else None,
         },

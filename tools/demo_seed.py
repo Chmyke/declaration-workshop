@@ -8,8 +8,10 @@ From the repository root, with a throwaway SQLite file (never the real database)
         uv run python tools/demo_seed.py
 
 Every demo account signs in with its handle (claire, karim, lena, tomas, ines, paul, mei,
-sam, ana) and the password in ROM_DEMO_PASSWORD, or the fake DEMO_PASSWORD fallback below:
-a public demo value, not a secret. The script refuses a database that already has accounts.
+sam, ana) and the password in ROM_DEMO_PASSWORD, or, in debug mode only, the fake
+FALLBACK_PASSWORD below: a public demo value, not a secret. The script refuses to run outside
+debug mode without ROM_DEMO_PASSWORD (it creates a superuser), and refuses a database that
+already has accounts.
 
 It produces: four founding articles, one of them at version 2; an adopted, a rejected and an
 open amendment; a debate with an accepted and a pending reformulation and arguments for and
@@ -23,8 +25,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Public demo value, not a secret: the demo database is local and thrown away.
-DEMO_PASSWORD = os.environ.get("ROM_DEMO_PASSWORD", "local-demo-not-a-secret")
+PASSWORD_VARIABLE = "ROM_DEMO_PASSWORD"
+# Public demo value, not a secret: accepted in debug mode only, on a local throwaway database.
+FALLBACK_PASSWORD = "local-demo-not-a-secret"
 
 FOUNDING = [
     {
@@ -85,7 +88,24 @@ FRENCH = {
 }
 
 
-def seed(password: str = DEMO_PASSWORD) -> dict:
+def demo_password() -> str:
+    """The demo accounts' password: ROM_DEMO_PASSWORD, or the public fallback in debug mode.
+    Outside debug mode without it, refuse: a superuser with a published password must never
+    reach a real server."""
+    from django.conf import settings
+
+    chosen = os.environ.get(PASSWORD_VARIABLE)
+    if chosen:
+        return chosen
+    if settings.DEBUG:
+        return FALLBACK_PASSWORD
+    raise SystemExit(
+        f"demo_seed: refusing to run without DJANGO_DEBUG=1 or {PASSWORD_VARIABLE}: "
+        "the fallback password is public"
+    )
+
+
+def seed() -> dict:
     """Fill an empty database through the services (so the journal records everything).
     Returns the primary keys a tour starts from."""
     # Imported here: the command line sets Django up before calling seed().
@@ -107,6 +127,7 @@ def seed(password: str = DEMO_PASSWORD) -> dict:
     from django.utils import timezone
     from moderation.services import mask
 
+    password = demo_password()
     if User.objects.exists():
         raise SystemExit("demo_seed: the database already has accounts; use a fresh one")
 

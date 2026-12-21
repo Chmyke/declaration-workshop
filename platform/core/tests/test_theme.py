@@ -180,3 +180,22 @@ def test_pressed_buttons_keep_their_own_text_colour():
     assert colour_of(".btn--primary:active") == ["var(--accent-ink)"]
     assert colour_of(".btn--primary:hover") == ["var(--accent-ink)"]
     assert colour_of(".btn:active") == ["var(--accent)"]
+
+
+STATE_TOKENS = re.compile(r"var\(--(ok|contest)(-soft)?\)")
+SIDE = re.compile(r"--(pro|con)\b")
+
+
+def test_for_and_against_get_the_same_neutral_treatment():
+    """A side of the debate is not a state: no state colour on .card--pro or .card--con, and
+    every rule that styles one side styles the other alike."""
+    rules = _rules((STATIC / "css/site.css").read_text(encoding="utf-8"))
+    sided = [(group, body) for group, body in rules if any(SIDE.search(s) for s in group)]
+    assert sided
+    for group, body in sided:
+        assert not STATE_TOKENS.search(body), group
+        sides = {
+            side: sorted(SIDE.sub("--side", s) for s in group if f"--{side}" in s)
+            for side in ("pro", "con")
+        }
+        assert sides["pro"] == sides["con"], group
