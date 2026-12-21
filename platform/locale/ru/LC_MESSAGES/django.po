@@ -241,6 +241,9 @@ msgstr "Аргумент не может быть пустым."
 msgid "An argument contests at most one target."
 msgstr "Аргумент оспаривает не более одной цели."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "Импортирован неофициальный перевод (%(language)s) статьи %(article)s, версия %(version)s."
+
 msgid "Anonymize my account"
 msgstr "Анонимизировать мой аккаунт"
 
@@ -276,6 +279,9 @@ msgstr "Статьи"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "Ось от скептицизма к предосторожности"
+
+msgid "Back to the unofficial translation"
+msgstr "Вернуться к неофициальному переводу"
 
 msgid "Cancel"
 msgstr "Отмена"
@@ -499,6 +505,9 @@ msgstr "Расшифровку содержит только вклад ИИ-а�
 msgid "Only an open amendment can be reviewed."
 msgstr "Рассматривать можно только открытую поправку."
 
+msgid "Only the English text is authoritative."
+msgstr "Аутентичным является только текст на английском языке."
+
 msgid "Open for debate"
 msgstr "Открыта для обсуждения"
 
@@ -507,6 +516,9 @@ msgstr "Открыть рассмотрение"
 
 msgid "Open reviews"
 msgstr "Открытые рассмотрения"
+
+msgid "Outdated translation"
+msgstr "Устаревший перевод"
 
 msgid "Overrule"
 msgstr "Отменить решение"
@@ -580,6 +592,9 @@ msgstr "Обоснование"
 msgid "Rationale, revision %(n)s"
 msgstr "Обоснование, редакция %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "Прочитать аутентичный текст на английском"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Признанные переформулировки, связывающие две заявленные позиции: %(n)s."
 
@@ -621,6 +636,9 @@ msgstr "Исключена"
 
 msgid "Review %(pk)s"
 msgstr "Рассмотрение %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "Проверено носителем языка."
 
 msgid "Revise"
 msgstr "Изменить"
@@ -850,6 +868,9 @@ msgstr "Эта переформулировка не ожидает арбитр
 msgid "This review is closed."
 msgstr "Это рассмотрение закрыто."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "Этот перевод относится к версии %(old)s; с тех пор статья изменилась (теперь версия %(new)s)."
+
 msgid "Title"
 msgstr "Заголовок"
 
@@ -864,6 +885,9 @@ msgstr "Расшифровка %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "Расшифровка разговора"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "Переведено ИИ, ещё не проверено носителем языка."
 
 msgid "Under committee review"
 msgstr "На рассмотрении комитета"
@@ -882,6 +906,9 @@ msgstr "Неизвестная позиция."
 
 msgid "Unknown transcript."
 msgstr "Неизвестная расшифровка."
+
+msgid "Unofficial translation."
+msgstr "Неофициальный перевод."
 
 msgid "Update to the current text"
 msgstr "Обновить под текущий текст"
@@ -945,6 +972,9 @@ msgstr "Вы уже поддерживаете эту поправку."
 
 msgid "You are here"
 msgstr "Вы здесь"
+
+msgid "You are reading the authoritative English text."
+msgstr "Вы читаете аутентичный текст на английском языке."
 
 msgid "You can already contest this text."
 msgstr "Вы уже можете оспорить этот текст."

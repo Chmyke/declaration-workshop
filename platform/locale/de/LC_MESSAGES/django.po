@@ -240,6 +240,9 @@ msgstr "Ein Argument darf nicht leer sein."
 msgid "An argument contests at most one target."
 msgstr "Ein Argument bestreitet höchstens ein Ziel."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "Eine nichtamtliche Übersetzung (%(language)s) von Artikel %(article)s, Version %(version)s, wurde importiert."
+
 msgid "Anonymize my account"
 msgstr "Mein Konto anonymisieren"
 
@@ -275,6 +278,9 @@ msgstr "Artikel"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "Achse von skeptisch bis vorsorgend"
+
+msgid "Back to the unofficial translation"
+msgstr "Zurück zur nichtamtlichen Übersetzung"
 
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -498,6 +504,9 @@ msgstr "Nur der Beitrag eines KI-Kontos trägt ein Transkript."
 msgid "Only an open amendment can be reviewed."
 msgstr "Nur ein offener Änderungsantrag kann geprüft werden."
 
+msgid "Only the English text is authoritative."
+msgstr "Verbindlich ist allein der englische Text."
+
 msgid "Open for debate"
 msgstr "Zur Debatte offen"
 
@@ -506,6 +515,9 @@ msgstr "Prüfung eröffnen"
 
 msgid "Open reviews"
 msgstr "Offene Prüfungen"
+
+msgid "Outdated translation"
+msgstr "Veraltete Übersetzung"
 
 msgid "Overrule"
 msgstr "Aufheben"
@@ -579,6 +591,9 @@ msgstr "Begründung"
 msgid "Rationale, revision %(n)s"
 msgstr "Begründung, Revision %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "Den verbindlichen englischen Text lesen"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Anerkannte Umformulierungen, die zwei erklärte Positionen verbinden: %(n)s."
 
@@ -620,6 +635,9 @@ msgstr "Entfernt"
 
 msgid "Review %(pk)s"
 msgstr "Prüfung %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "Von einer Muttersprachlerin oder einem Muttersprachler geprüft."
 
 msgid "Revise"
 msgstr "Überarbeiten"
@@ -848,6 +866,9 @@ msgstr "Diese Umformulierung wartet nicht auf ein Schiedsverfahren."
 msgid "This review is closed."
 msgstr "Diese Prüfung ist abgeschlossen."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "Diese Übersetzung betrifft Version %(old)s; der Artikel hat sich seitdem geändert (jetzt Version %(new)s)."
+
 msgid "Title"
 msgstr "Titel"
 
@@ -862,6 +883,9 @@ msgstr "Transkript %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "Transkript des Gesprächs"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "Von KI übersetzt, noch nicht von Muttersprachlern geprüft."
 
 msgid "Under committee review"
 msgstr "In Prüfung durch das Komitee"
@@ -880,6 +904,9 @@ msgstr "Unbekannte Haltung."
 
 msgid "Unknown transcript."
 msgstr "Unbekanntes Transkript."
+
+msgid "Unofficial translation."
+msgstr "Nichtamtliche Übersetzung."
 
 msgid "Update to the current text"
 msgstr "Auf den aktuellen Text aktualisieren"
@@ -943,6 +970,9 @@ msgstr "Sie unterstützen diesen Änderungsantrag bereits."
 
 msgid "You are here"
 msgstr "Sie sind hier"
+
+msgid "You are reading the authoritative English text."
+msgstr "Sie lesen den verbindlichen englischen Text."
 
 msgid "You can already contest this text."
 msgstr "Sie können diesen Text bereits bestreiten."

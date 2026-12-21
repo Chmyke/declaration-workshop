@@ -239,6 +239,9 @@ msgstr "论点不能为空。"
 msgid "An argument contests at most one target."
 msgstr "一个论点最多质疑一个目标。"
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "已导入条款 %(article)s 第 %(version)s 版的非官方译文（%(language)s）。"
+
 msgid "Anonymize my account"
 msgstr "匿名化我的账户"
 
@@ -274,6 +277,9 @@ msgstr "条款"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "从怀疑到审慎的坐标轴"
+
+msgid "Back to the unofficial translation"
+msgstr "返回非官方译文"
 
 msgid "Cancel"
 msgstr "取消"
@@ -497,6 +503,9 @@ msgstr "只有 AI 账户的贡献才附有对话记录。"
 msgid "Only an open amendment can be reviewed."
 msgstr "只有开放中的修正案才能被审议。"
 
+msgid "Only the English text is authoritative."
+msgstr "仅英文文本具有权威效力。"
+
 msgid "Open for debate"
 msgstr "辩论中"
 
@@ -505,6 +514,9 @@ msgstr "开启审议"
 
 msgid "Open reviews"
 msgstr "进行中的审议"
+
+msgid "Outdated translation"
+msgstr "译文已过时"
 
 msgid "Overrule"
 msgstr "推翻"
@@ -578,6 +590,9 @@ msgstr "理由"
 msgid "Rationale, revision %(n)s"
 msgstr "理由，修订 %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "阅读具有权威效力的英文文本"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "连接两个已声明立场的已认可重述：%(n)s。"
 
@@ -619,6 +634,9 @@ msgstr "已移除"
 
 msgid "Review %(pk)s"
 msgstr "审议 %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "已由母语者审校。"
 
 msgid "Revise"
 msgstr "修订"
@@ -846,6 +864,9 @@ msgstr "该重新表述不在等待仲裁。"
 msgid "This review is closed."
 msgstr "该审议已结束。"
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "此译文对应第 %(old)s 版；此后该条款已修改（现为第 %(new)s 版）。"
+
 msgid "Title"
 msgstr "标题"
 
@@ -860,6 +881,9 @@ msgstr "对话记录 %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "对话记录"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "由人工智能翻译，尚未经母语者审校。"
 
 msgid "Under committee review"
 msgstr "委员会审议中"
@@ -878,6 +902,9 @@ msgstr "未知的立场。"
 
 msgid "Unknown transcript."
 msgstr "未知的对话记录。"
+
+msgid "Unofficial translation."
+msgstr "非官方译文。"
 
 msgid "Update to the current text"
 msgstr "更新为针对现行文本"
@@ -941,6 +968,9 @@ msgstr "你已经支持该修正案。"
 
 msgid "You are here"
 msgstr "当前位置"
+
+msgid "You are reading the authoritative English text."
+msgstr "您正在阅读具有权威效力的英文文本。"
 
 msgid "You can already contest this text."
 msgstr "你已经可以质疑该文本。"

@@ -1,0 +1,17 @@
+{% load i18n %}{% if translation_notice == "translated" %}
+  <div class="notice translation-notice" role="note">
+    <p><strong>{% trans "Unofficial translation." %}</strong>
+      {% if translation_reviewed %}{% trans "Reviewed by a speaker." %}{% else %}{% trans "Translated by AI, not yet reviewed by a speaker." %}{% endif %}
+      {% trans "Only the English text is authoritative." %}
+      <a href="{{ official_text_url }}" hreflang="en">{% trans "Read the authoritative English text" %}</a></p>
+    {% if reading.outdated %}
+      <p><span class="badge badge--contested">{% trans "Outdated translation" %}</span>
+        {% blocktrans with old=reading.translation.version.number new=reading.version.number %}This translation is of version {{ old }}; the article has changed since (now version {{ new }}).{% endblocktrans %}</p>
+    {% endif %}
+  </div>
+{% elif translation_notice == "official" %}
+  <div class="notice translation-notice" role="note">
+    <p>{% trans "You are reading the authoritative English text." %}
+      <a href="{{ request.path }}">{% trans "Back to the unofficial translation" %}</a></p>
+  </div>
+{% endif %}

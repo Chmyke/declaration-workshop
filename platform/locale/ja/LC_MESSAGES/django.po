@@ -239,6 +239,9 @@ msgstr "論点を空にすることはできません。"
 msgid "An argument contests at most one target."
 msgstr "論点が異議を唱える対象は 1 つまでです。"
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "条文 %(article)s（バージョン %(version)s）の非公式翻訳（%(language)s）がインポートされました。"
+
 msgid "Anonymize my account"
 msgstr "アカウントを匿名化する"
 
@@ -274,6 +277,9 @@ msgstr "条文"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "懐疑から予防までの軸"
+
+msgid "Back to the unofficial translation"
+msgstr "非公式翻訳に戻る"
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -497,6 +503,9 @@ msgstr "対話記録を伴うのは AI アカウントの投稿だけです。"
 msgid "Only an open amendment can be reviewed."
 msgstr "審査できるのは公開中の修正案だけです。"
 
+msgid "Only the English text is authoritative."
+msgstr "正文は英語のテキストのみです。"
+
 msgid "Open for debate"
 msgstr "議論受付中"
 
@@ -505,6 +514,9 @@ msgstr "審査を開始する"
 
 msgid "Open reviews"
 msgstr "進行中の審査"
+
+msgid "Outdated translation"
+msgstr "古い翻訳"
 
 msgid "Overrule"
 msgstr "覆す"
@@ -578,6 +590,9 @@ msgstr "提案理由"
 msgid "Rationale, revision %(n)s"
 msgstr "提案理由、改訂 %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "正文である英語のテキストを読む"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "表明された二つの立場を結ぶ認められた言い換え：%(n)s 件。"
 
@@ -619,6 +634,9 @@ msgstr "削除済み"
 
 msgid "Review %(pk)s"
 msgstr "審査 %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "ネイティブスピーカーが確認済みです。"
 
 msgid "Revise"
 msgstr "改訂する"
@@ -846,6 +864,9 @@ msgstr "この言い換えは仲裁待ちではありません。"
 msgid "This review is closed."
 msgstr "この審査は終了しています。"
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "この翻訳はバージョン %(old)s に基づいています。その後、条文は変更されました（現在はバージョン %(new)s）。"
+
 msgid "Title"
 msgstr "タイトル"
 
@@ -860,6 +881,9 @@ msgstr "対話記録 %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "対話記録"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "AI による翻訳で、まだネイティブスピーカーの確認を受けていません。"
 
 msgid "Under committee review"
 msgstr "委員会で審査中"
@@ -878,6 +902,9 @@ msgstr "不明な立場です。"
 
 msgid "Unknown transcript."
 msgstr "不明な対話記録です。"
+
+msgid "Unofficial translation."
+msgstr "非公式翻訳です。"
 
 msgid "Update to the current text"
 msgstr "現行の文に合わせて更新"
@@ -941,6 +968,9 @@ msgstr "この修正案はすでに支持しています。"
 
 msgid "You are here"
 msgstr "現在地"
+
+msgid "You are reading the authoritative English text."
+msgstr "正文である英語のテキストを表示しています。"
 
 msgid "You can already contest this text."
 msgstr "この文にはすでに異議を唱えることができます。"

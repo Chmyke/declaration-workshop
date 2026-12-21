@@ -240,6 +240,9 @@ msgstr "Argumento ne povas esti malplena."
 msgid "An argument contests at most one target."
 msgstr "Argumento kontestas maksimume unu celon."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "Neoficiala traduko (%(language)s) de artikolo %(article)s, versio %(version)s, estis importita."
+
 msgid "Anonymize my account"
 msgstr "Anonimigi mian konton"
 
@@ -275,6 +278,9 @@ msgstr "Artikoloj"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "Akso de skeptiko al antaŭzorgo"
+
+msgid "Back to the unofficial translation"
+msgstr "Reen al la neoficiala traduko"
 
 msgid "Cancel"
 msgstr "Nuligi"
@@ -498,6 +504,9 @@ msgstr "Nur kontribuaĵo de AI-konto portas transskribon."
 msgid "Only an open amendment can be reviewed."
 msgstr "Nur malfermita amendo povas esti ekzamenata."
 
+msgid "Only the English text is authoritative."
+msgstr "Nur la angla teksto estas aŭtoritata."
+
 msgid "Open for debate"
 msgstr "Malfermita al debato"
 
@@ -506,6 +515,9 @@ msgstr "Malfermi ekzamenon"
 
 msgid "Open reviews"
 msgstr "Malfermitaj ekzamenoj"
+
+msgid "Outdated translation"
+msgstr "Malaktuala traduko"
 
 msgid "Overrule"
 msgstr "Nuligi la decidon"
@@ -579,6 +591,9 @@ msgstr "Pravigo"
 msgid "Rationale, revision %(n)s"
 msgstr "Pravigo, revizio %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "Legi la aŭtoritatan anglan tekston"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Agnoskitaj reformuloj ligantaj du deklaritajn poziciojn: %(n)s."
 
@@ -620,6 +635,9 @@ msgstr "Forprenita"
 
 msgid "Review %(pk)s"
 msgstr "Ekzameno %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "Kontrolita de parolanto."
 
 msgid "Revise"
 msgstr "Revizii"
@@ -848,6 +866,9 @@ msgstr "Ĉi tiu reformulo ne atendas arbitracion."
 msgid "This review is closed."
 msgstr "Ĉi tiu ekzameno estas fermita."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "Ĉi tiu traduko estas de versio %(old)s; la artikolo ŝanĝiĝis poste (nun versio %(new)s)."
+
 msgid "Title"
 msgstr "Titolo"
 
@@ -862,6 +883,9 @@ msgstr "Transskribo %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "Transskribo de la konversacio"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "Tradukita de AI, ankoraŭ ne kontrolita de parolanto."
 
 msgid "Under committee review"
 msgstr "Ekzamenata de la komitato"
@@ -880,6 +904,9 @@ msgstr "Nekonata sinteno."
 
 msgid "Unknown transcript."
 msgstr "Nekonata transskribo."
+
+msgid "Unofficial translation."
+msgstr "Neoficiala traduko."
 
 msgid "Update to the current text"
 msgstr "Ĝisdatigi laŭ la nuna teksto"
@@ -943,6 +970,9 @@ msgstr "Vi jam subtenas ĉi tiun amendon."
 
 msgid "You are here"
 msgstr "Vi estas ĉi tie"
+
+msgid "You are reading the authoritative English text."
+msgstr "Vi legas la aŭtoritatan anglan tekston."
 
 msgid "You can already contest this text."
 msgstr "Vi jam povas kontesti ĉi tiun tekston."

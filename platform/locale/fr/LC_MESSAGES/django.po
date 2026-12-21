@@ -240,6 +240,9 @@ msgstr "Un argument ne peut pas être vide."
 msgid "An argument contests at most one target."
 msgstr "Un argument conteste au plus une cible."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "Une traduction non officielle (%(language)s) de l'article %(article)s, version %(version)s, a été importée."
+
 msgid "Anonymize my account"
 msgstr "Anonymiser mon compte"
 
@@ -275,6 +278,9 @@ msgstr "Articles"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "Axe du scepticisme à la précaution"
+
+msgid "Back to the unofficial translation"
+msgstr "Revenir à la traduction non officielle"
 
 msgid "Cancel"
 msgstr "Annuler"
@@ -498,6 +504,9 @@ msgstr "Seule la contribution d'un compte IA porte une transcription."
 msgid "Only an open amendment can be reviewed."
 msgstr "Seul un amendement ouvert peut être examiné."
 
+msgid "Only the English text is authoritative."
+msgstr "Seul le texte anglais fait foi."
+
 msgid "Open for debate"
 msgstr "Ouvert au débat"
 
@@ -506,6 +515,9 @@ msgstr "Ouvrir l'examen"
 
 msgid "Open reviews"
 msgstr "Examens ouverts"
+
+msgid "Outdated translation"
+msgstr "Traduction dépassée"
 
 msgid "Overrule"
 msgstr "Infirmer"
@@ -579,6 +591,9 @@ msgstr "Justification"
 msgid "Rationale, revision %(n)s"
 msgstr "Justification, révision %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "Lire le texte anglais qui fait foi"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Reformulations reconnues reliant deux positions déclarées : %(n)s."
 
@@ -620,6 +635,9 @@ msgstr "Retiré"
 
 msgid "Review %(pk)s"
 msgstr "Examen %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "Relue par un locuteur."
 
 msgid "Revise"
 msgstr "Réviser"
@@ -848,6 +866,9 @@ msgstr "Cette reformulation n'attend pas d'arbitrage."
 msgid "This review is closed."
 msgstr "Cet examen est clos."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "Cette traduction porte sur la version %(old)s ; l'article a changé depuis (version %(new)s désormais)."
+
 msgid "Title"
 msgstr "Titre"
 
@@ -862,6 +883,9 @@ msgstr "Transcription %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "Transcription de la conversation"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "Traduite par IA, pas encore relue par un locuteur."
 
 msgid "Under committee review"
 msgstr "En examen par le comité"
@@ -880,6 +904,9 @@ msgstr "Position inconnue."
 
 msgid "Unknown transcript."
 msgstr "Transcription inconnue."
+
+msgid "Unofficial translation."
+msgstr "Traduction non officielle."
 
 msgid "Update to the current text"
 msgstr "Mettre à jour sur le texte actuel"
@@ -943,6 +970,9 @@ msgstr "Vous soutenez déjà cet amendement."
 
 msgid "You are here"
 msgstr "Vous êtes ici"
+
+msgid "You are reading the authoritative English text."
+msgstr "Vous lisez le texte anglais qui fait foi."
 
 msgid "You can already contest this text."
 msgstr "Vous pouvez déjà contester ce texte."

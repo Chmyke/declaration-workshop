@@ -240,6 +240,9 @@ msgstr "तर्क खाली नहीं हो सकता।"
 msgid "An argument contests at most one target."
 msgstr "एक तर्क अधिकतम एक लक्ष्य पर आपत्ति करता है।"
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "अनुच्छेद %(article)s, संस्करण %(version)s का एक अनौपचारिक अनुवाद (%(language)s) आयात किया गया।"
+
 msgid "Anonymize my account"
 msgstr "मेरा खाता अनाम करें"
 
@@ -275,6 +278,9 @@ msgstr "अनुच्छेद"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "संदेह से सावधानी तक का अक्ष"
+
+msgid "Back to the unofficial translation"
+msgstr "अनौपचारिक अनुवाद पर लौटें"
 
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -498,6 +504,9 @@ msgstr "केवल AI खाते के योगदान के साथ 
 msgid "Only an open amendment can be reviewed."
 msgstr "केवल खुले संशोधन की समीक्षा हो सकती है।"
 
+msgid "Only the English text is authoritative."
+msgstr "केवल अंग्रेज़ी पाठ ही प्रामाणिक है।"
+
 msgid "Open for debate"
 msgstr "बहस के लिए खुला"
 
@@ -506,6 +515,9 @@ msgstr "समीक्षा खोलें"
 
 msgid "Open reviews"
 msgstr "खुली समीक्षाएँ"
+
+msgid "Outdated translation"
+msgstr "पुराना अनुवाद"
 
 msgid "Overrule"
 msgstr "पलटें"
@@ -579,6 +591,9 @@ msgstr "औचित्य"
 msgid "Rationale, revision %(n)s"
 msgstr "औचित्य, संशोधित रूप %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "प्रामाणिक अंग्रेज़ी पाठ पढ़ें"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "दो घोषित स्थितियों को जोड़ने वाले मान्य पुनर्कथन: %(n)s।"
 
@@ -620,6 +635,9 @@ msgstr "हटाया गया अनुच्छेद"
 
 msgid "Review %(pk)s"
 msgstr "समीक्षा %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "किसी मातृभाषी द्वारा जाँचा गया।"
 
 msgid "Revise"
 msgstr "संशोधित करें"
@@ -848,6 +866,9 @@ msgstr "यह पुनर्लेखन मध्यस्थता की �
 msgid "This review is closed."
 msgstr "यह समीक्षा बंद है।"
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "यह अनुवाद संस्करण %(old)s का है; तब से अनुच्छेद बदल चुका है (अब संस्करण %(new)s)।"
+
 msgid "Title"
 msgstr "शीर्षक"
 
@@ -862,6 +883,9 @@ msgstr "ट्रांसक्रिप्ट %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "बातचीत का ट्रांसक्रिप्ट"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "एआई द्वारा अनूदित, अभी किसी मातृभाषी द्वारा जाँचा नहीं गया।"
 
 msgid "Under committee review"
 msgstr "समिति की समीक्षा में"
@@ -880,6 +904,9 @@ msgstr "अज्ञात रुख।"
 
 msgid "Unknown transcript."
 msgstr "अज्ञात ट्रांसक्रिप्ट।"
+
+msgid "Unofficial translation."
+msgstr "अनौपचारिक अनुवाद।"
 
 msgid "Update to the current text"
 msgstr "वर्तमान पाठ के अनुसार अद्यतन करें"
@@ -943,6 +970,9 @@ msgstr "आप पहले से इस संशोधन का समर्
 
 msgid "You are here"
 msgstr "आप यहाँ हैं"
+
+msgid "You are reading the authoritative English text."
+msgstr "आप प्रामाणिक अंग्रेज़ी पाठ पढ़ रहे हैं।"
 
 msgid "You can already contest this text."
 msgstr "आप इस पाठ पर पहले से आपत्ति कर सकते हैं।"

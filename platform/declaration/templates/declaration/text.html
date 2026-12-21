@@ -16,17 +16,19 @@
       <p><a href="{% url 'changes' %}">{% trans "See every change" %}</a></p>
     </section>
   {% endif %}
-  {% for version in versions %}
+  {% include "declaration/_translation_notice.html" %}
+  {% for reading in readings %}{% with version=reading.version %}
     <article{% if previous_visit and version.created_at > previous_visit %} data-new class="card is-new"{% else %} class="card"{% endif %}>
       <header class="card__head meta">
         <span class="badge">{% blocktrans with number=version.number %}Version {{ number }}{% endblocktrans %}</span>
         {% if previous_visit and version.created_at > previous_visit %}<span class="badge badge--new">{% trans "New" %}</span>{% endif %}
         <span>{{ version.created_at|date:"Y-m-d" }}</span>
+        {% if reading.outdated %}<span class="badge badge--contested">{% trans "Outdated translation" %}</span>{% endif %}
       </header>
-      <h2 class="card__title"><a href="{% url 'article' version.article.key %}">{{ version.title }}</a></h2>
-      <div class="prose">{{ version.body|markdown }}</div>
+      <h2 class="card__title"{% include "declaration/_text_language.html" %}><a href="{% url 'article' version.article.key %}">{{ reading.title }}</a></h2>
+      <div class="prose"{% include "declaration/_text_language.html" %}>{{ reading.body|markdown }}</div>
     </article>
-  {% empty %}
+  {% endwith %}{% empty %}
     <p>{% trans "The declaration has no articles yet." %}</p>
   {% endfor %}
 {% endblock %}

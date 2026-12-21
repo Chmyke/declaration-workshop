@@ -4,6 +4,7 @@ raw entry does (no anonymized name, no masked text)."""
 import re
 from datetime import timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from accounts.models import User
@@ -14,6 +15,7 @@ from committee import services as committee
 from debate import services as debate
 from declaration.models import Article
 from declaration.services import current_version
+from declaration.translations import import_translations
 from django.utils import timezone
 from django.utils.translation import activate, override
 from journal.models import JournalEntry
@@ -66,7 +68,7 @@ def decide(amendment, voters, approve, motivation="Motivated."):
 
 def full_run():
     """The workshop path, plus a withdrawal, an escalation and its arbitration, a masking, a
-    rejection, a stance change and an anonymization."""
+    rejection, a stance change, a translation import and an anonymization."""
     chair = human("chair", committee_member=True)
     board = [human(f"c{i}", committee_member=True) for i in range(1, 5)]
     ada, bob, rita = human("ada"), human("bob"), human("rita")
@@ -118,6 +120,12 @@ def full_run():
     decide(weak, board[:3], False, "Too vague.")
 
     set_stance(rita, 1)
+    with TemporaryDirectory() as folder:
+        (Path(folder) / "fr").mkdir()
+        (Path(folder) / "fr" / "dignity.v1.md").write_text(
+            "# Dignité\n\nLes esprits ont une dignité.", encoding="utf-8"
+        )
+        import_translations(Path(folder))
     return moderation.anonymize(bob, requested_by=bob)
 
 

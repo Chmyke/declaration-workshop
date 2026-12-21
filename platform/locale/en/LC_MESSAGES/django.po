@@ -240,6 +240,9 @@ msgstr ""
 msgid "An argument contests at most one target."
 msgstr ""
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr ""
+
 msgid "Anonymize my account"
 msgstr ""
 
@@ -274,6 +277,9 @@ msgid "Articles"
 msgstr ""
 
 msgid "Axis from sceptical to precautionary"
+msgstr ""
+
+msgid "Back to the unofficial translation"
 msgstr ""
 
 msgid "Cancel"
@@ -498,6 +504,9 @@ msgstr ""
 msgid "Only an open amendment can be reviewed."
 msgstr ""
 
+msgid "Only the English text is authoritative."
+msgstr ""
+
 msgid "Open for debate"
 msgstr ""
 
@@ -505,6 +514,9 @@ msgid "Open review"
 msgstr ""
 
 msgid "Open reviews"
+msgstr ""
+
+msgid "Outdated translation"
 msgstr ""
 
 msgid "Overrule"
@@ -579,6 +591,9 @@ msgstr ""
 msgid "Rationale, revision %(n)s"
 msgstr ""
 
+msgid "Read the authoritative English text"
+msgstr ""
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr ""
 
@@ -619,6 +634,9 @@ msgid "Removed"
 msgstr ""
 
 msgid "Review %(pk)s"
+msgstr ""
+
+msgid "Reviewed by a speaker."
 msgstr ""
 
 msgid "Revise"
@@ -848,6 +866,9 @@ msgstr ""
 msgid "This review is closed."
 msgstr ""
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr ""
+
 msgid "Title"
 msgstr ""
 
@@ -861,6 +882,9 @@ msgid "Transcript %(pk)s"
 msgstr ""
 
 msgid "Transcript of the conversation"
+msgstr ""
+
+msgid "Translated by AI, not yet reviewed by a speaker."
 msgstr ""
 
 msgid "Under committee review"
@@ -879,6 +903,9 @@ msgid "Unknown stance."
 msgstr ""
 
 msgid "Unknown transcript."
+msgstr ""
+
+msgid "Unofficial translation."
 msgstr ""
 
 msgid "Update to the current text"
@@ -942,6 +969,9 @@ msgid "You already support this amendment."
 msgstr ""
 
 msgid "You are here"
+msgstr ""
+
+msgid "You are reading the authoritative English text."
 msgstr ""
 
 msgid "You can already contest this text."

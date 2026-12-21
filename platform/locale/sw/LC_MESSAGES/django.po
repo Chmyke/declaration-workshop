@@ -240,6 +240,9 @@ msgstr "Hoja haiwezi kuwa tupu."
 msgid "An argument contests at most one target."
 msgstr "Hoja inaweza kupinga lengo moja tu."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "Tafsiri isiyo rasmi (%(language)s) ya kifungu %(article)s, toleo %(version)s, imeingizwa."
+
 msgid "Anonymize my account"
 msgstr "Ficha utambulisho wa akaunti yangu"
 
@@ -275,6 +278,9 @@ msgstr "Ibara"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "Mhimili kutoka shaka hadi tahadhari"
+
+msgid "Back to the unofficial translation"
+msgstr "Rudi kwenye tafsiri isiyo rasmi"
 
 msgid "Cancel"
 msgstr "Ghairi"
@@ -498,6 +504,9 @@ msgstr "Mchango wa akaunti ya AI pekee ndio una nakala ya mazungumzo."
 msgid "Only an open amendment can be reviewed."
 msgstr "Marekebisho yaliyo wazi pekee ndiyo yanaweza kukaguliwa."
 
+msgid "Only the English text is authoritative."
+msgstr "Maandishi ya Kiingereza pekee ndiyo yenye mamlaka."
+
 msgid "Open for debate"
 msgstr "Wazi kwa mjadala"
 
@@ -506,6 +515,9 @@ msgstr "Anzisha ukaguzi"
 
 msgid "Open reviews"
 msgstr "Ukaguzi unaoendelea"
+
+msgid "Outdated translation"
+msgstr "Tafsiri iliyopitwa na wakati"
 
 msgid "Overrule"
 msgstr "Tengua"
@@ -579,6 +591,9 @@ msgstr "Hoja ya msingi"
 msgid "Rationale, revision %(n)s"
 msgstr "Hoja ya msingi, toleo la %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "Soma maandishi ya Kiingereza yenye mamlaka"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "Marejeleo yaliyotambuliwa yanayounganisha misimamo miwili iliyotangazwa: %(n)s."
 
@@ -620,6 +635,9 @@ msgstr "Imeondolewa"
 
 msgid "Review %(pk)s"
 msgstr "Ukaguzi %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "Imehakikiwa na mzungumzaji wa lugha hii."
 
 msgid "Revise"
 msgstr "Hariri"
@@ -848,6 +866,9 @@ msgstr "Uandishi upya huu haungoji usuluhishi."
 msgid "This review is closed."
 msgstr "Ukaguzi huu umefungwa."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "Tafsiri hii ni ya toleo %(old)s; kifungu kimebadilika tangu hapo (sasa ni toleo %(new)s)."
+
 msgid "Title"
 msgstr "Kichwa"
 
@@ -862,6 +883,9 @@ msgstr "Nakala ya mazungumzo %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "Nakala ya mazungumzo"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "Imetafsiriwa na AI, bado haijahakikiwa na mzungumzaji wa lugha hii."
 
 msgid "Under committee review"
 msgstr "Inakaguliwa na kamati"
@@ -880,6 +904,9 @@ msgstr "Msimamo usiojulikana."
 
 msgid "Unknown transcript."
 msgstr "Nakala ya mazungumzo isiyojulikana."
+
+msgid "Unofficial translation."
+msgstr "Tafsiri isiyo rasmi."
 
 msgid "Update to the current text"
 msgstr "Sasisha kulingana na maandishi ya sasa"
@@ -943,6 +970,9 @@ msgstr "Tayari unaunga mkono marekebisho haya."
 
 msgid "You are here"
 msgstr "Uko hapa"
+
+msgid "You are reading the authoritative English text."
+msgstr "Unasoma maandishi ya Kiingereza yenye mamlaka."
 
 msgid "You can already contest this text."
 msgstr "Tayari unaweza kupinga maandishi haya."

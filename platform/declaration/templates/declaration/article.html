@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% load i18n markdown features committee_tags %}
-{% block title %}{{ current.title }}{% endblock %}
+{% block title %}{{ reading.title }}{% endblock %}
 {% block page_class %}page--detail{% endblock %}
 {% block content %}
-  <h1>{{ current.title }}</h1>
+  <h1{% include "declaration/_text_language.html" %}>{{ reading.title }}</h1>
   {% if current.is_deleted %}<p class="notice">{% trans "This article has been removed." %}</p>{% endif %}
-  <div class="prose">{{ current.body|markdown }}</div>
+  {% include "declaration/_translation_notice.html" %}
+  <div class="prose"{% include "declaration/_text_language.html" %}>{{ reading.body|markdown }}</div>
   <h2>{% trans "History" %}</h2>
   <ol class="history">
     {% for version, previous, why in history %}

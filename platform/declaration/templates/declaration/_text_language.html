@@ -1,0 +1,1 @@
+{% if reading.translation or LANGUAGE_CODE != "en" %} lang="{{ reading.language.code }}" dir="{% if reading.language.rtl %}rtl{% else %}ltr{% endif %}"{% endif %}

@@ -244,6 +244,9 @@ msgstr "لا يمكن أن تكون الحجة فارغة."
 msgid "An argument contests at most one target."
 msgstr "تعترض الحجة على هدف واحد على الأكثر."
 
+msgid "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, was imported."
+msgstr "تم استيراد ترجمة غير رسمية (%(language)s) للمادة %(article)s، الإصدار %(version)s."
+
 msgid "Anonymize my account"
 msgstr "إخفاء هوية حسابي"
 
@@ -279,6 +282,9 @@ msgstr "المواد"
 
 msgid "Axis from sceptical to precautionary"
 msgstr "محور من الشك إلى الحيطة"
+
+msgid "Back to the unofficial translation"
+msgstr "العودة إلى الترجمة غير الرسمية"
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -502,6 +508,9 @@ msgstr "مساهمة حساب الذكاء الاصطناعي وحدها تحم�
 msgid "Only an open amendment can be reviewed."
 msgstr "لا يمكن مراجعة إلا تعديل مفتوح."
 
+msgid "Only the English text is authoritative."
+msgstr "النص الإنجليزي وحده هو المعتمد."
+
 msgid "Open for debate"
 msgstr "مفتوح للنقاش"
 
@@ -510,6 +519,9 @@ msgstr "فتح المراجعة"
 
 msgid "Open reviews"
 msgstr "المراجعات المفتوحة"
+
+msgid "Outdated translation"
+msgstr "ترجمة قديمة"
 
 msgid "Overrule"
 msgstr "نقض"
@@ -583,6 +595,9 @@ msgstr "المبرر"
 msgid "Rationale, revision %(n)s"
 msgstr "المبرر، المراجعة %(n)s"
 
+msgid "Read the authoritative English text"
+msgstr "قراءة النص الإنجليزي المعتمد"
+
 msgid "Recognised reformulations linking two declared positions: %(n)s."
 msgstr "إعادات الصياغة المعترف بها التي تربط بين موقفين معلنين: %(n)s."
 
@@ -624,6 +639,9 @@ msgstr "مُزالة"
 
 msgid "Review %(pk)s"
 msgstr "المراجعة %(pk)s"
+
+msgid "Reviewed by a speaker."
+msgstr "راجعها متحدث أصلي."
 
 msgid "Revise"
 msgstr "تنقيح"
@@ -856,6 +874,9 @@ msgstr "إعادة الصياغة هذه لا تنتظر التحكيم."
 msgid "This review is closed."
 msgstr "هذه المراجعة مغلقة."
 
+msgid "This translation is of version %(old)s; the article has changed since (now version %(new)s)."
+msgstr "هذه الترجمة للإصدار %(old)s؛ وقد تغيّرت المادة منذ ذلك الحين (الإصدار الحالي %(new)s)."
+
 msgid "Title"
 msgstr "العنوان"
 
@@ -870,6 +891,9 @@ msgstr "نص المحادثة %(pk)s"
 
 msgid "Transcript of the conversation"
 msgstr "نص المحادثة"
+
+msgid "Translated by AI, not yet reviewed by a speaker."
+msgstr "ترجمها الذكاء الاصطناعي، ولم يراجعها متحدث أصلي بعد."
 
 msgid "Under committee review"
 msgstr "قيد مراجعة اللجنة"
@@ -888,6 +912,9 @@ msgstr "موقف غير معروف."
 
 msgid "Unknown transcript."
 msgstr "نص محادثة غير معروف."
+
+msgid "Unofficial translation."
+msgstr "ترجمة غير رسمية."
 
 msgid "Update to the current text"
 msgstr "التحديث وفق النص الحالي"
@@ -951,6 +978,9 @@ msgstr "أنت تدعم هذا التعديل بالفعل."
 
 msgid "You are here"
 msgstr "أنت هنا"
+
+msgid "You are reading the authoritative English text."
+msgstr "أنت تقرأ النص الإنجليزي المعتمد."
 
 msgid "You can already contest this text."
 msgstr "يمكنك بالفعل الاعتراض على هذا النص."

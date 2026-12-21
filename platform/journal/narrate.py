@@ -136,6 +136,10 @@ SENTENCES: dict[str, str] = {
         "Reformulation %(reformulation)s went to the committee for arbitration after "
         "repeated refusals."
     ),
+    "declaration.translation_imported": gettext_lazy(
+        "An unofficial translation (%(language)s) of article %(article)s, version %(version)s, "
+        "was imported."
+    ),
     "moderation.masked": gettext_lazy(
         "The committee masked a contribution (%(approvals)s of %(votes)s votes in favour). "
         "Reason: %(reason)s"
