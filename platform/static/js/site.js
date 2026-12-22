@@ -90,12 +90,50 @@
   // since the member's previous visit (data-new), what the member just posted
   // (data-arrive), a reformulation just accepted (data-flash), a version that replaced
   // another (data-cascade). The "new" badge itself needs no script.
-  function each(selector, effect) {
-    Array.prototype.forEach.call(document.querySelectorAll(selector), effect);
+  //
+  // The server renders all of it visible (without script, nothing moves and nothing hides).
+  // A motion started now would run before the page's first paint and be mostly over when
+  // the reader first sees it; so what arrives is held at its start state (is-held), that
+  // state is painted, and the motion starts on the frame after.
+  function afterFirstPaint(run) {
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(run);
+    });
   }
-  each("[data-new], [data-arrive]", arrive);
-  each("[data-flash]", flash);
-  each("[data-cascade]", cascade);
+
+  function hold(els) {
+    els.forEach(function (el) {
+      el.classList.add("is-held");
+    });
+  }
+
+  function release(el) {
+    el.classList.remove("is-held");
+  }
+
+  function all(selector) {
+    return Array.prototype.slice.call(document.querySelectorAll(selector));
+  }
+
+  var arriving = all("[data-new], [data-arrive]");
+  var cascading = all("[data-cascade]");
+  var flashing = all("[data-flash]");
+  var inserted = [];
+  cascading.forEach(function (container) {
+    inserted = inserted.concat(Array.prototype.slice.call(container.querySelectorAll(".diff-ins")));
+  });
+  hold(arriving.concat(inserted));
+  afterFirstPaint(function () {
+    // play() adds the animation class before release() takes the hold away: no frame
+    // shows the element between its held and its starting state.
+    arriving.forEach(function (el) {
+      arrive(el);
+      release(el);
+    });
+    cascading.forEach(cascade);
+    inserted.forEach(release);
+    flashing.forEach(flash);
+  });
 
   // Content swapped in by htmx: a counter marked data-roll-from="<previous value>" shows
   // that value, then rolls to the value the server rendered.

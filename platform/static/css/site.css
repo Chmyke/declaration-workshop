@@ -1415,6 +1415,12 @@ del {
   isolation: isolate;
 }
 
+/* What arrives as the page loads, held at its start state (invisible) until the first paint;
+   only site.js sets it, so the page reads in full without script. */
+.is-held {
+  opacity: 0;
+}
+
 /* Inserted words of a replacing version, one step after the other (site.js sets the step). */
 .is-revealing {
   animation: rom-fade-in var(--dur-arrive) var(--ease-out) both;

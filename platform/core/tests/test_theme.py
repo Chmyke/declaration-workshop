@@ -199,3 +199,24 @@ def test_for_and_against_get_the_same_neutral_treatment():
             for side in ("pro", "con")
         }
         assert sides["pro"] == sides["con"], group
+
+
+def test_page_load_arrivals_are_visible_without_script():
+    """Only a class that site.js adds hides what arrives on load; no rule hides the server's
+    marks themselves, so the page reads in full without script."""
+    rules = _rules((STATIC / "css/site.css").read_text(encoding="utf-8"))
+    for group, body in rules:
+        if any(re.search(r"data-(new|arrive|cascade|flash)", sel) for sel in group):
+            assert not re.search(
+                r"opacity\s*:\s*0|visibility\s*:\s*hidden|display\s*:\s*none", body
+            )
+    held = [body for group, body in rules if ".is-held" in group]
+    assert held and "opacity: 0" in held[0]
+
+
+def test_page_load_arrivals_start_after_the_first_paint():
+    js = (STATIC / "js/site.js").read_text(encoding="utf-8")
+    assert 'classList.add("is-held")' in js
+    after = js[js.index("function afterFirstPaint") :]
+    assert after.count("requestAnimationFrame") >= 2
+    assert "afterFirstPaint(function" in js
