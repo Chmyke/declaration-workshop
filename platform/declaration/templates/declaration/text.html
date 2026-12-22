@@ -18,7 +18,7 @@
   {% endif %}
   {% include "declaration/_translation_notice.html" %}
   {% for reading in readings %}{% with version=reading.version %}
-    <article{% if previous_visit and version.created_at > previous_visit %} data-new class="card is-new"{% else %} class="card"{% endif %}>
+    <article{% if previous_visit and version.created_at > previous_visit %}{% if first_page_of_visit %} data-new{% endif %} class="card is-new"{% else %} class="card"{% endif %}>
       <header class="card__head meta">
         <span class="badge">{% blocktrans with number=version.number %}Version {{ number }}{% endblocktrans %}</span>
         {% if previous_visit and version.created_at > previous_visit %}<span class="badge badge--new">{% trans "New" %}</span>{% endif %}

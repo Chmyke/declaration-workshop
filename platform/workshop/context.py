@@ -20,5 +20,9 @@ def language(request):
 
 
 def previous_visit(request):
-    """The signed-in member's previous visit (datetime), or None: nothing then reads as new."""
-    return {"previous_visit": middleware.previous_visit(request)}
+    """The signed-in member's previous visit (datetime), or None: nothing then reads as new;
+    and whether this page opens the visit (only then do new items play their arrival)."""
+    return {
+        "previous_visit": middleware.previous_visit(request),
+        "first_page_of_visit": middleware.first_page_of_visit(request),
+    }

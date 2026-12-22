@@ -133,6 +133,17 @@ def test_accepted_reformulation_card_has_accepted_badge(client, member, other, v
     assert "You say that..." in card
 
 
+def test_argument_form_preselects_no_side(client, member, version):
+    amendment = make_amendment(member, version)
+    client.force_login(member)
+    html = client.get(f"/amendments/{amendment.pk}/").content.decode()
+    select = re.search(r'<select name="side"[^>]*>(.*?)</select>', html, re.S)
+    assert select and "required" in select.group(0)
+    options = re.findall(r"<option[^>]*>", select.group(1))
+    assert options[0] == '<option value="" disabled selected>'
+    assert all("selected" not in option for option in options[1:])
+
+
 def test_create_and_delete_amendments_render_their_proposal(client, member, version):
     created = make_amendment(
         member, None, kind="create", title="New", body="Fresh text", position=2

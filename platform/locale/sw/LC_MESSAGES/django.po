@@ -317,6 +317,9 @@ msgstr "Mabadiliko kati ya toleo %(a)s na toleo %(b)s"
 msgid "Check the chain"
 msgstr "Kagua mnyororo"
 
+msgid "Choose a side"
+msgstr "Chagua upande"
+
 msgid "Close the arbitration"
 msgstr "Funga usuluhishi"
 

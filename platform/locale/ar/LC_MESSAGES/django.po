@@ -325,6 +325,9 @@ msgstr "التغييرات بين الإصدار %(a)s والإصدار %(b)s"
 msgid "Check the chain"
 msgstr "تحقق من السلسلة"
 
+msgid "Choose a side"
+msgstr "اختر جانبًا"
+
 msgid "Close the arbitration"
 msgstr "إغلاق التحكيم"
 

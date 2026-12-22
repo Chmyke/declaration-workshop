@@ -319,6 +319,9 @@ msgstr "Изменения между версией %(a)s и версией %(b
 msgid "Check the chain"
 msgstr "Проверить цепочку"
 
+msgid "Choose a side"
+msgstr "Выберите сторону"
+
 msgid "Close the arbitration"
 msgstr "Закрыть арбитраж"
 

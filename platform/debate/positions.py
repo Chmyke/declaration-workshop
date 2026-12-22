@@ -1,6 +1,6 @@
 """Position map of an amendment: who took part, where each person declared themselves on the
 sceptical <-> precautionary axis, and which recognised reformulations (accepted by the author
-or upheld by the committee) bridge two positions.
+or upheld by the committee, and not masked) bridge two positions.
 
 Pure reading: nothing here writes, and no deliberation rule depends on it."""
 
@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from accounts.rules import KIND_AI, STANCES
 from amendments.models import Amendment
 from django.db.models import Q
-from moderation.services import displayed_handle, handle_map
+from moderation.services import displayed_handle, handle_map, is_masked
 
 from .models import Reformulation
 from .services import UNLOCKING, target_author
@@ -23,7 +23,6 @@ STANCE_VALUES = [value for value, _label in STANCES]
 @dataclass(frozen=True)
 class Placed:
     handle: str
-    display_name: str
     role: str  # AUTHOR | SUPPORTER | CONTRIBUTOR
 
 
@@ -76,6 +75,8 @@ def _bridges(amendment: Amendment) -> list[tuple[int, int]]:
     )
     bridges = []
     for reformulation in recognised:
+        if is_masked(reformulation):
+            continue
         ends = (_stance(reformulation.contester), _stance(target_author(reformulation.target)))
         if None not in ends:
             bridges.append(ends)
@@ -91,7 +92,7 @@ def build_map(amendment: Amendment, max_names: int = 4) -> PositionMap:
     columns = {value: [] for value in STANCE_VALUES}
     undeclared, ai = [], []
     for user, role in people.values():
-        placed = Placed(displayed_handle(user.public_handle, mapping), user.display_name, role)
+        placed = Placed(displayed_handle(user.public_handle, mapping), role)
         stance = _stance(user)
         if user.kind == KIND_AI:
             ai.append(placed)

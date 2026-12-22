@@ -72,6 +72,14 @@ def test_text_contrast_at_least_4_5(theme):
         assert contrast(tokens[fg], tokens[bg]) >= 4.5, (theme, fg, bg)
 
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_focus_ring_visible_on_its_backgrounds(theme):
+    """WCAG 1.4.11: a non-text indicator needs 3:1 against what surrounds it."""
+    tokens = parse_tokens(STATIC / "css/tokens.css", theme)
+    for bg in ("--bg", "--card"):
+        assert contrast(tokens["--focus"], tokens[bg]) >= 3, (theme, bg)
+
+
 def test_dark_theme_is_slate_not_black():
     dark = parse_tokens(STATIC / "css/tokens.css", "dark")
     light = parse_tokens(STATIC / "css/tokens.css", "light")
@@ -133,6 +141,14 @@ def test_site_css_animates_only_transform_opacity_filter():
         assert animated <= allowed, (match.group(), animated)
 
 
+def test_position_map_is_static():
+    """Animations mark real events only: the map is read, not played, as the page loads."""
+    rules = _rules((STATIC / "css/site.css").read_text(encoding="utf-8"))
+    for group, body in rules:
+        if any(".position-map" in selector for selector in group):
+            assert "animation" not in body, group
+
+
 def test_site_css_uses_logical_properties_only():
     css = re.sub(
         r"/\*.*?\*/", "", (STATIC / "css/site.css").read_text(encoding="utf-8"), flags=re.S
@@ -153,6 +169,13 @@ def test_reduced_motion_keeps_only_fades():
 def test_site_js_exposes_event_helpers():
     js = (STATIC / "js/site.js").read_text(encoding="utf-8")
     assert "window.rom = { arrive: arrive, roll: roll, flash: flash, cascade: cascade }" in js
+
+
+def test_site_js_reloads_when_an_htmx_request_is_refused_for_want_of_a_session():
+    js = (STATIC / "js/site.js").read_text(encoding="utf-8")
+    handler = js[js.index('addEventListener("htmx:responseError"') :]
+    assert "status === 401 || status === 403" in handler
+    assert "window.location.reload()" in handler
 
 
 def _rules(css: str) -> list[tuple[list[str], str]]:

@@ -317,6 +317,9 @@ msgstr "संस्करण %(a)s और संस्करण %(b)s के �
 msgid "Check the chain"
 msgstr "श्रृंखला जाँचें"
 
+msgid "Choose a side"
+msgstr "पक्ष चुनें"
+
 msgid "Close the arbitration"
 msgstr "मध्यस्थता बंद करें"
 

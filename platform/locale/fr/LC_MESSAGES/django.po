@@ -317,6 +317,9 @@ msgstr "Modifications entre la version %(a)s et la version %(b)s"
 msgid "Check the chain"
 msgstr "Vérifier la chaîne"
 
+msgid "Choose a side"
+msgstr "Choisir un camp"
+
 msgid "Close the arbitration"
 msgstr "Clore l'arbitrage"
 

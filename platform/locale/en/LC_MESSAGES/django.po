@@ -317,6 +317,9 @@ msgstr ""
 msgid "Check the chain"
 msgstr ""
 
+msgid "Choose a side"
+msgstr ""
+
 msgid "Close the arbitration"
 msgstr ""
 

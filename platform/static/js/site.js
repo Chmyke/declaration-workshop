@@ -150,4 +150,13 @@
       roll(el, to);
     });
   });
+
+  // An htmx request refused for want of a session (expired, or signed out in another tab)
+  // would otherwise change nothing on screen: reload, so the page shows the signed-out state.
+  document.addEventListener("htmx:responseError", function (event) {
+    var status = event.detail.xhr.status;
+    if (status === 401 || status === 403) {
+      window.location.reload();
+    }
+  });
 })();

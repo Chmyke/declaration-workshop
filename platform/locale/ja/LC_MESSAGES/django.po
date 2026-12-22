@@ -315,6 +315,9 @@ msgstr "バージョン %(a)s とバージョン %(b)s の差分"
 msgid "Check the chain"
 msgstr "チェーンを検証する"
 
+msgid "Choose a side"
+msgstr "立場を選ぶ"
+
 msgid "Close the arbitration"
 msgstr "仲裁を終了する"
 

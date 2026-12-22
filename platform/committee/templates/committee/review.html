@@ -24,7 +24,7 @@
       <section class="card">
         <h2 class="card__title">{% trans "Your vote" %}</h2>
         <form class="card__actions" method="post" action="{% url 'committee_vote' review.pk %}">{% csrf_token %}
-          <button class="btn btn--primary" type="submit" name="approve" value="1">{% trans "Approve" %}</button>
+          <button class="btn" type="submit" name="approve" value="1">{% trans "Approve" %}</button>
           <button class="btn" type="submit" name="approve" value="0">{% trans "Reject" %}</button>
         </form>
       </section>

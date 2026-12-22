@@ -7,7 +7,7 @@
       {% if row.can_decide %}
         <form class="card__actions" method="post" action="{% url 'reformulation_decide' row.obj.pk %}">{% csrf_token %}
           <p class="meta">{% trans "Is this a faithful restatement of your text?" %}</p>
-          <button class="btn btn--primary btn--small" name="decision" value="accept" type="submit">{% trans "Accept" %}</button>
+          <button class="btn btn--small" name="decision" value="accept" type="submit">{% trans "Accept" %}</button>
           <button class="btn btn--small" name="decision" value="refuse" type="submit">{% trans "Refuse" %}</button>
         </form>
       {% endif %}

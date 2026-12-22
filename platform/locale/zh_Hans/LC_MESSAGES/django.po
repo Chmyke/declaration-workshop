@@ -315,6 +315,9 @@ msgstr "版本 %(a)s 与版本 %(b)s 之间的变更"
 msgid "Check the chain"
 msgstr "校验链条"
 
+msgid "Choose a side"
+msgstr "选择立场"
+
 msgid "Close the arbitration"
 msgstr "结束仲裁"
 

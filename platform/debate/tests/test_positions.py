@@ -13,7 +13,7 @@ from debate.tests.conftest import make_human
 from debate.tests.factories import make_argument
 from declaration.tests.factories import make_version
 from django.utils import timezone, translation
-from moderation.services import anonymize
+from moderation.services import anonymize, mask
 
 pytestmark = pytest.mark.django_db
 
@@ -41,10 +41,10 @@ def test_participants_grouped_by_declared_stance(member, other, third, amendment
     make_argument(third, amendment, "con", "No")
     result = build_map(amendment)
     assert sorted(result.columns) == [-2, -1, 0, 1, 2]
-    assert result.columns[-2] == [Placed("member", "Member", "author")]
+    assert result.columns[-2] == [Placed("member", "author")]
     assert result.columns[1] == [
-        Placed("other", "Other", "supporter"),
-        Placed("third", "Third", "contributor"),
+        Placed("other", "supporter"),
+        Placed("third", "contributor"),
     ]
     assert result.columns[-1] == result.columns[0] == result.columns[2] == []
     assert result.undeclared == [] and result.ai == []
@@ -56,14 +56,14 @@ def test_each_person_appears_once_with_strongest_role(member, other, amendment):
     make_argument(other, amendment, "pro", "Yes")
     make_argument(member, amendment, "pro", "Mine")
     result = build_map(amendment)
-    assert result.columns[0] == [Placed("other", "Other", "supporter")]
+    assert result.columns[0] == [Placed("other", "supporter")]
     assert handles(result.undeclared) == ["member"]  # author, not also contributor
     assert result.undeclared[0].role == "author"
 
 
 def test_reformulation_author_is_a_contributor(member, other, amendment):
     services.reformulate(other, amendment.latest_revision, "You say that...")
-    assert build_map(amendment).undeclared[1] == Placed("other", "Other", "contributor")
+    assert build_map(amendment).undeclared[1] == Placed("other", "contributor")
 
 
 def test_ai_accounts_stand_apart(member, ai_user, amendment):
@@ -107,6 +107,18 @@ def test_bridge_to_an_argument_author(member, other, third, amendment):
     reformulation = services.reformulate(third, argument.latest_revision, "You say...")
     services.decide_reformulation(reformulation, other, True)
     assert build_map(amendment).bridges == [(1, -1)]
+
+
+def test_masked_reformulation_draws_no_bridge(member, other, third, amendment):
+    declared(other, -1)
+    declared(third, 1)
+    argument = make_argument(other, amendment, "pro", "Yes")
+    reformulation = services.reformulate(third, argument.latest_revision, "You say...")
+    services.decide_reformulation(reformulation, other, True)
+    assert build_map(amendment).bridges == [(1, -1)]
+    board = [make_human(f"judge{i}", committee=True) for i in range(3)]
+    mask(reformulation, dict.fromkeys(board, True), "Off topic")
+    assert build_map(amendment).bridges == []
 
 
 def test_no_bridge_when_the_author_is_an_ai(member, other, ai_user, amendment):

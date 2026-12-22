@@ -37,7 +37,7 @@
     <section class="card">
       <h2 class="card__title">{% trans "Your vote" %}</h2>
       <form class="card__actions" method="post" action="{% url 'committee_arbitration_vote' reformulation.pk %}">{% csrf_token %}
-        <button class="btn btn--primary" type="submit" name="uphold" value="1">{% trans "Uphold" %}</button>
+        <button class="btn" type="submit" name="uphold" value="1">{% trans "Uphold" %}</button>
         <button class="btn" type="submit" name="uphold" value="0">{% trans "Overrule" %}</button>
       </form>
     </section>

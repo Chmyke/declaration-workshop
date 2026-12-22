@@ -245,6 +245,28 @@ def test_anonymize_replaces_identity(author):
     assert author.username != old_handle
 
 
+def test_anonymize_journals_the_cleared_stance(author):
+    User.objects.filter(pk=author.pk).update(stance=1)
+    author.refresh_from_db()
+    anonymize(author, requested_by=author)
+    author.refresh_from_db()
+    assert author.stance is None
+    events = list(JournalEntry.objects.order_by("seq").values_list("event", "payload"))
+    stance_at = next(i for i, (event, _p) in enumerate(events) if event == "account.stance_changed")
+    anonymized_at = next(i for i, (event, _p) in enumerate(events) if event == "account.anonymized")
+    assert stance_at < anonymized_at
+    assert events[stance_at][1] == {"user": author.pk, "old": 1, "new": None}
+    # Recorded under the new handle: the journal never stores the old one.
+    assert JournalEntry.objects.get(event="account.stance_changed").actor_handle == (
+        author.public_handle
+    )
+
+
+def test_anonymize_without_stance_journals_no_stance_change(author):
+    anonymize(author, requested_by=author)
+    assert not JournalEntry.objects.filter(event="account.stance_changed").exists()
+
+
 def test_anonymize_forgets_when_the_account_was_last_seen(author):
     User.objects.filter(pk=author.pk).update(last_seen_at=timezone.now())
     author.refresh_from_db()

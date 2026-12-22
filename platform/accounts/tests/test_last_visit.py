@@ -17,9 +17,10 @@ NEW_MARK = re.compile(r"\bdata-new\b")
 
 
 def _new_cards(html: str) -> list[str]:
-    """Titles of the article cards marked new on the home page."""
+    """Titles of the article cards marked new on the home page (the static mark)."""
     return re.findall(
-        r'<article data-new class="card is-new">.*?<h2 class="card__title"><a [^>]*>([^<]*)</a>',
+        r'<article(?: data-new)? class="card is-new">'
+        r'.*?<h2 class="card__title"><a [^>]*>([^<]*)</a>',
         html,
         re.S,
     )
@@ -60,6 +61,36 @@ def test_second_request_of_a_session_keeps_the_reference(client, member):
     second = client.get("/").content.decode()
     assert client.session[SESSION_KEY] == reference
     assert _new_cards(second) == ["Dignity", "Safety"]
+
+
+def test_arrivals_play_only_on_the_first_page_of_a_visit(client, member):
+    _away_since(member, timedelta(days=1))
+    make_version("a", 1, 1, "Dignity", "x")
+    client.force_login(member)
+    first = client.get("/").content.decode()
+    assert '<article data-new class="card is-new">' in first
+    second = client.get("/").content.decode()
+    assert _new_cards(second) == ["Dignity"] and 'class="badge badge--new"' in second
+    assert not NEW_MARK.search(second)
+
+
+def test_an_htmx_fragment_leaves_the_arrivals_to_the_next_page(client, member):
+    _away_since(member, timedelta(days=1))
+    make_version("a", 1, 1, "Dignity", "x")
+    client.force_login(member)
+    client.get("/", headers={"HX-Request": "true"})
+    assert NEW_MARK.search(client.get("/").content.decode())
+
+
+def test_a_new_visit_plays_the_arrivals_again(client, member):
+    _away_since(member, timedelta(days=1))
+    make_version("a", 1, 1, "Dignity", "x")
+    client.force_login(member)
+    client.get("/")
+    client.get("/")
+    make_version("b", 1, 2, "Safety", "y")
+    _away_since(member, timedelta(hours=2))
+    assert NEW_MARK.search(client.get("/").content.decode())
 
 
 def test_a_new_session_takes_the_previous_visit_as_reference(client, member):

@@ -188,9 +188,15 @@ def anonymize(user: User, requested_by: User) -> User:
                 email=""
             )
         user.email = ""
-        user.stance = None
         user.last_seen_at = None
         user.set_unusable_password()
+        if user.stance is not None:
+            # The map reads the stance live: journal its removal like any other change,
+            # under the new handle so the old one is never written.
+            record(
+                "account.stance_changed", user, {"user": user.pk, "old": user.stance, "new": None}
+            )
+            user.stance = None
         user.save()
         actor = user if requested_by.pk == user.pk else requested_by
         record("account.anonymized", actor, {"user": user.pk, "handle": handle})

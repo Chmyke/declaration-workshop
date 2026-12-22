@@ -7,6 +7,12 @@
 
 A catalog maps msgid to msgstr. A plural entry uses the GNU .mo convention: its key is
 "singular\\0plural" and its value the forms joined by "\\0". The key "" holds the header.
+
+Extracted: `_`, `gettext` and `gettext_lazy` calls with a literal argument in Python; `trans`
+and `blocktrans` (plural forms included) in templates. Not extracted, so not to be used
+without extending this tool: `ngettext`, `pgettext` (and their lazy forms) and
+`gettext_noop`. The `context` option of `trans` and `blocktrans` is ignored: the msgid is
+extracted without its context, so Django's contextual lookup finds no translation.
 """
 
 import ast
