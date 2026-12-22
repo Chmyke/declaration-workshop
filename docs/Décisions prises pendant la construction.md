@@ -63,5 +63,26 @@ les points qui attendent ta décision avant l'ouverture. Tout est réversible pa
    ne sont pas journalisés.
 5. **Vote de pont** : une brigade de 20 % peut encore retirer le statut d'une idée transversale
    (17 tirages sur 20), sans jamais en promouvoir une à tort.
-6. Hors plan, déjà prévus : planche visuelle, hébergement (PostgreSQL, HTTPS, sauvegardes),
+6. Hors plan, déjà prévus : hébergement (PostgreSQL, HTTPS, sauvegardes),
    dépôt public, relecture juridique (RGPD, CC BY-SA).
+
+## Arbitrages de l'habillage (décembre 2026)
+
+Pris seul pendant la construction, pour avancer. Chacun se défait sans refonte.
+
+| Choix | Raison | Comment l'annuler |
+|---|---|---|
+| L'arc de la carte relie aussi une reformulation maintenue par le comité, pas seulement acceptée par l'auteur | les deux sont une reformulation reconnue comme fidèle | filtrer sur `ACCEPTED` dans `debate/positions.py` |
+| L'arc garde la teinte « reconnu » | il marque un état, identique quel que soit le côté | changer le jeton de `.position-map__bridge` |
+| Une visite se termine après 30 minutes sans activité | sinon « depuis votre dernière visite » ne bouge plus pour qui garde sa session | `VISIT_GAP` dans `accounts/middleware.py` |
+| L'anonymisation efface la date de dernière visite et journalise le retrait de la position | minimisation des données, journal fidèle | `moderation/services.py`, `anonymize` |
+| Les arrivées au chargement partent après la première peinture | sinon elles sont finies avant d'être vues | `site.js`, `afterFirstPaint` |
+| Les arrivées « Nouveau » ne jouent qu'à la première page d'une visite ; le badge reste | pas de mécanique d'attention répétée | `ARRIVALS_KEY` dans `accounts/middleware.py` |
+| Boutons de décision (approuver ou rejeter, maintenir ou infirmer, accepter ou refuser) identiques, aucun côté de débat présélectionné | neutralité : ne pas pousser un vote | gabarits du comité et du débat, gardé par `test_decision_buttons.py` |
+| Arguments « pour » et « contre » au même traitement visuel | « les camps se valent » | `site.css`, gardé par `test_theme.py` |
+| Page globale `/amendments/` et lien « Comité » réservé aux membres | navigation sans lien mort | `amendments/urls.py`, `base.html` |
+
+Restes connus, sans urgence à l'échelle d'un atelier : requêtes du journal par version sur la
+page d'article (balayage JSON non indexé) et fenêtre de clignotement possible avant l'arrivée.
+Les traductions de l'interface en 11 langues sont faites par IA et portent le bandeau « à
+relire ».
